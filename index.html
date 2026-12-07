@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>Tech Market | تقنيّاتك اليومية، ببساطة</title>
+<style>
+:root{--bg:#07111f;--panel:#0d1b2d;--panel2:#10243a;--line:#1d3a56;--text:#f4f8fc;--muted:#a9bbcd;--cyan:#20d5ee;--blue:#287cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#12304b 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#07111feF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}.logo{font-size:21px;font-weight:900;letter-spacing:.2px}.logo span{color:var(--cyan)}nav{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+button,.btn{border:0;border-radius:12px;padding:11px 17px;background:linear-gradient(110deg,var(--cyan),var(--blue));color:#04111c;font-weight:800;cursor:pointer;font-size:14px}
+.btn.secondary,button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.hero{padding:72px 0 55px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.kicker{color:var(--cyan);font-weight:700}.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:12px 0}.hero p{color:var(--muted);max-width:600px}
+.hero-art{min-height:260px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#12324c,#091522);display:grid;place-items:center;box-shadow:0 20px 70px #0005}
+.hero-art .device{font-size:100px;filter:drop-shadow(0 10px 20px #20d5ee55)}
+section{padding:34px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}.section-head h2{margin:0;font-size:26px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.product-art{height:150px;border-radius:15px;background:linear-gradient(140deg,#183c59,#0b1929);display:grid;place-items:center;font-size:62px}
+.card h3{margin:0}.price{font-weight:800;color:var(--cyan)}.card p{margin:0;color:var(--muted);font-size:14px}.card button{margin-top:auto}
+.notice{border:1px solid #7a5d22;background:#2b2413;color:#f6dfaa;border-radius:14px;padding:13px 16px;font-size:13px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+label{display:block;margin:10px 0 5px;font-size:14px;color:var(--muted)}input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#071522;color:var(--text);font:inherit}
+textarea{min-height:90px;resize:vertical}.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.qty{display:flex;align-items:center;gap:8px}.qty button{padding:4px 10px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px;margin-top:30px}
+small{color:var(--muted)}.hide{display:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-art{min-height:190px}.grid{grid-template-columns:1fr 1fr}.columns{grid-template-columns:1fr}nav{gap:10px}.nav{align-items:flex-start}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.logo{font-size:18px}nav{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#">TECH <span>MARKET</span></a>
+  <nav><a href="#products">المنتجات</a><a href="#about">عن المتجر</a><a href="#order">اطلب الآن</a></nav>
+  <a class="btn secondary" href="#cart">السلة <span id="cartCount">0</span></a>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div><div class="kicker">تقنيّاتك اليومية، ببساطة</div>
+      <h1>اختيارات تقنية<br><span style="color:var(--cyan)">تسهّل يومك</span></h1>
+      <p>تصفّح المنتجات التقنية وأرسل طلبك مباشرة. سنؤكد السعر والتوافر وتفاصيل التوصيل قبل إتمام الطلب.</p>
+      <a class="btn" href="#products">تصفّح المنتجات</a>
+    </div>
+    <div class="hero-art"><div class="device">🎧</div></div>
+  </div>
+  <div class="notice">تنبيه: المنتجات المعروضة حاليًا نماذج أولية. السعر والماركة والموديل والمخزون والضمان يجب تأكيدها قبل البيع. لا تدفع أي مبلغ قبل استلام تأكيد واضح من المتجر.</div>
+  <section id="products">
+    <div class="section-head"><h2>المنتجات</h2><span class="muted">قائمة تجريبية قابلة للتعديل</span></div>
+    <div class="grid" id="productGrid">
+      <article class="card"><div class="product-art">🎧</div><h3>سماعة لاسلكية</h3><div class="price">السعر عند الاستفسار</div><p>أضف الماركة والموديل والمواصفات بعد التأكد من المورد.</p><button onclick="addToCart('سماعة لاسلكية')">أضف للسلة</button></article>
+      <article class="card"><div class="product-art">🔌</div><h3>شاحن وإكسسوارات</h3><div class="price">السعر عند الاستفسار</div><p>منتج تجريبي — التوافر والسعر غير مؤكدين.</p><button onclick="addToCart('شاحن وإكسسوارات')">أضف للسلة</button></article>
+      <article class="card"><div class="product-art">⌚</div><h3>إكسسوارات ذكية</h3><div class="price">السعر عند الاستفسار</div><p>منتج تجريبي — لا يمثل مخزونًا مؤكدًا.</p><button onclick="addToCart('إكسسوارات ذكية')">أضف للسلة</button></article>
+    </div>
+  </section>
+  <section id="cart">
+    <div class="section-head"><h2>سلة المشتريات</h2><button class="secondary" onclick="clearCart()">إفراغ السلة</button></div>
+    <div class="panel"><div id="cartItems" class="muted">السلة فارغة حاليًا.</div><p><small>السلة تحفظ على هذا الجهاز فقط. إرسال الطلب يتم عبر واتساب بعد مراجعة البيانات.</small></p></div>
+  </section>
+  <section id="order">
+    <div class="section-head"><h2>إرسال طلب</h2><span class="muted">لن يتم تأكيد الطلب تلقائيًا</span></div>
+    <div class="columns">
+      <div class="panel">
+        <form id="orderForm">
+          <label for="customer">الاسم</label><input id="customer" required maxlength="60" placeholder="اسم العميل">
+          <label for="phone">رقم الهاتف</label><input id="phone" required inputmode="tel" maxlength="20" placeholder="رقم للتواصل">
+          <label for="area">منطقة التوصيل</label><input id="area" required maxlength="100" placeholder="المحافظة والمنطقة">
+          <label for="notes">ملاحظات إضافية</label><textarea id="notes" maxlength="500" placeholder="أي تفاصيل تريد إضافتها"></textarea>
+          <button type="submit" style="width:100%;margin-top:14px">إرسال الطلب عبر واتساب</button>
+        </form>
+      </div>
+      <div class="panel" id="about">
+        <h3>عن Tech Market</h3>
+        <p class="muted">متجر لعرض المنتجات التقنية والإكسسوارات بطريقة واضحة وبسيطة.</p>
+        <h3>قبل تأكيد الطلب</h3>
+        <ul class="muted"><li>نتأكد من الماركة والموديل.</li><li>نؤكد السعر النهائي والتوافر.</li><li>نوضح تكلفة التوصيل وموعده.</li><li>نوضح سياسة الاستبدال والضمان كتابةً.</li></ul>
+        <p class="muted">لا توجد حاليًا وسيلة دفع إلكتروني مفعّلة على هذا الموقع.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Tech Market — تقنيّاتك اليومية، ببساطة</div></footer>
+<script>
+const WHATSAPP_NUMBER = "201092752793";
+let cart = JSON.parse(localStorage.getItem("tm_cart") || "{}");
+function save(){localStorage.setItem("tm_cart",JSON.stringify(cart));renderCart()}
+function addToCart(name){cart[name]=(cart[name]||0)+1;save();document.getElementById("cart").scrollIntoView({behavior:"smooth"})}
+function changeQty(name,delta){cart[name]=(cart[name]||0)+delta;if(cart[name]<=0)delete cart[name];save()}
+function clearCart(){cart={};save()}
+function renderCart(){
+ const entries=Object.entries(cart);document.getElementById("cartCount").textContent=entries.reduce((s,[,q])=>s+q,0);
+ const box=document.getElementById("cartItems");
+ if(!entries.length){box.textContent="السلة فارغة حاليًا.";box.className="muted";return}
+ box.className="";
+ box.innerHTML=entries.map(([name,q])=>`<div class="cart-row"><strong>${escapeHtml(name)}</strong><div class="qty"><button class="secondary" onclick="changeQty('${name}',-1)">−</button><b>${q}</b><button class="secondary" onclick="changeQty('${name}',1)">+</button></div></div>`).join("");
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("orderForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const items=Object.entries(cart).map(([n,q])=>`${n} × ${q}`).join("\n") || "لم يتم اختيار منتج من السلة";
+ const msg=`طلب جديد من موقع Tech Market\nالاسم: ${document.getElementById("customer").value}\nالهاتف: ${document.getElementById("phone").value}\nمنطقة التوصيل: ${document.getElementById("area").value}\nالمنتجات:\n${items}\nملاحظات: ${document.getElementById("notes").value}\n\nأرجو تأكيد السعر والتوافر وتكلفة التوصيل وسياسة الضمان قبل اعتماد الطلب.`;
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
+});
+document.getElementById("year").textContent=new Date().getFullYear();renderCart();
+</script>
+</body></html>
