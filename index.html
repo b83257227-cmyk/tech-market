@@ -26,6 +26,14 @@ input,textarea,select{padding:12px;border-radius:10px;border:1px solid var(--lin
 .notice{border:1px solid #7a5d22;background:#2b2413;color:#f6dfaa;border-radius:14px;padding:13px 16px;font-size:13px}
 .columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
 label{display:block;margin:10px 0 5px;font-size:14px;color:var(--muted)}textarea{width:100%;min-height:90px;resize:vertical}
+.pickup-panel{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#081625}
+.map-frame{height:260px;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0}
+.map-frame iframe{width:100%;height:100%;border:0}
+.shipping-info{padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0;color:var(--muted);font-size:13px}
+.shipping-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.shipping-choice{background:#10243a;color:var(--text);border:1px solid var(--line);text-align:right;font-size:12px;padding:10px}
+.shipping-choice.active{border-color:var(--cyan);background:#12384a}
+@media(max-width:480px){.shipping-list{grid-template-columns:1fr}}
 .cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.qty{display:flex;align-items:center;gap:8px}.qty button{padding:4px 10px}.total{display:flex;justify-content:space-between;font-size:18px;font-weight:900;padding-top:14px;color:var(--cyan)}
 footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px;margin-top:30px}
 small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
@@ -69,6 +77,15 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 <label for="customer">الاسم</label><input id="customer" required maxlength="60" placeholder="اسم العميل">
 <label for="phone">رقم الهاتف</label><input id="phone" required inputmode="tel" maxlength="20" placeholder="رقم للتواصل">
 <label for="area">منطقة التوصيل</label><input id="area" required maxlength="100" placeholder="المحافظة والمنطقة">
+<label for="deliveryMode">طريقة الاستلام</label><select id="deliveryMode"><option value="address">توصيل إلى عنوان العميل</option><option value="pickup">استلام من مركز شحن</option></select>
+<div id="pickupPanel" class="pickup-panel" hidden>
+<p class="muted">اختر مركز الشحن المناسب لك. الخريطة تتغير حسب المركز المختار.</p>
+<label for="shippingCenter">مركز الشحن</label><select id="shippingCenter" disabled><option value="">اختر مركزًا</option></select>
+<div class="map-frame"><iframe id="shippingMap" title="خريطة مراكز الشحن" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Nazlet%20Ash%20Shobak%20Badrshein%20Egypt&output=embed"></iframe></div>
+<div id="shippingCenterInfo" class="shipping-info">اختر مركزًا لعرض العنوان وبيانات التواصل.</div>
+<div id="shippingCenterList" class="shipping-list"></div>
+<small>هذه نقاط مدرجة في الخرائط والأدلة العامة؛ تأكد من قبول المركز لنوع شحنتك ومواعيد العمل قبل اختيار الاستلام.</small>
+</div>
 <label for="notes">ملاحظات إضافية</label><textarea id="notes" maxlength="500" placeholder="اللون أو الموديل أو أي تفاصيل أخرى"></textarea>
 <button type="submit" style="width:100%;margin-top:14px">إرسال الطلب عبر واتساب</button></form></div>
 <div class="panel" id="about"><h3>عن Tech Market</h3><p class="muted">متجر لمنتجات التقنية وإكسسوارات الهواتف والجيمينج والأدوات المنزلية العملية.</p><h3>سياسة الطلب</h3><ul class="muted"><li>نتأكد من الموديل والمواصفات قبل التأكيد.</li><li>نراجع السعر النهائي والتوافر.</li><li>نوضح تكلفة التوصيل وموعده.</li><li>نوضح سياسة الاستبدال والضمان كتابةً.</li></ul><p class="muted">الدفع الإلكتروني غير مفعّل حاليًا. الطلبات تُرسل للمراجعة عبر واتساب.</p></div></div></section>
@@ -102,6 +119,38 @@ const products=[
 let cart=JSON.parse(localStorage.getItem("tm_cart_v2")||"{}");
 let activeCategory="all";
 const money=n=>new Intl.NumberFormat("ar-EG",{maximumFractionDigits:0}).format(n)+" ج.م";
+const shippingCenters=[
+{id:"post-nazla",name:"البريد المصري – مكتب بريد نزلة الشوبك",address:"شارع البوسطة، متفرع من شارع مسجد أم هشام، نزلة الشوبك، البدرشين، الجيزة",phone:"02 35315900",type:"مكتب بريد",query:"مكتب بريد نزلة الشوبك البدرشين الجيزة مصر"},
+{id:"cities",name:"مكتب شحن المدن",address:"الشوبك الغربي، مركز البدرشين، الجيزة",phone:"01013237792",type:"مكتب شحن",query:"مكتب شحن المدن الشوبك الغربي البدرشين الجيزة مصر"},
+{id:"whale",name:"مكتب شحن الحوت",address:"بجوار مسجد الجابري، شارع أبو الجابري، الشوبك الغربي، نزلة الشوبك، البدرشين",phone:"غير متاح في الدليل",type:"مكتب شحن",query:"مكتب شحن الحوت مسجد الجابري شارع ابو الجابري الشوبك الغربي البدرشين"},
+{id:"engineer",name:"مكتب الباشمهندس للشحن",address:"بجوار مقابر الشوبك، الشوبك الغربي، البدرشين، الجيزة",phone:"غير متاح في الدليل",type:"مكتب شحن",query:"مكتب الباشمهندس للشحن مقابر الشوبك البدرشين الجيزة"},
+{id:"mokhtar",name:"المختار للشحن",address:"V72H+4F8، مدينة البدرشين، الجيزة، بجوار فرع فودافون",phone:"01000014390",type:"شركة شحن",query:"المختار للشحن V72H+4F8 البدرشين الجيزة"},
+{id:"gofast",name:"شركة شحن Go Fast",address:"بجوار سوق البلح، مركز البدرشين، الجيزة",phone:"01000782211",type:"شركة شحن",query:"شركة شحن go fast بجوار سوق البلح البدرشين الجيزة"},
+{id:"urgent",name:"ايرجنت للشحن البري – فرع البدرشين",address:"شارع آثار سقارة، بالقرب من قاعة السرايا، البدرشين، الجيزة",phone:"01200389999 / 01207770753",type:"شركة شحن",query:"ايرجنت للشحن البري شارع اثار سقارة البدرشين الجيزة"},
+{id:"post-shobak",name:"البريد المصري – مكتب بريد الشوبك الغربي",address:"قرية الشوبك الغربي، طريق الطرفاية، البدرشين، الجيزة",phone:"02 35315900",type:"مكتب بريد",query:"مكتب بريد الشوبك الغربي البدرشين الجيزة مصر"}
+];
+function renderShippingCenters(){
+ const sel=document.getElementById("shippingCenter");
+ sel.innerHTML='<option value="">اختر مركزًا</option>'+shippingCenters.map(x=>'<option value="'+x.id+'">'+escapeHtml(x.name)+'</option>').join("");
+ document.getElementById("shippingCenterList").innerHTML=shippingCenters.map(x=>'<button type="button" class="shipping-choice" data-center="'+x.id+'">'+escapeHtml(x.name)+'</button>').join("");
+ document.querySelectorAll(".shipping-choice").forEach(b=>b.addEventListener("click",()=>selectShippingCenter(b.dataset.center)));
+ sel.addEventListener("change",()=>selectShippingCenter(sel.value));
+}
+function selectShippingCenter(id){
+ const x=shippingCenters.find(c=>c.id===id);if(!x)return;
+ document.getElementById("shippingCenter").value=id;
+ document.getElementById("shippingMap").src="https://maps.google.com/maps?q="+encodeURIComponent(x.query)+"&output=embed";
+ document.getElementById("shippingCenterInfo").innerHTML='<strong>'+escapeHtml(x.name)+'</strong><br>'+escapeHtml(x.address)+'<br>النوع: '+escapeHtml(x.type)+'<br>الهاتف: '+escapeHtml(x.phone)+'<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.query)+'">فتح الاتجاهات على خرائط Google</a>';
+ document.querySelectorAll(".shipping-choice").forEach(b=>b.classList.toggle("active",b.dataset.center===id));
+}
+document.getElementById("deliveryMode").addEventListener("change",e=>{
+ const pickup=e.target.value==="pickup";
+ document.getElementById("pickupPanel").hidden=!pickup;
+ document.getElementById("shippingCenter").disabled=!pickup;
+ document.getElementById("shippingCenter").required=pickup;
+ if(pickup&&!document.getElementById("shippingCenter").value)selectShippingCenter("post-nazla");
+});
+
 function renderProducts(){
  const q=document.getElementById("search").value.trim().toLowerCase();
  let list=products.filter(p=>(activeCategory==="all"||p.category===activeCategory)&&(!q||(p.name+" "+p.description).toLowerCase().includes(q)));
@@ -129,9 +178,10 @@ document.getElementById("search").addEventListener("input",renderProducts);docum
 document.getElementById("orderForm").addEventListener("submit",e=>{
  e.preventDefault();const items=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?p.name+" × "+q+" — "+money(p.price*q):""}).filter(Boolean).join("\n")||"لم يتم اختيار منتج من السلة";
  const total=Object.entries(cart).reduce((s,[id,q])=>{const p=products.find(x=>x.id===id);return s+(p?p.price*q:0)},0);
- const msg="طلب جديد من موقع Tech Market\nالاسم: "+document.getElementById("customer").value+"\nالهاتف: "+document.getElementById("phone").value+"\nمنطقة التوصيل: "+document.getElementById("area").value+"\nالمنتجات:\n"+items+"\nالإجمالي المبدئي: "+money(total)+" (بدون التوصيل)\nملاحظات: "+document.getElementById("notes").value+"\n\nيرجى تأكيد السعر والتوافر والتوصيل قبل اعتماد الطلب.";
+ const mode=document.getElementById("deliveryMode").value;const chosen=shippingCenters.find(x=>x.id===document.getElementById("shippingCenter").value);const pickupText=mode==="pickup"?(chosen?"استلام من مركز: "+chosen.name+"\nالعنوان: "+chosen.address+"\nالهاتف: "+chosen.phone:"لم يتم اختيار مركز شحن"):"توصيل إلى عنوان العميل: "+document.getElementById("area").value;
+ const msg="طلب جديد من موقع Tech Market\nالاسم: "+document.getElementById("customer").value+"\nالهاتف: "+document.getElementById("phone").value+"\nمنطقة التوصيل: "+document.getElementById("area").value+"\nطريقة الاستلام: "+pickupText+"\nالمنتجات:\n"+items+"\nالإجمالي المبدئي: "+money(total)+" (بدون التوصيل)\nملاحظات: "+document.getElementById("notes").value+"\n\nيرجى تأكيد السعر والتوافر والتوصيل قبل اعتماد الطلب.";
  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
 });
-document.getElementById("year").textContent=new Date().getFullYear();renderProducts();renderCart();
+document.getElementById("year").textContent=new Date().getFullYear();renderShippingCenters();renderProducts();renderCart();
 </script>
 </body></html>
