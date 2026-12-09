@@ -46,7 +46,7 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 <a class="btn" href="#products">تصفّح المنتجات</a></div>
 <div class="hero-art"><div class="device">🛍️</div></div>
 </div>
-<div class="notice">الأسعار المعروضة أسعار بيع مبدئية مقترحة بالجنيه المصري، محسوبة انطلاقًا من أسعار معروضة على Temu وليست عروضًا مؤكدة من المورد. راجع السعر والتوافر والشحن والضرائب قبل اعتماد الطلب. لم يتم التحقق بعد من أن كل سعر أقل من Amazon لنفس الموديل والمواصفات.</div>
+<div class="notice">الأسعار المعروضة مبدئية واسترشادية بالجنيه المصري. بعض المنتجات الجديدة جرى الاستدلال على سعرها من عروض Jumia Egypt، والمنتجات السابقة من Temu؛ هذه الأسعار ليست أسعار جملة أو عروض موردين مؤكدة. تحقق من السعر والتوافر والشحن والضمان قبل اعتماد أي طلب.</div>
 <section id="categories"><div class="section-head"><h2>تسوّق حسب القسم</h2><span class="muted">اختر القسم لعرض منتجاته</span></div>
 <div class="categories">
 <button class="cat active" data-category="all"><b>🛍️</b>كل المنتجات</button>
@@ -108,7 +108,7 @@ function renderProducts(){
  const sort=document.getElementById("sort").value;
  if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
  document.getElementById("productCount").textContent=list.length+" منتجات";
- document.getElementById("productGrid").innerHTML=list.length?list.map(p=>'<article class="card">'+(p.image?'<div class="product-photo-wrap"><img class="product-photo" loading="lazy" src="'+p.image+'" alt="'+escapeHtml(p.name)+'" onerror="this.closest(\'.product-photo-wrap\').innerHTML=\'<div class=product-art>\'+\'📦\'+\'</div>\'"></div>':'<div class="product-art">'+p.icon+'</div>')+'<h3>'+escapeHtml(p.name)+'</h3><div class="price">'+money(p.price)+'</div><div class="source">سعر بيع مبدئي • تكلفة Temu المعروضة: '+money(p.cost)+'</div><p>'+escapeHtml(p.description)+'</p><div class="actions"><button onclick="addToCart(\''+p.id+'\')">أضف للسلة</button><a class="outline" href="'+p.url+'" target="_blank" rel="noopener">المصدر</a></div></article>').join(""):'<div class="empty">لا توجد منتجات مطابقة للبحث.</div>';
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>'<article class="card">'+(p.image?'<div class="product-photo-wrap"><img class="product-photo" loading="lazy" src="'+p.image+'" alt="'+escapeHtml(p.name)+'" onerror="this.closest(\'.product-photo-wrap\').innerHTML=\'<div class=product-art>\'+\'📦\'+\'</div>\'"></div>':'<div class="product-art">'+p.icon+'</div>')+'<h3>'+escapeHtml(p.name)+'</h3><div class="price">'+money(p.price)+'</div><div class="source">سعر بيع مبدئي • السعر المرجعي على '+escapeHtml(p.source)+': '+money(p.cost)+'</div><p>'+escapeHtml(p.description)+'</p><div class="actions"><button onclick="addToCart(\''+p.id+'\')">أضف للسلة</button><a class="outline" href="'+p.url+'" target="_blank" rel="noopener">المصدر</a></div></article>').join(""):'<div class="empty">لا توجد منتجات مطابقة للبحث.</div>';
 }
 function save(){localStorage.setItem("tm_cart_v2",JSON.stringify(cart));renderCart()}
 function addToCart(id){cart[id]=(cart[id]||0)+1;save();document.getElementById("cart").scrollIntoView({behavior:"smooth"})}
