@@ -67,7 +67,7 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 <button class="cat" data-category="daily"><b>✨</b>منتجات يومية</button>
 </div></section>
 <section id="products"><div class="section-head"><h2>أمثلة على المنتجات التي سنوفرها</h2><span class="muted" id="productCount">10 منتجات</span></div>
-<div class="toolbar"><input id="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"><select id="sort" aria-label="ترتيب المنتجات"><option value="default">الترتيب الافتراضي</option><option value="low">السعر: من الأقل للأعلى</option><option value="high">السعر: من الأعلى للأقل</option></select></div>
+<div class="toolbar"><input id="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"><select id="sort" aria-label="ترتيب المنتجات"><option value="default">الترتيب الافتراضي</option></select></div>
 <div class="grid" id="productGrid"></div>
 </section>
 <section id="partners"><div class="section-head"><h2>للمحلات وأصحاب الأنشطة</h2><span class="muted">انضم إلى شركاء Tech Market</span></div><div class="panel"><h3>اعرض منتجات محلك بدون اشتراك شهري</h3><p class="muted">أنت تحتفظ ببضاعتك وتحدد أسعارك، ونحن نساعدك في عرض المنتجات واستقبال العملاء. يتم الاتفاق على عمولة واضحة عن كل عملية بيع مكتملة فقط.</p><ul class="muted"><li>لا نطلب منك تسليم مخزون أو دفع مقدم.</li><li>أنت تؤكد توافر المنتج وسعره قبل قبول الطلب.</li><li>نسبة العمولة وطريقة التسليم تُتفقان كتابةً قبل بدء التعاون.</li></ul><a class="btn" href="https://wa.me/201092752793?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%B5%D8%A7%D8%AD%D8%A8%20%D9%85%D8%AD%D9%84%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D8%A5%D9%84%D9%89%20%D8%B4%D8%B1%D9%83%D8%A7%D8%A1%20Tech%20Market.%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D9%88%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A9." target="_blank" rel="noopener">تواصل للانضمام كشريك</a></div></section><section id="cart"><div class="section-head"><h2>سلة المشتريات</h2><button class="secondary" onclick="clearCart()">إفراغ السلة</button></div>
@@ -155,8 +155,7 @@ function renderProducts(){
  const q=document.getElementById("search").value.trim().toLowerCase();
  let list=products.filter(p=>(activeCategory==="all"||p.category===activeCategory)&&(!q||(p.name+" "+p.description).toLowerCase().includes(q)));
  const sort=document.getElementById("sort").value;
- if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
- document.getElementById("productCount").textContent=list.length+" منتجات";
+ document.getElementById("productCount").textContent=list.length+" أمثلة";
  document.getElementById("productGrid").innerHTML=list.length?list.map(p=>'<article class="card">'+(p.image?'<div class="product-photo-wrap"><img class="product-photo" loading="lazy" src="'+p.image+'" alt="'+escapeHtml(p.name)+'" onerror="this.closest(\'.product-photo-wrap\').innerHTML=\'<div class=product-art>\'+\'📦\'+\'</div>\'"></div>':'<div class="product-art">'+p.icon+'</div>')+'<h3>'+escapeHtml(p.name)+'</h3><div class="price">السعر عند التأكيد</div><div class="source">السعر والتوافر: يُؤكدهما المحل الشريك قبل الطلب</div><p>'+escapeHtml(p.description)+'</p><div class="actions"><button onclick="addToCart(\''+p.id+'\')">أضف لقائمة الاستفسار</button><a class="outline" href="'+p.url+'" target="_blank" rel="noopener">المصدر</a></div></article>').join(""):'<div class="empty">لا توجد منتجات مطابقة للبحث.</div>';
 }
 function save(){localStorage.setItem("tm_cart_v2",JSON.stringify(cart));renderCart()}
@@ -170,7 +169,7 @@ function renderCart(){
  if(!entries.length){box.textContent="السلة فارغة حاليًا.";box.className="muted";totalBox.hidden=true;return}
  box.className="";let total=0;
  box.innerHTML=entries.map(([id,q])=>{const p=products.find(x=>x.id===id);total+=p.price*q;return '<div class="cart-row"><div><strong>'+escapeHtml(p.name)+'</strong><div class="source">'+money(p.price)+' للقطعة</div></div><div class="qty"><button class="secondary" onclick="changeQty(\''+id+'\',-1)">−</button><b>'+q+'</b><button class="secondary" onclick="changeQty(\''+id+'\',1)">+</button></div></div>'}).join("");
- totalBox.hidden=false;document.getElementById("totalValue").textContent=money(total);
+ totalBox.hidden=false;document.getElementById("totalValue").textContent="يُحدد بعد تأكيد المحل";
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeCategory=b.dataset.category;renderProducts()}));
@@ -179,7 +178,7 @@ document.getElementById("orderForm").addEventListener("submit",e=>{
  e.preventDefault();const items=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?p.name+" × "+q:""}).filter(Boolean).join("\n")||"لم يتم اختيار منتج من السلة";
  const total=0;
  const mode=document.getElementById("deliveryMode").value;const chosen=shippingCenters.find(x=>x.id===document.getElementById("shippingCenter").value);const pickupText=mode==="pickup"?(chosen?"استلام من مركز: "+chosen.name+"\nالعنوان: "+chosen.address+"\nالهاتف: "+chosen.phone:"لم يتم اختيار مركز شحن"):"توصيل إلى عنوان العميل: "+document.getElementById("area").value;
- const msg="طلب جديد من موقع Tech Market\nالاسم: "+document.getElementById("customer").value+"\nالهاتف: "+document.getElementById("phone").value+"\nمنطقة التوصيل: "+document.getElementById("area").value+"\nطريقة الاستلام: "+pickupText+"\nالمنتجات:\n"+items+"\nالسعر النهائي (يؤكده المحل): "+money(total)+" (بدون التوصيل)\nملاحظات: "+document.getElementById("notes").value+"\n\nهذا استفسار غير ملزم. يرجى تأكيد السعر والتوافر والتوصيل وسياسة الاستبدال قبل موافقة العميل على الشراء.";
+ const msg="طلب جديد من موقع Tech Market\nالاسم: "+document.getElementById("customer").value+"\nالهاتف: "+document.getElementById("phone").value+"\nمنطقة التوصيل: "+document.getElementById("area").value+"\nطريقة الاستلام: "+pickupText+"\nالمنتجات:\n"+items+"\nالسعر النهائي: يُؤكده المحل قبل الشراء\nملاحظات: "+document.getElementById("notes").value+"\n\nهذا استفسار غير ملزم. يرجى تأكيد السعر والتوافر والتوصيل وسياسة الاستبدال قبل موافقة العميل على الشراء.";
  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
 });
 document.getElementById("year").textContent=new Date().getFullYear();renderShippingCenters();renderProducts();renderCart();
