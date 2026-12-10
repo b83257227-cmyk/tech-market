@@ -37,6 +37,12 @@ label{display:block;margin:10px 0 5px;font-size:14px;color:var(--muted)}textarea
 .cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.qty{display:flex;align-items:center;gap:8px}.qty button{padding:4px 10px}.total{display:flex;justify-content:space-between;font-size:18px;font-weight:900;padding-top:14px;color:var(--cyan)}
 footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px;margin-top:30px}
 small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+
+.modal{position:fixed;inset:0;z-index:20;background:#000b;display:grid;place-items:center;padding:18px}
+.modal[hidden]{display:none}.modal-card{width:min(560px,100%);max-height:85vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 24px 80px #0009}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal-head h2{margin:0;font-size:21px}
+.modal-card h3{margin:10px 0}.modal-card p,.modal-card li{color:var(--muted);font-size:14px}.modal-card ul{padding-right:22px}
+
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-art{min-height:180px}.grid{grid-template-columns:1fr 1fr}.columns{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}nav{gap:10px}.nav{align-items:flex-start}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.logo{font-size:18px}nav{font-size:12px}}
 </style>
@@ -66,7 +72,7 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 <button class="cat" data-category="computer"><b>💻</b>ملحقات الكمبيوتر</button>
 <button class="cat" data-category="daily"><b>✨</b>منتجات يومية</button>
 </div></section>
-<section id="products"><div class="section-head"><h2>أمثلة على المنتجات التي سنوفرها</h2><span class="muted" id="productCount">10 منتجات</span></div>
+<section id="products"><div class="section-head"><h2>كتالوج منتجات Tech Market</h2><span class="muted" id="productCount">10 منتجات</span></div>
 <div class="toolbar"><input id="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"><select id="sort" aria-label="ترتيب المنتجات"><option value="default">الترتيب الافتراضي</option></select></div>
 <div class="grid" id="productGrid"></div>
 </section>
@@ -91,6 +97,15 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 <div class="panel" id="about"><h3>عن Tech Market</h3><p class="muted">منصة تربط العملاء بالمحلات المحلية. نعرض المنتجات ونسهّل الطلب، بينما يحتفظ المحل بالمخزون ويجهز المنتج.</p><h3>كيف يعمل المتجر؟</h3><ul class="muted"><li>المحل الشريك يحدد السعر والتوافر.</li><li>نستقبل استفسارك ونراجع المنتج مع المحل.</li><li>نؤكد السعر والتوصيل قبل موافقتك.</li><li>لا نطلب شراء مخزون مقدمًا.</li></ul><h3>سياسة الطلب</h3><ul class="muted"><li>نتأكد من الموديل والمواصفات قبل التأكيد.</li><li>نراجع السعر النهائي والتوافر.</li><li>نوضح تكلفة التوصيل وموعده.</li><li>نوضح سياسة الاستبدال والضمان كتابةً.</li><li>لا يُعتبر الاستفسار طلب شراء مؤكدًا إلا بعد موافقتك على السعر النهائي.</li></ul><p class="muted">الدفع الإلكتروني غير مفعّل حاليًا. الطلبات تُرسل للمراجعة عبر واتساب، ولا يتم تحصيل أموال قبل تأكيد تفاصيل الطلب.</p></div></div></section>
 </main>
 <footer><div class="wrap">© <span id="year"></span> Tech Market — تقنيّاتك اليومية، ببساطة</div></footer>
+
+<div id="productModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-card">
+  <div class="modal-head"><h2 id="modalTitle">تفاصيل المنتج</h2><button type="button" class="secondary" onclick="closeDetails()" aria-label="إغلاق">إغلاق ×</button></div>
+  <div id="modalBody"></div>
+  <button type="button" id="modalAdd" style="width:100%;margin-top:16px">أضف لقائمة الاستفسار</button>
+ </div>
+</div>
+
 <script>
 const WHATSAPP_NUMBER="201092752793";
 const products=[
@@ -114,6 +129,16 @@ const products=[
 {id:"retro-4k",name:"جهاز ألعاب Retro 4K بسعة 64GB",category:"gaming",icon:"🕹️",image:"https://eg.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/16/8661521/1.jpg?9636",cost:799,price:919,description:"جهاز ألعاب منزلي مع مساحة تخزين 64GB؛ عدد الألعاب والتوافق الفعلي يُراجعان مع البائع.",source:"Jumia Egypt",url:"https://www.jumia.com.eg/general-4k-64-10000-125166861.html"},
 {id:"ps4-controller",name:"يد تحكم لاسلكية متوافقة مع PS4",category:"gaming",icon:"🎮",image:"https://eg.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/70/8648331/1.jpg?7349",cost:587,price:679,description:"يد تحكم لاسلكية متوافقة مع PlayStation 4. المنتج ليس من Sony؛ راجع التوافق والتقييمات.",source:"Jumia Egypt",url:"https://www.jumia.com.eg/generic-controller-4-wireless-controller-for-playstation-4-black-133846807.html"},
 {id:"hollyland-a2",name:"مايك Hollyland LARK A2 Mini Duo",category:"computer",icon:"🎙️",image:"https://eg.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/56/0332531/1.jpg?5267",cost:1749,price:1999,description:"نظام مايك لاسلكي صغير بمرسلين ومستقبل USB-C. تحقق من توافق جهازك ومحتويات العبوة.",source:"Jumia Egypt",url:"https://www.jumia.com.eg/hollyland-lark-a2-mini-duo-with-usb-c-rx-wireless-microphone-135233065.html"}
+
+
+{id:"mouse-wireless",name:"ماوس لاسلكي صامت",category:"computer",icon:"🖱️",description:"ماوس لاسلكي للاستخدام اليومي في الدراسة والعمل، بتصميم مريح وحجم مناسب للحقيبة.",features:["اتصال لاسلكي بمستقبل USB أو Bluetooth حسب النسخة","أزرار للنقر وعجلة تمرير","نوع البطارية والتوافق يؤكدهما المحل قبل الطلب"]},
+{id:"keyboard-compact",name:"لوحة مفاتيح مدمجة",category:"computer",icon:"⌨️",description:"لوحة مفاتيح عملية للمكتب والمساحات الصغيرة، مناسبة للأجهزة المتوافقة.",features:["تصميم مدمج لتوفير مساحة المكتب","تخطيط عربي/إنجليزي حسب النسخة","نوع الاتصال وتخطيط الأزرار يؤكدهما المحل"]},
+{id:"usb-hub",name:"موزع منافذ USB متعدد",category:"computer",icon:"🔗",description:"موزع منافذ لتوصيل أكثر من ملحق بالكمبيوتر أو اللابتوب.",features:["عدة منافذ USB","مناسب للملحقات المتوافقة","سرعة نقل البيانات وعدد المنافذ يؤكدهما المحل"]},
+{id:"laptop-stand",name:"حامل لابتوب قابل للتعديل",category:"computer",icon:"💻",description:"حامل مكتبي يساعد على رفع شاشة اللابتوب وترتيب مساحة العمل.",features:["زوايا ارتفاع قابلة للتعديل حسب الموديل","تصميم قابل للطي في بعض النسخ","المقاس والخامة والحمولة يراجعها المحل"]},
+{id:"phone-tripod",name:"حامل هاتف ثلاثي للتصوير",category:"phone",icon:"📸",description:"حامل هاتف للتصوير ومكالمات الفيديو وصناعة المحتوى.",features:["قاعدة ثلاثية الأرجل","مشبك هاتف قابل للتعديل","الارتفاع وطريقة التحكم عن بعد حسب النسخة"]},
+{id:"desk-light",name:"مصباح مكتب LED",category:"lighting",icon:"💡",description:"إضاءة مكتبية للمذاكرة والعمل بتصميم يناسب المكاتب.",features:["إضاءة LED","مستويات السطوع حسب الموديل","مصدر الطاقة يؤكده المحل"]},
+{id:"smart-plug",name:"مقبس كهربائي ذكي",category:"home",icon:"🔌",description:"مقبس ذكي للتحكم في الأجهزة المنزلية المتوافقة حسب الموديل.",features:["تشغيل وإيقاف عن بُعد في الموديلات المدعومة","التأكد من توافق التطبيق والشبكة","قدرة التحميل ومواصفات السلامة يراجعها المحل"]},
+{id:"gaming-pad",name:"ماوس باد للألعاب",category:"gaming",icon:"🎮",description:"سطح ماوس واسع للاستخدام المكتبي والألعاب.",features:["سطح مخصص لحركة الماوس","قاعدة مانعة للانزلاق حسب النسخة","المقاس والخامة يؤكدهما المحل"]}
 
 ];
 let cart=JSON.parse(localStorage.getItem("tm_cart_v2")||"{}");
@@ -156,8 +181,20 @@ function renderProducts(){
  let list=products.filter(p=>(activeCategory==="all"||p.category===activeCategory)&&(!q||(p.name+" "+p.description).toLowerCase().includes(q)));
  const sort=document.getElementById("sort").value;
  document.getElementById("productCount").textContent=list.length+" أمثلة";
- document.getElementById("productGrid").innerHTML=list.length?list.map(p=>'<article class="card">'+(p.image?'<div class="product-photo-wrap"><img class="product-photo" loading="lazy" src="'+p.image+'" alt="'+escapeHtml(p.name)+'" onerror="this.closest(\'.product-photo-wrap\').innerHTML=\'<div class=product-art>\'+\'📦\'+\'</div>\'"></div>':'<div class="product-art">'+p.icon+'</div>')+'<h3>'+escapeHtml(p.name)+'</h3><div class="price">السعر عند التأكيد</div><div class="source">السعر والتوافر: يُؤكدهما المحل الشريك قبل الطلب</div><p>'+escapeHtml(p.description)+'</p><div class="actions"><button onclick="addToCart(\''+p.id+'\')">أضف لقائمة الاستفسار</button><a class="outline" href="'+p.url+'" target="_blank" rel="noopener">المصدر</a></div></article>').join(""):'<div class="empty">لا توجد منتجات مطابقة للبحث.</div>';
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>'<article class="card">'+(p.image?'<div class="product-photo-wrap"><img class="product-photo" loading="lazy" src="'+p.image+'" alt="'+escapeHtml(p.name)+'" onerror="this.closest(\'.product-photo-wrap\').innerHTML=\'<div class=product-art>\'+\'📦\'+\'</div>\'"></div>':'<div class="product-art">'+p.icon+'</div>')+'<h3>'+escapeHtml(p.name)+'</h3><div class="price">السعر عند التأكيد</div><div class="source">السعر والتوافر: يُؤكدهما المحل الشريك قبل الطلب</div><p>'+escapeHtml(p.description)+'</p><div class="actions"><button onclick="addToCart(\''+p.id+'\')">أضف لقائمة الاستفسار</button><button class="outline" onclick="showDetails(\''+p.id+'\')">تفاصيل المنتج</button></div></article>').join(""):'<div class="empty">لا توجد منتجات مطابقة للبحث.</div>';
 }
+
+function showDetails(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ document.getElementById("modalTitle").textContent=p.name;
+ const features=p.features||["المواصفات الدقيقة والموديل واللون يراجعها المحل قبل تأكيد الطلب."];
+ document.getElementById("modalBody").innerHTML='<p>'+escapeHtml(p.description)+'</p><h3>تفاصيل ومواصفات</h3><ul>'+features.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul><div class="notice">السعر والتوافر والضمان ومدة التوصيل يتم تأكيدها من المحل الشريك قبل موافقتك على الشراء.</div>';
+ document.getElementById("modalAdd").onclick=()=>{addToCart(id);closeDetails()};
+ document.getElementById("productModal").hidden=false;
+}
+function closeDetails(){document.getElementById("productModal").hidden=true}
+document.getElementById("productModal")?.addEventListener("click",e=>{if(e.target.id==="productModal")closeDetails()});
+
 function save(){localStorage.setItem("tm_cart_v2",JSON.stringify(cart));renderCart()}
 function addToCart(id){cart[id]=(cart[id]||0)+1;save();document.getElementById("cart").scrollIntoView({behavior:"smooth"})}
 function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save()}
