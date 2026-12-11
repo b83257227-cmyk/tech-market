@@ -186,6 +186,53 @@ body{background:radial-gradient(ellipse at 78% 0%,#3b2114 0,transparent 31%),rad
 .how-step{background:linear-gradient(145deg,#1a2027,#11151a);border-color:#383d44}
 footer .wrap{line-height:2.1}
 @media(max-width:760px){.luxury-hero{grid-template-columns:1fr;min-height:0;padding:38px 0 28px}.hero-visual{height:300px}.hero-product{width:65%;height:70%}.editorial-grid{grid-template-columns:1fr}.editorial-card{min-height:150px}.brand-strip{align-items:flex-start;gap:10px;flex-direction:column}.brand-strip h2{font-size:22px}.product-photo-wrap{height:190px!important}}
+
+/* New visual direction: clean premium electronics retail */
+:root{--bg:#f4f5f6;--panel:#fff;--panel2:#fff;--line:#e1e5e9;--text:#171b21;--muted:#68727e;--cyan:#d97732;--blue:#f2a45f;--green:#25845b}
+body{background:#f4f5f6;color:#171b21}
+header{background:#ffffffed;border-bottom:1px solid #e4e7ea;box-shadow:0 4px 18px #1a25300a}
+.logo{color:#171b21}.logo span{color:#df762e}
+nav{color:#515b67}nav a:hover{color:#d97732}
+button,.btn{background:#171b21;color:#fff;box-shadow:none;border-radius:9px}
+button:hover,.btn:hover{background:#303944}
+.btn.secondary,button.secondary{background:#fff;color:#202832;border:1px solid #d7dde3}
+.hero{padding-top:48px}
+.luxury-hero{min-height:510px}
+.hero-copy{padding:10px 0}
+.hero h1{color:#171b21;font-weight:900}
+.hero p{color:#5e6874}
+.hero-visual{background:linear-gradient(135deg,#f8f8f7,#e7eaed);border:1px solid #dfe3e6;box-shadow:0 25px 60px #1b26300d}
+.hero-orbit{border-color:#d0d5da}.hero-product svg{width:100%;height:100%;overflow:visible}
+.floating-note{background:#fff;border:1px solid #e1e5e9;color:#171b21;box-shadow:0 10px 30px #15202b12}
+.floating-note small{color:#d97732}
+.notice{background:#fff7ed;border-color:#f1d0ad;color:#72431f}
+.value-item,.how-step,.panel{background:#fff;border-color:#e3e7eb;box-shadow:0 8px 28px #1a25300a}
+.value-item b{color:#1b2027}.value-item span{color:#69737e}
+.value-icon{background:#fff1e5}
+.brand-strip{border-color:#e2e6e9}.brand-strip h2{color:#171b21}
+.editorial-card{background:#fff;border-color:#e1e5e9;box-shadow:0 8px 28px #1a25300a}
+.editorial-card h3{color:#171b21}.editorial-card p{color:#65707b}
+.categories .cat{background:#fff;color:#1b2027;border-color:#e1e5e9;box-shadow:0 6px 18px #17202a08}
+.categories .cat.active,.categories .cat:hover{background:#fff4e9;border-color:#e7a16a}
+.toolbar input,.toolbar select,input,textarea,select{background:#fff;color:#1b2027;border-color:#d8dee4}
+.grid .card{background:#fff;border-color:#e4e8eb;box-shadow:0 8px 25px #1a25300a}
+.card:hover{border-color:#e3a16d;box-shadow:0 15px 35px #1a253015}
+.product-photo-wrap.vector-product{height:220px!important;position:relative;overflow:hidden;padding:0!important;background:#f1f3f5!important;border:0!important}
+.product-illustration{display:block;width:100%;height:100%;object-fit:cover}
+.art-label{position:absolute;bottom:10px;right:10px;background:#fffE;border:1px solid #e3e7eb;color:#66717c;border-radius:99px;padding:3px 10px;font-size:10px}
+.product-photo-wrap.vector-product:after{display:none!important}
+.product-tag{background:#fff3e8!important;border-color:#f0d3b8!important;color:#9a511f!important}
+.product-meta .source{color:#78818b}
+.card h3{color:#1b2027}.card p{color:#66717c}
+.price{background:#fff4e9;border-color:#f0d7c0;color:#a95b24}
+.product-specs span{background:#f5f6f7;border-color:#e7eaed;color:#58636f}
+.outline{background:#fff!important;color:#202832!important;border-color:#d4dbe1!important}
+.columns .panel{background:#fff}.pickup-panel{background:#f8f9fa;border-color:#e2e6e9}
+.shipping-choice{background:#fff;color:#29313a;border-color:#dfe4e8}.shipping-choice.active{background:#fff4e9;border-color:#df8c4e}
+.cart-row{border-color:#e6e9ec}.total{color:#b45d25}
+footer{background:#fff;color:#68727e;border-color:#e2e6e9}
+.modal-card{background:#fff;border-color:#e1e5e9}.modal-card p,.modal-card li{color:#66717c}
+@media(max-width:760px){.luxury-hero{min-height:0}.hero-visual{height:300px}.product-photo-wrap.vector-product{height:165px!important}}
 </style>
 </head>
 <body>
@@ -335,6 +382,17 @@ document.getElementById("deliveryMode").addEventListener("change",e=>{
 
 function categoryLabel(category){return ({"airpods-new":"AirPods جديدة","airpods-used":"AirPods مستعملة","cables":"كابلات","cases-iphone":"جرابات iPhone","cases-samsung":"جرابات Samsung","cases-xiaomi":"جرابات Xiaomi","cases-other":"جرابات ماركات أخرى","powerbank":"باور بانك","other":"إكسسوارات متنوعة"})[category]||"إكسسوارات"}
 function categoryLabel(category){return ({"airpods-new":"AirPods جديدة","airpods-used":"AirPods مستعملة","cables":"كابلات","cases-iphone":"جرابات iPhone","cases-samsung":"جرابات Samsung","cases-xiaomi":"جرابات Xiaomi","cases-other":"جرابات ماركات أخرى","powerbank":"باور بانك","other":"إكسسوارات متنوعة"})[category]||"إكسسوارات"}
+function productArtwork(p){
+ const cat=p.category||"other";
+ const common='<defs><linearGradient id="silver" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cbd2d8"/></linearGradient><linearGradient id="dark" x2="1" y2="1"><stop stop-color="#56616e"/><stop offset="1" stop-color="#151d28"/></linearGradient><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffc17c"/><stop offset="1" stop-color="#ed762d"/></linearGradient><filter id="s"><feGaussianBlur stdDeviation="8"/></filter></defs>';
+ let shape="";
+ if(cat==="airpods-new"||cat==="airpods-used") shape='<ellipse cx="250" cy="290" rx="125" ry="17" fill="#9ca3aa" opacity=".25" filter="url(#s)"/><rect x="145" y="170" width="210" height="125" rx="54" fill="url(#silver)" stroke="#aeb7bf" stroke-width="3"/><path d="M148 220 Q250 255 352 220" fill="none" stroke="#b6bec5" stroke-width="3"/><circle cx="250" cy="270" r="5" fill="#aab2b9"/><g fill="#fff" stroke="#c3cbd2" stroke-width="3"><path d="M192 55 Q155 42 151 82 L159 172 Q162 198 183 185 Q193 179 193 158 L194 94 Q209 78 192 55Z"/><path d="M308 55 Q345 42 349 82 L341 172 Q338 198 317 185 Q307 179 307 158 L306 94 Q291 78 308 55Z"/></g>';
+ else if(cat==="cables") shape='<ellipse cx="250" cy="292" rx="140" ry="18" fill="#9ca3aa" opacity=".22" filter="url(#s)"/><path d="M125 190 C125 65 365 65 365 190 C365 315 135 315 135 190 C135 105 320 105 320 190 C320 255 180 255 180 190 C180 150 280 150 280 190" fill="none" stroke="#303b49" stroke-width="22" stroke-linecap="round"/><path d="M125 190 C125 65 365 65 365 190 C365 315 135 315 135 190 C135 105 320 105 320 190 C320 255 180 255 180 190 C180 150 280 150 280 190" fill="none" stroke="#778492" stroke-width="3" stroke-linecap="round"/><rect x="264" y="177" width="48" height="26" rx="8" fill="url(#silver)" stroke="#98a3ad" stroke-width="2"/>';
+ else if(cat.startsWith("cases-")) shape='<rect x="170" y="28" width="160" height="285" rx="34" fill="url(#silver)" stroke="#9da8b2" stroke-width="4"/><rect x="181" y="39" width="138" height="263" rx="27" fill="#dce3e8" stroke="#b5c0c9" stroke-width="2"/><rect x="195" y="54" width="54" height="76" rx="18" fill="#9ca8b3"/><circle cx="214" cy="74" r="9" fill="#263443"/><circle cx="238" cy="74" r="9" fill="#263443"/><circle cx="214" cy="104" r="9" fill="#263443"/><path d="M270 160 Q305 145 308 183" fill="none" stroke="#fff" stroke-width="7" opacity=".8"/>';
+ else if(cat==="powerbank") shape='<ellipse cx="250" cy="294" rx="115" ry="18" fill="#9ca3aa" opacity=".25" filter="url(#s)"/><rect x="150" y="55" width="200" height="240" rx="30" fill="url(#dark)" stroke="#8793a0" stroke-width="3"/><rect x="170" y="78" width="160" height="8" rx="4" fill="#9ca8b4" opacity=".65"/><rect x="210" y="115" width="80" height="42" rx="10" fill="#111923" stroke="#75818e"/><text x="250" y="143" font-size="21" fill="#f2b477" text-anchor="middle" font-weight="700">100%</text><circle cx="250" cy="258" r="7" fill="#f0ad72"/>';
+ else if(cat==="other") shape='<rect x="170" y="80" width="160" height="195" rx="28" fill="url(#silver)" stroke="#aab4bd" stroke-width="3"/><rect x="190" y="100" width="120" height="155" rx="18" fill="#eef1f3"/><rect x="220" y="55" width="60" height="32" rx="9" fill="url(#dark)"/><circle cx="250" cy="225" r="10" fill="#e9a36d"/>';
+ return '<svg class="product-illustration" viewBox="0 0 500 340" role="img" aria-label="رسم توضيحي لفئة '+escapeHtml(categoryLabel(cat))+'" xmlns="http://www.w3.org/2000/svg">'+common+'<rect x="0" y="0" width="500" height="340" rx="24" fill="#f1f3f5"/><circle cx="420" cy="45" r="85" fill="#e4e9ee"/><circle cx="72" cy="300" r="110" fill="#e8ecef"/>'+shape+'</svg>';
+}
 function renderProducts(){
  const q=document.getElementById("search").value.trim().toLowerCase();
  let list=products.filter(p=>(activeCategory==="all"||p.category===activeCategory)&&(!q||(p.name+" "+p.description+" "+(p.features||[]).join(" ")).toLowerCase().includes(q)));
@@ -346,9 +404,7 @@ function renderProducts(){
  const grid=document.getElementById("productGrid");
  if(!list.length){grid.innerHTML='<div class="empty">لا توجد منتجات مطابقة للبحث.</div>';return;}
  grid.innerHTML=list.map(p=>{
-  const photo=p.image
-   ? '<div class="product-photo-wrap"><div class="product-art">'+escapeHtml(p.icon||"📦")+'</div><img class="product-photo" loading="lazy" src="'+escapeHtml(p.image)+'" alt="'+escapeHtml(p.name)+'" onerror="this.remove()"></div>'
-   : '<div class="product-art">'+escapeHtml(p.icon||"📦")+'</div>';
+  const photo='<div class="product-photo-wrap vector-product">'+productArtwork(p)+'<span class="art-label">رسم توضيحي للفئة</span></div>';
   const specs=(p.features||[]).slice(0,2).map(x=>'<span>'+escapeHtml(x)+'</span>').join("");
   return '<article class="card">'+photo+
    '<div class="product-meta"><span class="product-tag">'+escapeHtml(categoryLabel(p.category))+'</span><span class="source">تحقق من التوافر</span></div>'+
@@ -357,12 +413,11 @@ function renderProducts(){
    '<div class="actions"><button onclick="addToCart(\''+p.id+'\')">أضف للاستفسار</button><button class="outline" onclick="showDetails(\''+p.id+'\')">التفاصيل</button></div></article>';
  }).join("");
 }
-
 function showDetails(id){
  const p=products.find(x=>x.id===id);if(!p)return;
  document.getElementById("modalTitle").textContent=p.name;
  const features=p.features||["المواصفات الدقيقة والموديل واللون يراجعها المحل قبل تأكيد الطلب."];
- document.getElementById("modalBody").innerHTML=(p.image?'<img class="modal-product-image" src="'+escapeHtml(p.image)+'" alt="'+escapeHtml(p.name)+'">':"")+'<p>'+escapeHtml(p.description)+'</p><h3>تفاصيل ومواصفات المنتج</h3><ul>'+features.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul><div class="notice">الصورة مرجعية من صفحة خارجية وليست إثباتًا لمخزون المحل. اطلب صورة حديثة للقطعة الفعلية قبل الشراء.</div>'+(p.imageSource?'<p><a href="'+escapeHtml(p.imageSource)+'" target="_blank" rel="noopener">مصدر الصورة / صفحة المنتج المرجعية ↗</a></p>':"")+'<p><a href="./references.html">راجع مصادر وإرشادات Tech Market</a></p>';
+ document.getElementById("modalBody").innerHTML=productArtwork(p)+'<p>'+escapeHtml(p.description)+'</p><h3>تفاصيل ومواصفات المنتج</h3><ul>'+features.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul><div class="notice">الصورة مرجعية من صفحة خارجية وليست إثباتًا لمخزون المحل. اطلب صورة حديثة للقطعة الفعلية قبل الشراء.</div>'+(p.imageSource?'<p><a href="'+escapeHtml(p.imageSource)+'" target="_blank" rel="noopener">مصدر الصورة / صفحة المنتج المرجعية ↗</a></p>':"")+'<p><a href="./references.html">راجع مصادر وإرشادات Tech Market</a></p>';
  document.getElementById("modalAdd").onclick=()=>{addToCart(id);closeDetails()};
  document.getElementById("productModal").hidden=false;
 }
