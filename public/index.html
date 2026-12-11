@@ -366,6 +366,11 @@ body.light-mode .drawer-links a,body.light-mode .drawer-action{background:#f5f2e
 body.light-mode .card,body.light-mode .panel,body.light-mode .editorial-card{background:#fff;color:#202329;border-color:#ded8cf}
 body.light-mode .card p,body.light-mode .muted{color:#666}
 
+
+/* Tech Market AI shopping assistant */
+.ai-assistant{margin:30px 0 18px;padding:22px;border:1px solid #1c6680;border-radius:24px;background:radial-gradient(circle at 90% 0%,#164d69 0,transparent 42%),linear-gradient(145deg,#0d2034,#091522);box-shadow:0 18px 55px #0004}
+.ai-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}.ai-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(140deg,#20d5ee,#287cff);color:#061421;font-size:24px;font-weight:900}.ai-head h2{margin:0;font-size:22px}.ai-assistant p{color:#b8cddd;margin:6px 0 14px}.ai-prompts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.ai-prompt{border:1px solid #28607a;background:#102d43;color:#d8f5ff;border-radius:999px;padding:8px 12px;font-size:12px}.ai-input-row{display:flex;gap:9px}.ai-input-row input{flex:1;min-width:0;background:#071522;border-color:#28516b}.ai-answer{white-space:pre-wrap;background:#071522;border:1px solid #23465e;border-radius:14px;padding:15px;margin-top:13px;min-height:60px;color:#effaff}.ai-answer:empty{display:none}.ai-meta{font-size:12px;color:#91afc3!important;margin-top:10px!important}.ai-supplier-note{border-top:1px solid #24465c;margin-top:15px;padding-top:12px;font-size:13px;color:#b9cddd}.ai-assistant button:disabled{opacity:.6;cursor:wait}
+@media(max-width:600px){.ai-assistant{padding:16px}.ai-input-row{flex-direction:column}.ai-input-row button{width:100%}}
 </style>
 </head>
 <body>
@@ -435,7 +440,16 @@ body.light-mode .card p,body.light-mode .muted{color:#666}
 <button class="cat" data-category="other"><b>✨</b>إكسسوارات أخرى</button>
 </div></section>
 <section class="editorial-grid"><a class="editorial-card" href="./authenticity.html"><span>BUY SMART / 01</span><h3>إزاي تفحص AirPods؟</h3><p>رقم الموديل، الرقم التسلسلي، الاقتران، وتجربة الصوت.</p><b>اقرأ الدليل ←</b></a><a class="editorial-card" href="./guides.html#cables"><span>BUY SMART / 02</span><h3>اختيار الكابل والشاحن</h3><p>القدرة، البروتوكولات، ونوع المنفذ المناسب لجهازك.</p><b>اقرأ الدليل ←</b></a><a class="editorial-card" href="./guides.html#powerbanks"><span>BUY SMART / 03</span><h3>قبل شراء باور بانك</h3><p>السعة، القدرة، المنافذ، وسلامة البطارية.</p><b>اقرأ الدليل ←</b></a></section>
-<section id="how"><div class="section-head"><h2>تجربة شراء واضحة</h2><span class="muted">3 خطوات بسيطة</span></div><div class="how-grid"><div class="how-step"><strong>01 — اختار المنتج</strong><span class="muted">راجع التفاصيل وحدد الموديل المناسب.</span></div><div class="how-step"><strong>02 — ابعت استفسارك</strong><span class="muted">أضف المنتجات لقائمة الاستفسار وأرسلها عبر واتساب.</span></div><div class="how-step"><strong>03 — أكّد قبل الدفع</strong><span class="muted">المحل يؤكد السعر والتوافر والضمان والتوصيل قبل موافقتك.</span></div></div></section><section id="products"><div class="section-head"><h2>كتالوج المنتجات والإكسسوارات</h2><span class="muted" id="productCount">10 منتجات</span></div>
+<section id="how"><div class="section-head"><h2>تجربة شراء واضحة</h2><span class="muted">3 خطوات بسيطة</span></div><div class="how-grid"><div class="how-step"><strong>01 — اختار المنتج</strong><span class="muted">راجع التفاصيل وحدد الموديل المناسب.</span></div><div class="how-step"><strong>02 — ابعت استفسارك</strong><span class="muted">أضف المنتجات لقائمة الاستفسار وأرسلها عبر واتساب.</span></div><div class="how-step"><strong>03 — أكّد قبل الدفع</strong><span class="muted">المحل يؤكد السعر والتوافر والضمان والتوصيل قبل موافقتك.</span></div></div></section><section class="ai-assistant" id="ai-assistant" aria-labelledby="aiTitle">
+ <div class="ai-head"><div class="ai-mark">AI</div><div><div class="kicker">SMART SHOPPING · TECH MARKET</div><h2 id="aiTitle">مساعد Tech Market الذكي</h2></div></div>
+ <p>احكيله أنت محتاج إيه، نوع موبايلك وميزانيتك، وهو يساعدك تختار من الكتالوج ويقارن المواصفات ويسألك لو محتاج تفاصيل إضافية.</p>
+ <div class="ai-prompts"><button type="button" class="ai-prompt" data-ai-prompt="رشح لي سماعة مناسبة وقارن المتاح">رشح لي سماعة</button><button type="button" class="ai-prompt" data-ai-prompt="عايز كابل شحن مناسب، إزاي أختار؟">محتاج كابل شحن</button><button type="button" class="ai-prompt" data-ai-prompt="قارن لي بين المنتجات المتاحة في الكتالوج">قارن المنتجات</button><button type="button" class="ai-prompt" data-ai-prompt="عايز جراب مناسب لموبايلي، اسألني عن الموديل">جراب لموبايلي</button></div>
+ <form id="aiForm" class="ai-input-row"><input id="aiQuestion" maxlength="900" placeholder="مثال: عايز سماعة للمكالمات والميزانية محدودة..." autocomplete="off" aria-label="اكتب طلبك للمساعد الذكي" required><button id="aiSend" type="submit">اسأل المساعد ←</button></form>
+ <div id="aiAnswer" class="ai-answer" role="status" aria-live="polite"></div>
+ <div class="ai-supplier-note"><strong>الموردون:</strong> المساعد لن يعرض إلا موردين مسجلين وموثّقين. حاليًا لا توجد بيانات موردين موثقة مضافة إلى قاعدة المتجر؛ يمكنك طلب البحث عن مورد عبر <a href="https://wa.me/201092752793?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%86%20%D9%85%D9%88%D8%B1%D8%AF%20%D9%84%D9%85%D9%86%D8%AA%D8%AC" target="_blank" rel="noopener" style="color:#20d5ee;text-decoration:underline">واتساب المتجر</a>.</div>
+ <p class="ai-meta">قد تكون إجابات الذكاء الاصطناعي غير دقيقة؛ راجع المواصفات والسعر والتوافر مع البائع قبل الشراء.</p>
+</section>
+<section id="products"><div class="section-head"><h2>كتالوج المنتجات والإكسسوارات</h2><span class="muted" id="productCount">10 منتجات</span></div>
 <div class="toolbar"><input id="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"><select id="sort" aria-label="ترتيب المنتجات"><option value="default">الترتيب الافتراضي</option><option value="name-asc">الاسم: أ إلى ي</option><option value="name-desc">الاسم: ي إلى أ</option><option value="category">حسب القسم</option></select></div>
 <div class="grid" id="productGrid"></div>
 </section>
@@ -614,6 +628,26 @@ document.getElementById("orderForm").addEventListener("submit",e=>{
  const msg="طلب جديد من موقع Tech Market\nالاسم: "+document.getElementById("customer").value+"\nالهاتف: "+document.getElementById("phone").value+"\nمنطقة التوصيل: "+document.getElementById("area").value+"\nطريقة الاستلام: "+pickupText+"\nالمنتجات:\n"+items+"\nالسعر النهائي: يُؤكده المحل قبل الشراء\nملاحظات: "+document.getElementById("notes").value+"\n\nهذا استفسار غير ملزم. يرجى تأكيد السعر والتوافر والتوصيل وسياسة الاستبدال قبل موافقة العميل على الشراء.";
  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
 });
+
+// AI shopping assistant: requests run through the private Cloudflare Worker binding.
+const aiForm=document.getElementById("aiForm");
+const aiQuestion=document.getElementById("aiQuestion");
+const aiAnswer=document.getElementById("aiAnswer");
+const aiSend=document.getElementById("aiSend");
+async function askTechMarketAI(question){
+ const q=String(question||"").trim();if(!q)return;
+ aiQuestion.value=q;aiAnswer.textContent="جاري فهم طلبك ومراجعة المنتجات المتاحة...";aiSend.disabled=true;aiSend.textContent="لحظة...";
+ try{
+  const catalog=products.map(p=>({id:p.id,name:p.name,category:p.category,description:p.description,features:p.features||[]}));
+  const response=await fetch("/api/assistant",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({question:q,products:catalog})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"المساعد غير متاح حاليًا.");
+  aiAnswer.textContent=data.answer||"لم يصل رد واضح. حاول صياغة طلبك بطريقة أخرى.";
+ }catch(error){aiAnswer.textContent=error.message||"تعذر الاتصال بالمساعد. حاول مرة أخرى."}
+ finally{aiSend.disabled=false;aiSend.textContent="اسأل المساعد ←";}
+}
+aiForm.addEventListener("submit",e=>{e.preventDefault();askTechMarketAI(aiQuestion.value)});
+document.querySelectorAll("[data-ai-prompt]").forEach(button=>button.addEventListener("click",()=>askTechMarketAI(button.dataset.aiPrompt)));
 document.getElementById("year").textContent=new Date().getFullYear();renderShippingCenters();renderProducts();renderCart();
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }
 let installPrompt=null;
