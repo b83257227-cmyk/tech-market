@@ -292,6 +292,7 @@ document.getElementById("deliveryMode").addEventListener("change",e=>{
 });
 
 function categoryLabel(category){return ({"airpods-new":"AirPods جديدة","airpods-used":"AirPods مستعملة","cables":"كابلات","cases-iphone":"جرابات iPhone","cases-samsung":"جرابات Samsung","cases-xiaomi":"جرابات Xiaomi","cases-other":"جرابات ماركات أخرى","powerbank":"باور بانك","other":"إكسسوارات متنوعة"})[category]||"إكسسوارات"}
+function categoryLabel(category){return ({"airpods-new":"AirPods جديدة","airpods-used":"AirPods مستعملة","cables":"كابلات","cases-iphone":"جرابات iPhone","cases-samsung":"جرابات Samsung","cases-xiaomi":"جرابات Xiaomi","cases-other":"جرابات ماركات أخرى","powerbank":"باور بانك","other":"إكسسوارات متنوعة"})[category]||"إكسسوارات"}
 function renderProducts(){
  const q=document.getElementById("search").value.trim().toLowerCase();
  let list=products.filter(p=>(activeCategory==="all"||p.category===activeCategory)&&(!q||(p.name+" "+p.description+" "+(p.features||[]).join(" ")).toLowerCase().includes(q)));
@@ -300,7 +301,19 @@ function renderProducts(){
  if(sort==="name-desc")list.sort((a,b)=>b.name.localeCompare(a.name,"ar"));
  if(sort==="category")list.sort((a,b)=>a.category.localeCompare(b.category)||a.name.localeCompare(b.name,"ar"));
  document.getElementById("productCount").textContent=list.length+" منتجًا";
- document.getElementById("productGrid").innerHTML=list.length?list.map(p=>'<article class="card">'+(p.image?'<div class="product-photo-wrap"><img class="product-photo" loading="lazy" src="'+escapeHtml(p.image)+'" alt="'+escapeHtml(p.name)+'" onerror="this.closest(\\'.product-photo-wrap\\').innerHTML=\\'<div class=product-art>📦</div>\\'"></div>':'<div class="product-art">'+p.icon+'</div>')+'<div class="product-meta"><span class="product-tag">'+escapeHtml(categoryLabel(p.category))+'</span><span class="source">تحقق من التوافر</span></div><h3>'+escapeHtml(p.name)+'</h3><div class="price">اسأل عن السعر</div><p>'+escapeHtml(p.description)+'</p><div class="product-specs">'+(p.features||[]).slice(0,2).map(x=>'<span>'+escapeHtml(x)+'</span>').join("")+'</div><div class="actions"><button onclick="addToCart(\\''+p.id+'\\')">أضف للاستفسار</button><button class="outline" onclick="showDetails(\\''+p.id+'\\')">التفاصيل</button></div></article>').join(""):'<div class="empty">لا توجد منتجات مطابقة للبحث.</div>';
+ const grid=document.getElementById("productGrid");
+ if(!list.length){grid.innerHTML='<div class="empty">لا توجد منتجات مطابقة للبحث.</div>';return;}
+ grid.innerHTML=list.map(p=>{
+  const photo=p.image
+   ? '<div class="product-photo-wrap"><div class="product-art">'+escapeHtml(p.icon||"📦")+'</div><img class="product-photo" loading="lazy" src="'+escapeHtml(p.image)+'" alt="'+escapeHtml(p.name)+'" onerror="this.remove()"></div>'
+   : '<div class="product-art">'+escapeHtml(p.icon||"📦")+'</div>';
+  const specs=(p.features||[]).slice(0,2).map(x=>'<span>'+escapeHtml(x)+'</span>').join("");
+  return '<article class="card">'+photo+
+   '<div class="product-meta"><span class="product-tag">'+escapeHtml(categoryLabel(p.category))+'</span><span class="source">تحقق من التوافر</span></div>'+
+   '<h3>'+escapeHtml(p.name)+'</h3><div class="price">اسأل عن السعر</div>'+
+   '<p>'+escapeHtml(p.description)+'</p><div class="product-specs">'+specs+'</div>'+
+   '<div class="actions"><button onclick="addToCart(\''+p.id+'\')">أضف للاستفسار</button><button class="outline" onclick="showDetails(\''+p.id+'\')">التفاصيل</button></div></article>';
+ }).join("");
 }
 
 function showDetails(id){
