@@ -80,7 +80,7 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 <button class="cat" data-category="other"><b>✨</b>إكسسوارات أخرى</button>
 </div></section>
 <section id="products"><div class="section-head"><h2>منتجات وإكسسوارات Tech Market</h2><span class="muted" id="productCount">10 منتجات</span></div>
-<div class="toolbar"><input id="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"><select id="sort" aria-label="ترتيب المنتجات"><option value="default">الترتيب الافتراضي</option></select></div>
+<div class="toolbar"><input id="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"><select id="sort" aria-label="ترتيب المنتجات"><option value="default">الترتيب الافتراضي</option><option value="name-asc">الاسم: أ إلى ي</option><option value="name-desc">الاسم: ي إلى أ</option><option value="category">حسب القسم</option></select></div>
 <div class="grid" id="productGrid"></div>
 </section>
 <section id="partners"><div class="section-head"><h2>للمحلات وأصحاب الأنشطة</h2><span class="muted">انضم إلى شركاء Tech Market</span></div><div class="panel"><h3>اعرض منتجات محلك بدون اشتراك شهري</h3><p class="muted">أنت تحتفظ ببضاعتك وتحدد أسعارك، ونحن نساعدك في عرض المنتجات واستقبال العملاء. يتم الاتفاق على عمولة واضحة عن كل عملية بيع مكتملة فقط.</p><ul class="muted"><li>لا نطلب منك تسليم مخزون أو دفع مقدم.</li><li>أنت تؤكد توافر المنتج وسعره قبل قبول الطلب.</li><li>نسبة العمولة وطريقة التسليم تُتفقان كتابةً قبل بدء التعاون.</li></ul><a class="btn" href="https://wa.me/201092752793?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%B5%D8%A7%D8%AD%D8%A8%20%D9%85%D8%AD%D9%84%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D8%A5%D9%84%D9%89%20%D8%B4%D8%B1%D9%83%D8%A7%D8%A1%20Tech%20Market.%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D9%88%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A9." target="_blank" rel="noopener">تواصل للانضمام كشريك</a></div></section><section id="cart"><div class="section-head"><h2>سلة المشتريات</h2><button class="secondary" onclick="clearCart()">إفراغ السلة</button></div>
@@ -134,7 +134,8 @@ const products=[
 {id:"holder",name:"حوامل موبايل مكتبية وسيارة",category:"other",icon:"📱",description:"حوامل للمكتب والسيارة والتصوير، بتصميمات ومقاسات متعددة.",features:["مكتبي أو للسيارة","ثابت أو قابل للتعديل","التأكد من طريقة التثبيت"]},
 {id:"earbuds-case",name:"جراب حماية لعلبة السماعة",category:"other",icon:"🎧",description:"جراب سيليكون أو حماية لعلبة السماعة اللاسلكية. حدد موديل العلبة بدقة.",features:["موديلات مختلفة حسب السماعة","حلقة تعليق حسب النوع","تأكيد المقاس"]}
 ]
-let cart=JSON.parse(localStorage.getItem("tm_cart_v2")||"{}");
+let cart={};
+try{const savedCart=JSON.parse(localStorage.getItem("tm_cart_v2")||"{}");if(savedCart&&typeof savedCart==="object"&&!Array.isArray(savedCart))cart=savedCart;}catch(e){cart={};}
 let activeCategory="all";
 const money=n=>new Intl.NumberFormat("ar-EG",{maximumFractionDigits:0}).format(n)+" ج.م";
 const shippingCenters=[
@@ -171,10 +172,13 @@ document.getElementById("deliveryMode").addEventListener("change",e=>{
 
 function renderProducts(){
  const q=document.getElementById("search").value.trim().toLowerCase();
- let list=products.filter(p=>(activeCategory==="all"||p.category===activeCategory)&&(!q||(p.name+" "+p.description).toLowerCase().includes(q)));
+ let list=products.filter(p=>(activeCategory==="all"||p.category===activeCategory)&&(!q||(p.name+" "+p.description+" "+(p.features||[]).join(" ")).toLowerCase().includes(q)));
  const sort=document.getElementById("sort").value;
+ if(sort==="name-asc")list.sort((a,b)=>a.name.localeCompare(b.name,"ar"));
+ if(sort==="name-desc")list.sort((a,b)=>b.name.localeCompare(a.name,"ar"));
+ if(sort==="category")list.sort((a,b)=>a.category.localeCompare(b.category)||a.name.localeCompare(b.name,"ar"));
  document.getElementById("productCount").textContent=list.length+" منتجًا";
- document.getElementById("productGrid").innerHTML=list.length?list.map(p=>'<article class="card">'+(p.image?'<div class="product-photo-wrap"><img class="product-photo" loading="lazy" src="'+p.image+'" alt="'+escapeHtml(p.name)+'" onerror="this.closest(\'.product-photo-wrap\').innerHTML=\'<div class=product-art>\'+\'📦\'+\'</div>\'"></div>':'<div class="product-art">'+p.icon+'</div>')+'<h3>'+escapeHtml(p.name)+'</h3><div class="price">اسأل عن السعر</div><div class="source">السعر والتوافر يؤكدهما البائع قبل الطلب</div><p>'+escapeHtml(p.description)+'</p><div class="actions"><button onclick="addToCart(\''+p.id+'\')">أضف لقائمة الاستفسار</button><button class="outline" onclick="showDetails(\''+p.id+'\')">تفاصيل المنتج</button></div></article>').join(""):'<div class="empty">لا توجد منتجات مطابقة للبحث.</div>';
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>'<article class="card">'+(p.image?'<div class="product-photo-wrap"><img class="product-photo" loading="lazy" src="'+escapeHtml(p.image)+'" alt="'+escapeHtml(p.name)+'" onerror="this.closest(\'.product-photo-wrap\').innerHTML=\'<div class=product-art>📦</div>\'"></div>':'<div class="product-art">'+p.icon+'</div>')+'<h3>'+escapeHtml(p.name)+'</h3><div class="price">اسأل عن السعر</div><div class="source">السعر والتوافر يؤكدهما البائع قبل الطلب</div><p>'+escapeHtml(p.description)+'</p><div class="actions"><button onclick="addToCart(\''+p.id+'\')">أضف لقائمة الاستفسار</button><button class="outline" onclick="showDetails(\''+p.id+'\')">تفاصيل المنتج</button></div></article>').join(""):'<div class="empty">لا توجد منتجات مطابقة للبحث.</div>';
 }
 
 function showDetails(id){
@@ -205,7 +209,7 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeCategory=b.dataset.category;renderProducts()}));
 document.getElementById("search").addEventListener("input",renderProducts);document.getElementById("sort").addEventListener("change",renderProducts);
 document.getElementById("orderForm").addEventListener("submit",e=>{
- e.preventDefault();const items=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?p.name+" × "+q:""}).filter(Boolean).join("\n")||"لم يتم اختيار منتج من السلة";
+ e.preventDefault();const selectedEntries=Object.entries(cart).filter(([id,q])=>products.some(p=>p.id===id)&&q>0);if(!selectedEntries.length){alert("أضف منتجًا واحدًا على الأقل إلى قائمة الاستفسار أولًا.");document.getElementById("products").scrollIntoView({behavior:"smooth"});return;}const rawPhone=document.getElementById("phone").value.replace(/[\\s()-]/g,"");if(!/^(?:\\+?20|0)?1[0125][0-9]{8}$/.test(rawPhone)){alert("اكتب رقم هاتف مصري صحيحًا للتواصل.");return;}if(document.getElementById("deliveryMode").value==="pickup"&&!document.getElementById("shippingCenter").value){alert("اختر مركز الشحن أولًا.");return;}const items=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?p.name+" × "+q:""}).filter(Boolean).join("\n")||"لم يتم اختيار منتج من السلة";
  const total=0;
  const mode=document.getElementById("deliveryMode").value;const chosen=shippingCenters.find(x=>x.id===document.getElementById("shippingCenter").value);const pickupText=mode==="pickup"?(chosen?"استلام من مركز: "+chosen.name+"\nالعنوان: "+chosen.address+"\nالهاتف: "+chosen.phone:"لم يتم اختيار مركز شحن"):"توصيل إلى عنوان العميل: "+document.getElementById("area").value;
  const msg="طلب جديد من موقع Tech Market\nالاسم: "+document.getElementById("customer").value+"\nالهاتف: "+document.getElementById("phone").value+"\nمنطقة التوصيل: "+document.getElementById("area").value+"\nطريقة الاستلام: "+pickupText+"\nالمنتجات:\n"+items+"\nالسعر النهائي: يُؤكده المحل قبل الشراء\nملاحظات: "+document.getElementById("notes").value+"\n\nهذا استفسار غير ملزم. يرجى تأكيد السعر والتوافر والتوصيل وسياسة الاستبدال قبل موافقة العميل على الشراء.";
