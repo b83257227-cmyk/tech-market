@@ -470,9 +470,16 @@ body.light-mode .card p,body.light-mode .muted{color:#666}
 <div id="shippingCenterList" class="shipping-list"></div>
 <small>هذه نقاط مدرجة في الخرائط والأدلة العامة؛ تأكد من قبول المركز لنوع شحنتك ومواعيد العمل قبل اختيار الاستلام.</small>
 </div>
+<label for="paymentMethod">طريقة الدفع</label>
+<select id="paymentMethod" required>
+<option value="cod">الدفع عند الاستلام</option>
+<option value="vodafone">فودافون كاش</option>
+<option value="instapay">إنستا باي</option>
+</select>
+<div id="paymentInfo" class="shipping-info">الدفع عند الاستلام: تدفع بعد استلام الطلب والتحقق منه.</div>
 <label for="notes">ملاحظات إضافية</label><textarea id="notes" maxlength="500" placeholder="اللون أو الموديل أو أي تفاصيل أخرى"></textarea>
 <button type="submit" style="width:100%;margin-top:14px">إرسال الطلب عبر واتساب</button></form></div>
-<div class="panel" id="about"><h3>عن Tech Market</h3><p class="muted">منصة تربط العملاء بالمحلات المحلية. نعرض المنتجات ونسهّل الطلب، بينما يحتفظ المحل بالمخزون ويجهز المنتج.</p><h3>كيف يعمل المتجر؟</h3><ul class="muted"><li>البائع يؤكد السعر والتوافر وحالة المنتج.</li><li>نستقبل استفسارك ونراجع تفاصيل المنتج مع البائع.</li><li>نؤكد السعر والتوصيل قبل موافقتك.</li><li>لا نطلب شراء مخزون مقدمًا.</li></ul><h3>سياسة الطلب</h3><ul class="muted"><li>نتأكد من الموديل والمواصفات قبل التأكيد.</li><li>نراجع السعر النهائي والتوافر.</li><li>نوضح تكلفة التوصيل وموعده.</li><li>نوضح سياسة الاستبدال والضمان كتابةً.</li><li>لا يُعتبر الاستفسار طلب شراء مؤكدًا إلا بعد موافقتك على السعر النهائي.</li></ul><p class="muted">الدفع الإلكتروني غير مفعّل حاليًا. الطلبات تُرسل للمراجعة عبر واتساب، ولا يتم تحصيل أموال قبل تأكيد تفاصيل الطلب.</p></div></div></section>
+<div class="panel" id="about"><h3>عن Tech Market</h3><p class="muted">منصة تربط العملاء بالمحلات المحلية. نعرض المنتجات ونسهّل الطلب، بينما يحتفظ المحل بالمخزون ويجهز المنتج.</p><h3>كيف يعمل المتجر؟</h3><ul class="muted"><li>البائع يؤكد السعر والتوافر وحالة المنتج.</li><li>نستقبل استفسارك ونراجع تفاصيل المنتج مع البائع.</li><li>نؤكد السعر والتوصيل قبل موافقتك.</li><li>لا نطلب شراء مخزون مقدمًا.</li></ul><h3>سياسة الطلب</h3><ul class="muted"><li>نتأكد من الموديل والمواصفات قبل التأكيد.</li><li>نراجع السعر النهائي والتوافر.</li><li>نوضح تكلفة التوصيل وموعده.</li><li>نوضح سياسة الاستبدال والضمان كتابةً.</li><li>لا يُعتبر الاستفسار طلب شراء مؤكدًا إلا بعد موافقتك على السعر النهائي.</li></ul><p class="muted">طرق الدفع المتاحة للاختيار: الدفع عند الاستلام، فودافون كاش، وإنستا باي. التحويل الإلكتروني لا يتم إلا بعد تأكيد السعر النهائي وبيانات الدفع الرسمية مع المتجر. لا تحوّل أي مبلغ قبل استلام تأكيد الطلب.</p></div></div></section>
 </main>
 <footer><div class="wrap"><div>© <span id="year"></span> Tech Market — تقنيّاتك اليومية، ببساطة</div><div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px"><a href="./about.html">من نحن</a><a href="./guides.html">أدلة الشراء</a><a href="./authenticity.html">فحص الأصالة</a><a href="./shipping.html">الشحن والاستلام</a><a href="./returns.html">الاستبدال والضمان</a><a href="./references.html">المصادر والمراجع</a><a href="./faq.html">الأسئلة الشائعة</a><a href="./privacy.html">الخصوصية</a><a href="./terms.html">الشروط</a><a href="./contact.html">اتصل بنا</a></div><p>الأسعار والتوافر يؤكدهما البائع قبل إتمام أي طلب. الصور المرجعية لا تعني توافر المنتج أو أصالته. تحقق من البائع قبل الشراء.</p></div></footer>
 <a class="whatsapp-float" href="https://wa.me/201092752793" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">◉<span>واتساب</span></a>
@@ -622,11 +629,18 @@ function renderCart(){
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeCategory=b.dataset.category;renderProducts()}));
 document.getElementById("search").addEventListener("input",renderProducts);document.getElementById("sort").addEventListener("change",renderProducts);
+const paymentMethod=document.getElementById("paymentMethod");
+const paymentInfo=document.getElementById("paymentInfo");
+function updatePaymentInfo(){
+ const info={cod:"الدفع عند الاستلام: تدفع بعد استلام الطلب والتحقق منه.",vodafone:"فودافون كاش: لا تحوّل الآن. سيؤكد المتجر رقم المحفظة والمبلغ بعد تأكيد الطلب.",instapay:"إنستا باي: لا تحوّل الآن. سيؤكد المتجر عنوان الدفع والمبلغ بعد تأكيد الطلب."};
+ paymentInfo.textContent=info[paymentMethod.value]||info.cod;
+}
+paymentMethod.addEventListener("change",updatePaymentInfo);updatePaymentInfo();
 document.getElementById("orderForm").addEventListener("submit",e=>{
  e.preventDefault();const selectedEntries=Object.entries(cart).filter(([id,q])=>products.some(p=>p.id===id)&&q>0);if(!selectedEntries.length){alert("أضف منتجًا واحدًا على الأقل إلى قائمة الاستفسار أولًا.");document.getElementById("products").scrollIntoView({behavior:"smooth"});return;}const rawPhone=document.getElementById("phone").value.replace(/[\s()-]/g,"");if(!/^(?:\+?20|0)?1[0125][0-9]{8}$/.test(rawPhone)){alert("اكتب رقم هاتف مصري صحيحًا للتواصل.");return;}if(document.getElementById("deliveryMode").value==="pickup"&&!document.getElementById("shippingCenter").value){alert("اختر مركز الشحن أولًا.");return;}const items=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?p.name+" × "+q:""}).filter(Boolean).join("\n")||"لم يتم اختيار منتج من السلة";
  const total=0;
  const mode=document.getElementById("deliveryMode").value;const chosen=shippingCenters.find(x=>x.id===document.getElementById("shippingCenter").value);const pickupText=mode==="pickup"?(chosen?"استلام من مركز: "+chosen.name+"\nالعنوان: "+chosen.address+"\nالهاتف: "+chosen.phone:"لم يتم اختيار مركز شحن"):"توصيل إلى عنوان العميل: "+document.getElementById("area").value;
- const msg="طلب جديد من موقع Tech Market\nالاسم: "+document.getElementById("customer").value+"\nالهاتف: "+document.getElementById("phone").value+"\nمنطقة التوصيل: "+document.getElementById("area").value+"\nطريقة الاستلام: "+pickupText+"\nالمنتجات:\n"+items+"\nالسعر النهائي: يُؤكده المحل قبل الشراء\nملاحظات: "+document.getElementById("notes").value+"\n\nهذا استفسار غير ملزم. يرجى تأكيد السعر والتوافر والتوصيل وسياسة الاستبدال قبل موافقة العميل على الشراء.";
+ const paymentLabels={cod:"الدفع عند الاستلام",vodafone:"فودافون كاش (بعد تأكيد بيانات المحفظة)",instapay:"إنستا باي (بعد تأكيد عنوان الدفع)"};const paymentText=paymentLabels[paymentMethod.value]||paymentLabels.cod;const msg="طلب جديد من موقع Tech Market\nالاسم: "+document.getElementById("customer").value+"\nالهاتف: "+document.getElementById("phone").value+"\nمنطقة التوصيل: "+document.getElementById("area").value+"\nطريقة الدفع: "+paymentText+"\nطريقة الاستلام: "+pickupText+"\nالمنتجات:\n"+items+"\nالسعر النهائي: يُؤكده المحل قبل الشراء\nملاحظات: "+document.getElementById("notes").value+"\n\nهذا استفسار غير ملزم. يرجى تأكيد السعر والتوافر والتوصيل وسياسة الاستبدال قبل موافقة العميل على الشراء.";
  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
 });
 
