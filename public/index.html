@@ -3,14 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07111f">
+<meta name="theme-color" content="#090b0f">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Tech Market">
 <meta name="description" content="Tech Market مصر: AirPods جديدة ومستعملة، كابلات، جرابات موبايل، باور بانك وإكسسوارات إلكترونية.">
-<title>Tech Market Egypt | AirPods وإكسسوارات الموبايل</title>
+<title>Tech Market | متجر الإلكترونيات والإكسسوارات</title>
+<meta property="og:title" content="Tech Market | كل احتياجاتك التقنية في مكان واحد">
+<meta property="og:description" content="تصفح AirPods والكابلات والجرابات والباور بانك والإكسسوارات. استفسر عن السعر والتوافر عبر واتساب.">
+<meta property="og:type" content="website">
 <style>
 :root{--bg:#07111f;--panel:#0d1b2d;--panel2:#10243a;--line:#1d3a56;--text:#f4f8fc;--muted:#a9bbcd;--cyan:#20d5ee;--blue:#287cff;--green:#39d98a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#12304b 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
@@ -50,6 +53,48 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-art{min-height:180px}.grid{grid-template-columns:1fr 1fr}.columns{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}nav{gap:10px}.nav{align-items:flex-start}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.logo{font-size:18px}nav{font-size:12px}}
+
+/* Tech Market visual refresh — warm graphite, orange and ivory */
+:root{--bg:#090b0f;--panel:#11151b;--panel2:#191f27;--line:#303944;--text:#f7f4ef;--muted:#aeb6c0;--cyan:#ff8126;--blue:#ffad55;--green:#55c995}
+body{background:radial-gradient(ellipse at 85% -8%,#49230f 0,transparent 34%),radial-gradient(ellipse at 0 45%,#171d26 0,transparent 38%),var(--bg);letter-spacing:0}
+header{background:rgba(9,11,15,.92);border-bottom:1px solid #ffffff14}
+.nav{min-height:72px}.logo{letter-spacing:.7px;font-size:23px}.logo span{color:#ff8126}
+nav a{transition:color .2s}nav a:hover{color:#ff9b4b}
+button,.btn{background:linear-gradient(120deg,#ff8a32,#ffb45c);color:#1b1008;border-radius:12px;box-shadow:0 7px 22px #ff812622;transition:transform .18s,filter .18s}
+button:hover,.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.secondary,button.secondary{background:#171d25;color:var(--text);border:1px solid #3a424d;box-shadow:none}
+.hero{padding:76px 0 54px;gap:34px}.hero>div:first-child{position:relative;z-index:1}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:#ffad69;background:#ff812619;border:1px solid #ff81264d;border-radius:99px;padding:6px 13px;font-size:13px}
+.hero h1{font-size:clamp(36px,5.5vw,60px);letter-spacing:-1.2px;margin:18px 0}.hero h1 span{color:#ff9848!important}
+.hero p{font-size:16px;line-height:2;color:#b9c0c9}
+.hero-art{position:relative;overflow:hidden;min-height:300px;border:1px solid #ff9b4b44;border-radius:30px;background:radial-gradient(circle at 50% 45%,#663416 0,#24170f 40%,#11151b 78%);box-shadow:0 24px 80px #0008,inset 0 1px #ffffff12}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ff9b4b33;border-radius:50%;width:250px;height:250px}
+.hero-art:before{width:330px;height:330px}.hero-art:after{width:430px;height:430px}
+.hero-art .device{position:relative;z-index:1;font-size:112px;filter:drop-shadow(0 15px 28px #ff812655)}
+.notice{border-color:#9c572b;background:#28190f;color:#f8d8bd;border-radius:16px;padding:15px 18px}
+section{padding:34px 0}.section-head{margin-bottom:22px}.section-head h2{font-size:26px;letter-spacing:-.4px}
+.categories{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.cat{background:linear-gradient(150deg,#171d25,#10141a);border-color:#303944;border-radius:17px;padding:18px 10px;min-height:112px;transition:.2s}
+.cat b{font-size:28px;margin-bottom:6px}.cat:hover,.cat.active{border-color:#ff8a32;background:linear-gradient(145deg,#382113,#191b20);transform:translateY(-2px)}
+.toolbar{margin:20px 0}.toolbar input,.toolbar select{background:#111820;border-color:#38424e;min-height:48px}
+input,textarea,select{background:#10161d;border-color:#333d49;color:var(--text)}
+input:focus,textarea:focus,select:focus{outline:2px solid #ff812655;border-color:#ff8a32}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:linear-gradient(155deg,#1a2028,#11151b 70%);border-color:#303944;border-radius:21px;padding:16px;box-shadow:0 12px 32px #0003;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);border-color:#a85d2e;box-shadow:0 18px 42px #0006}
+.product-art{height:170px;border:1px solid #ffffff0c;background:radial-gradient(circle at 50% 35%,#593018,#211a16 55%,#151a21);font-size:66px}
+.product-photo-wrap{height:190px;background:#f7f5f0;border-radius:16px}
+.card h3{font-size:17px;line-height:1.55}.price{color:#ffad69;font-size:19px}.source{line-height:1.7}
+.card .actions{gap:8px}.card .actions button{padding:10px 9px;font-size:12px}
+.outline{background:transparent!important;color:#f7f4ef!important;border:1px solid #56606d!important;box-shadow:none!important}
+.columns{gap:20px}.panel{background:linear-gradient(145deg,#171d25,#10141a);border-color:#303944;border-radius:20px;box-shadow:0 12px 35px #0002}
+.pickup-panel{background:#0c1117;border-color:#303944}.shipping-choice{background:#171d25;border-color:#343e49}.shipping-choice.active{border-color:#ff8a32;background:#382113}
+.cart-row{border-color:#303944}.total{color:#ffad69}footer{border-color:#ffffff1a;background:#080a0d}
+.modal-card{background:#151b22;border-color:#3a424d}:focus-visible{outline:2px solid #ffad69;outline-offset:3px}
+@media(max-width:900px){.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.nav{gap:10px;flex-wrap:wrap}.nav nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;padding:4px 0 8px;scrollbar-width:none}.nav nav::-webkit-scrollbar{display:none}.hero{padding:42px 0 32px;gap:22px}.hero-art{min-height:210px}.hero-art .device{font-size:88px}.section-head h2{font-size:22px}}
+@media(max-width:480px){.wrap{width:min(100% - 28px,1120px)}.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cat{min-height:100px;padding:13px 8px}.grid{grid-template-columns:1fr;gap:13px}.card{padding:14px}.product-art{height:155px}.columns{grid-template-columns:1fr}.hero h1{font-size:39px}.hero p{font-size:14px}.logo{font-size:20px}}
+
 </style>
 </head>
 <body>
