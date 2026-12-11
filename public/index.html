@@ -326,14 +326,81 @@ footer{background:#060d16;border-color:#243b52;color:#aabed0}
 @media(max-width:900px){.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.luxury-hero{min-height:0}}
 @media(max-width:760px){.luxury-hero{grid-template-columns:1fr;padding:36px 0 26px;gap:22px}.hero-visual{height:340px}.hero-product{width:95%;height:76%}.hero h1{font-size:clamp(36px,9vw,48px)}.hero p{font-size:14px}.nav{gap:8px}.nav nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;padding:5px 0 8px}.nav nav::-webkit-scrollbar{display:none}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.editorial-grid{grid-template-columns:1fr}.product-motion-scene{height:180px}.grid{gap:12px}.card{padding:11px}.card h3{font-size:15px}.card p{font-size:12px}.card .actions{grid-template-columns:1fr}.stage-caption{font-size:9px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}.product-motion-scene{height:220px}.card .actions{grid-template-columns:1fr 1fr}}
+
+/* New navigation drawer and real product-photo layout */
+.nav{gap:12px}.menu-toggle{width:46px;height:46px;min-width:46px;padding:0!important;display:grid;place-items:center;background:#171d25!important;color:#f5f1ea!important;border:1px solid #454d58!important;box-shadow:none!important;font-size:24px}
+.nav nav{display:none!important}
+.nav .nav-actions{margin-right:auto;display:flex;gap:8px;align-items:center}
+.drawer-backdrop{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;visibility:hidden;transition:.22s}
+.drawer-backdrop.open{opacity:1;visibility:visible}
+.side-drawer{position:fixed;z-index:41;top:0;right:0;width:min(360px,88vw);height:100dvh;overflow:auto;background:#111820;border-left:1px solid #3b4652;box-shadow:-18px 0 55px #0008;padding:20px;transform:translateX(105%);transition:transform .25s ease}
+.side-drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid #ffffff1b}
+.drawer-head strong{font-size:20px;letter-spacing:.5px}.drawer-head strong span{color:#e5a66d}
+.drawer-close{background:#222b35!important;color:#fff!important;border:1px solid #46515e!important;box-shadow:none!important;padding:8px 12px!important}
+.drawer-label{font-size:11px;letter-spacing:1.3px;color:#d9a36b;margin:20px 0 8px}
+.drawer-links{display:grid;gap:7px}
+.drawer-links a,.drawer-action{display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff06;color:#f4f0e9;font-size:14px;text-align:right}
+.drawer-links a:active,.drawer-action:active{background:#3b291c}
+.drawer-action{width:100%;cursor:pointer;font-family:inherit}
+.drawer-links .drawer-icon{width:28px;text-align:center;font-size:18px}
+.drawer-contact{margin-top:18px;padding:15px;border-radius:15px;background:linear-gradient(135deg,#1d352d,#17231f);border:1px solid #4a745f}
+.drawer-contact p{font-size:12px;color:#c5d3c9;margin:5px 0 12px}
+.drawer-contact a{display:block;text-align:center;padding:11px;border-radius:10px;background:#25b86b;color:#062112;font-weight:800}
+.photo-frame{height:235px;background:#f5f5f2;border-radius:16px;overflow:hidden;display:grid;place-items:center;position:relative;border:1px solid #ffffff17}
+.photo-frame img{width:100%;height:100%;object-fit:contain;padding:9px;display:block}
+.photo-frame .photo-fallback{display:none;color:#6a7077;font-size:13px;text-align:center;padding:20px}
+.photo-frame.failed img{display:none}.photo-frame.failed .photo-fallback{display:block}
+.photo-caption{position:absolute;bottom:8px;right:8px;background:#101820d9;color:#fff;border-radius:7px;padding:3px 8px;font-size:10px}
+.modal-photo{width:100%;height:240px;object-fit:contain;background:#f5f5f2;border-radius:14px;padding:8px}
+.whatsapp-float{position:fixed;z-index:30;left:18px;bottom:18px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#20bd69;color:#052413;font-size:27px;box-shadow:0 8px 28px #0008;border:2px solid #ffffff30}
+.whatsapp-float span{position:absolute;left:68px;white-space:nowrap;background:#101820;color:#fff;border:1px solid #ffffff25;border-radius:9px;padding:5px 9px;font-size:11px}
+@media(max-width:760px){.nav{min-height:66px;flex-wrap:nowrap}.nav .nav-actions{gap:6px}.nav .nav-actions .btn{padding:10px 11px;font-size:12px}.menu-toggle{width:43px;height:43px;min-width:43px}.photo-frame{height:185px}.whatsapp-float{left:14px;bottom:14px;width:54px;height:54px}}
+@media(min-width:761px){.side-drawer{width:380px}}
+
+
+body.light-mode{--bg:#f4f1eb;--panel:#fff;--panel2:#f6f3ee;--line:#ddd4c9;--text:#202329;--muted:#686b70;background:#f4f1eb;color:#202329}
+body.light-mode header{background:#fffF;border-color:#ddd4c9}
+body.light-mode .side-drawer{background:#fff;color:#202329}
+body.light-mode .drawer-links a,body.light-mode .drawer-action{background:#f5f2ed;color:#202329;border-color:#e2ddd5}
+body.light-mode .card,body.light-mode .panel,body.light-mode .editorial-card{background:#fff;color:#202329;border-color:#ded8cf}
+body.light-mode .card p,body.light-mode .muted{color:#666}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
 <a class="logo" href="#">TECH <span>MARKET</span></a>
-<nav><a href="#products">المنتجات</a><a href="#categories">الأقسام</a><a href="./guides.html">أدلة الشراء</a><a href="./references.html">المراجع</a><a href="./authenticity.html">فحص الأصالة</a><a href="./shipping.html">الشحن</a><a href="#how">طريقة الطلب</a><a href="#partners">للمحلات</a><a href="#about">عن المتجر</a><a href="#order">اطلب الآن</a><a href="./privacy.html">الخصوصية</a><a href="./contact.html">تواصل</a></nav>
-<div style="display:flex;gap:8px;align-items:center"><button id="installApp" class="secondary" type="button" hidden>تثبيت التطبيق</button><a class="btn secondary" href="#cart">السلة <span id="cartCount">0</span></a></div>
+<div class="nav-actions"><button id="installApp" class="secondary" type="button" hidden>تنزيل التطبيق</button><a class="btn secondary" href="#cart">السلة <span id="cartCount">0</span></a></div>
 </div></header>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+ <div class="drawer-head"><strong>TECH <span>MARKET</span></strong><button class="drawer-close" id="drawerClose" type="button">إغلاق ×</button></div>
+ <div class="drawer-label">القائمة الرئيسية</div>
+ <div class="drawer-links">
+  <a href="#products"><span class="drawer-icon">▦</span>كل المنتجات</a>
+  <a href="#categories"><span class="drawer-icon">▤</span>أقسام المتجر</a>
+  <a href="#cart"><span class="drawer-icon">🛒</span>سلة الاستفسارات</a>
+  <a href="#order"><span class="drawer-icon">📦</span>اطلب منتجًا</a>
+  <a href="#partners"><span class="drawer-icon">🏪</span>انضم كمحل شريك</a>
+ </div>
+ <div class="drawer-label">الخدمات والمعلومات</div>
+ <div class="drawer-links">
+  <a href="./guides.html"><span class="drawer-icon">📘</span>دليل الشراء</a>
+  <a href="./authenticity.html"><span class="drawer-icon">✓</span>فحص الأصالة</a>
+  <a href="./shipping.html"><span class="drawer-icon">🚚</span>الشحن والاستلام</a>
+  <a href="./faq.html"><span class="drawer-icon">؟</span>الأسئلة الشائعة</a>
+  <a href="./about.html"><span class="drawer-icon">ℹ</span>عن Tech Market</a>
+  <a href="./contact.html"><span class="drawer-icon">✉</span>اتصل بنا</a>
+ </div>
+ <div class="drawer-label">الإعدادات</div>
+ <div class="drawer-links">
+  <button class="drawer-action" id="themeToggle" type="button"><span class="drawer-icon">◐</span>تبديل مظهر الموقع</button>
+  <button class="drawer-action" id="installFromMenu" type="button"><span class="drawer-icon">⬇</span>تنزيل التطبيق على الهاتف</button>
+ </div>
+ <div class="drawer-contact"><strong>تحتاج مساعدة؟</strong><p>تواصل مباشرة مع Tech Market عبر واتساب للاستفسار عن المنتجات.</p><a href="https://wa.me/201092752793" target="_blank" rel="noopener">مراسلة واتساب</a></div>
+</aside>
 <main class="wrap">
 <div class="hero luxury-hero">
 <div class="hero-copy"><div class="kicker">TECH MARKET / EGYPT · TECH & ACCESSORIES</div><p class="eyebrow">اختيارات تقنية يومية — بتفاصيل أوضح</p><h1>التقنية اللي تحتاجها،<br><span>اختارها بثقة.</span></h1><p>اكتشف السماعات والإكسسوارات والكابلات وملحقات الموبايل. قارن التفاصيل، اسأل عن السعر والتوافر، وتأكد من المنتج قبل إتمام الطلب.</p><div class="hero-actions"><a class="btn" href="#products">اكتشف الكتالوج <span>←</span></a><a class="btn secondary" href="./guides.html">دليل الاختيار</a></div><div class="hero-proof"><span>كتالوج متعدد الأقسام</span><span>استفسار مباشر</span><span>لا دفع مسبق عبر الموقع</span></div></div>
@@ -393,6 +460,7 @@ footer{background:#060d16;border-color:#243b52;color:#aabed0}
 <div class="panel" id="about"><h3>عن Tech Market</h3><p class="muted">منصة تربط العملاء بالمحلات المحلية. نعرض المنتجات ونسهّل الطلب، بينما يحتفظ المحل بالمخزون ويجهز المنتج.</p><h3>كيف يعمل المتجر؟</h3><ul class="muted"><li>البائع يؤكد السعر والتوافر وحالة المنتج.</li><li>نستقبل استفسارك ونراجع تفاصيل المنتج مع البائع.</li><li>نؤكد السعر والتوصيل قبل موافقتك.</li><li>لا نطلب شراء مخزون مقدمًا.</li></ul><h3>سياسة الطلب</h3><ul class="muted"><li>نتأكد من الموديل والمواصفات قبل التأكيد.</li><li>نراجع السعر النهائي والتوافر.</li><li>نوضح تكلفة التوصيل وموعده.</li><li>نوضح سياسة الاستبدال والضمان كتابةً.</li><li>لا يُعتبر الاستفسار طلب شراء مؤكدًا إلا بعد موافقتك على السعر النهائي.</li></ul><p class="muted">الدفع الإلكتروني غير مفعّل حاليًا. الطلبات تُرسل للمراجعة عبر واتساب، ولا يتم تحصيل أموال قبل تأكيد تفاصيل الطلب.</p></div></div></section>
 </main>
 <footer><div class="wrap"><div>© <span id="year"></span> Tech Market — تقنيّاتك اليومية، ببساطة</div><div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px"><a href="./about.html">من نحن</a><a href="./guides.html">أدلة الشراء</a><a href="./authenticity.html">فحص الأصالة</a><a href="./shipping.html">الشحن والاستلام</a><a href="./returns.html">الاستبدال والضمان</a><a href="./references.html">المصادر والمراجع</a><a href="./faq.html">الأسئلة الشائعة</a><a href="./privacy.html">الخصوصية</a><a href="./terms.html">الشروط</a><a href="./contact.html">اتصل بنا</a></div><p>الأسعار والتوافر يؤكدهما البائع قبل إتمام أي طلب. الصور المرجعية لا تعني توافر المنتج أو أصالته. تحقق من البائع قبل الشراء.</p></div></footer>
+<a class="whatsapp-float" href="https://wa.me/201092752793" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">◉<span>واتساب</span></a>
 
 <div id="productModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
  <div class="modal-card">
@@ -488,15 +556,9 @@ document.getElementById("deliveryMode").addEventListener("change",e=>{
 
 function categoryLabel(category){return ({"airpods-new":"AirPods جديدة","airpods-used":"AirPods مستعملة","cables":"كابلات","cases-iphone":"جرابات iPhone","cases-samsung":"جرابات Samsung","cases-xiaomi":"جرابات Xiaomi","cases-other":"جرابات ماركات أخرى","powerbank":"باور بانك","other":"إكسسوارات متنوعة"})[category]||"إكسسوارات"}
 function categoryLabel(category){return ({"airpods-new":"AirPods جديدة","airpods-used":"AirPods مستعملة","cables":"كابلات","cases-iphone":"جرابات iPhone","cases-samsung":"جرابات Samsung","cases-xiaomi":"جرابات Xiaomi","cases-other":"جرابات ماركات أخرى","powerbank":"باور بانك","other":"إكسسوارات متنوعة"})[category]||"إكسسوارات"}
-function productArtwork(p){
- const cat=p.category||"other";
- let shape="";
- if(cat==="airpods-new"||cat==="airpods-used") shape='<ellipse cx="250" cy="292" rx="120" ry="15" fill="#081827" opacity=".13"/><g class="art-earbuds"><rect x="145" y="174" width="210" height="120" rx="52" fill="#f7fbff" stroke="#b8c7d6" stroke-width="3"/><path d="M148 220 Q250 254 352 220" fill="none" stroke="#bdc9d5" stroke-width="3"/><circle cx="250" cy="270" r="5" fill="#94a5b6"/><g fill="#fff" stroke="#aebdcb" stroke-width="3"><path d="M192 54 Q155 42 151 82 L159 172 Q162 198 183 185 Q193 179 193 158 L194 94 Q209 78 192 54Z"/><path d="M308 54 Q345 42 349 82 L341 172 Q338 198 317 185 Q307 179 307 158 L306 94 Q291 78 308 54Z"/></g></g>';
- else if(cat==="cables") shape='<ellipse cx="250" cy="292" rx="140" ry="15" fill="#081827" opacity=".12"/><g class="art-cable"><path d="M125 190 C125 65 365 65 365 190 C365 315 135 315 135 190 C135 105 320 105 320 190 C320 255 180 255 180 190 C180 150 280 150 280 190" fill="none" stroke="#253c57" stroke-width="23" stroke-linecap="round"/><path d="M125 190 C125 65 365 65 365 190 C365 315 135 315 135 190 C135 105 320 105 320 190 C320 255 180 255 180 190 C180 150 280 150 280 190" fill="none" stroke="#67dfff" stroke-width="4" stroke-linecap="round"/><rect x="264" y="177" width="48" height="26" rx="8" fill="#e6f2fa" stroke="#8fa6ba" stroke-width="2"/></g>';
- else if(cat.startsWith("cases-")) shape='<g class="art-case"><rect x="170" y="28" width="160" height="285" rx="34" fill="#b9c9d8" stroke="#71869a" stroke-width="4"/><rect x="181" y="39" width="138" height="263" rx="27" fill="#e8f0f6" stroke="#b5c5d3" stroke-width="2"/><rect x="195" y="54" width="54" height="76" rx="18" fill="#8fa4b7"/><circle cx="214" cy="74" r="9" fill="#1e3146"/><circle cx="238" cy="74" r="9" fill="#1e3146"/><circle cx="214" cy="104" r="9" fill="#1e3146"/><path d="M270 160 Q305 145 308 183" fill="none" stroke="#fff" stroke-width="7" opacity=".8"/></g>';
- else if(cat==="powerbank") shape='<ellipse cx="250" cy="300" rx="110" ry="15" fill="#081827" opacity=".13"/><g class="art-power"><rect x="150" y="55" width="200" height="240" rx="30" fill="#243a54" stroke="#8098b0" stroke-width="3"/><rect x="170" y="78" width="160" height="8" rx="4" fill="#8ca3b9" opacity=".65"/><rect x="210" y="115" width="80" height="42" rx="10" fill="#0c1b2c" stroke="#5b7896"/><text x="250" y="143" font-size="21" fill="#5fe2ff" text-anchor="middle" font-weight="700">100%</text><circle cx="250" cy="258" r="7" fill="#5fe2ff"/></g>';
- else shape='<g class="art-accessory"><rect x="170" y="80" width="160" height="195" rx="28" fill="#dce7f0" stroke="#91a4b7" stroke-width="3"/><rect x="190" y="100" width="120" height="155" rx="18" fill="#f9fbfd"/><rect x="220" y="55" width="60" height="32" rx="9" fill="#334c68"/><circle cx="250" cy="225" r="10" fill="#4ddcff"/></g>';
- return '<div class="product-motion-scene"><svg class="product-illustration" viewBox="0 0 500 340" role="img" aria-label="عرض توضيحي متحرك لفئة '+escapeHtml(categoryLabel(cat))+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg-'+cat+'" x2="1" y2="1"><stop stop-color="#f7fbff"/><stop offset="1" stop-color="#dce8f3"/></linearGradient></defs><rect width="500" height="340" rx="24" fill="url(#bg-'+cat+')"/><circle cx="420" cy="45" r="85" fill="#c4e5f5" opacity=".5"/><circle cx="72" cy="300" r="110" fill="#d4e4f1" opacity=".7"/><circle class="art-pulse" cx="250" cy="170" r="130" fill="none" stroke="#54c9ed" stroke-width="2" opacity=".24"/>'+shape+'</svg><span class="art-label">عرض متحرك توضيحي</span></div>';
+function productPhoto(p, extraClass=""){
+ const url=p.image||"";
+ return '<div class="photo-frame '+extraClass+'" data-photo-frame><img src="'+escapeHtml(url)+'" alt="'+escapeHtml(p.name)+'" loading="lazy" onerror="this.parentElement.classList.add(\'failed\')"><span class="photo-caption">صورة مرجعية للموديل</span><span class="photo-fallback">الصورة غير متاحة حاليًا<br>اطلب صورة حديثة من البائع</span></div>';
 }
 function renderProducts(){
  const q=document.getElementById("search").value.trim().toLowerCase();
@@ -509,7 +571,7 @@ function renderProducts(){
  const grid=document.getElementById("productGrid");
  if(!list.length){grid.innerHTML='<div class="empty">لا توجد منتجات مطابقة للبحث.</div>';return;}
  grid.innerHTML=list.map(p=>{
-  const photo='<div class="product-photo-wrap vector-product">'+productArtwork(p)+'<span class="art-label">رسم توضيحي للفئة</span></div>';
+  const photo=productPhoto(p);
   const specs=(p.features||[]).slice(0,2).map(x=>'<span>'+escapeHtml(x)+'</span>').join("");
   return '<article class="card">'+photo+
    '<div class="product-meta"><span class="product-tag">'+escapeHtml(categoryLabel(p.category))+'</span><span class="source">تحقق من التوافر</span></div>'+
@@ -522,7 +584,7 @@ function showDetails(id){
  const p=products.find(x=>x.id===id);if(!p)return;
  document.getElementById("modalTitle").textContent=p.name;
  const features=p.features||["المواصفات الدقيقة والموديل واللون يراجعها المحل قبل تأكيد الطلب."];
- document.getElementById("modalBody").innerHTML=productArtwork(p)+'<p>'+escapeHtml(p.description)+'</p><h3>تفاصيل ومواصفات المنتج</h3><ul>'+features.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul><div class="notice">الرسم المتحرك توضيحي لشرح شكل الفئة فقط، وليس صورة للقطعة الفعلية أو إثباتًا لمخزون المحل. اطلب صورًا حديثة للمنتج الحقيقي قبل الشراء.</div>'+(p.imageSource?'<p><a href="'+escapeHtml(p.imageSource)+'" target="_blank" rel="noopener">مصدر الصورة / صفحة المنتج المرجعية ↗</a></p>':"")+'<p><a href="./references.html">راجع مصادر وإرشادات Tech Market</a></p>';
+ document.getElementById("modalBody").innerHTML=productPhoto(p,"modal-photo-frame")+'<p>'+escapeHtml(p.description)+'</p><h3>تفاصيل ومواصفات المنتج</h3><ul>'+features.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul><div class="notice">الصورة مرجعية للموديل وليست تأكيدًا أن القطعة المعروضة هي نفس قطعة البائع. في المنتجات المستعملة، اطلب صورًا حديثة للقطعة الفعلية وحالتها قبل الشراء.</div>'+(p.imageSource?'<p><a href="'+escapeHtml(p.imageSource)+'" target="_blank" rel="noopener">مرجع الموديل ↗</a></p>':"")+'<p><a href="./references.html">راجع مصادر وإرشادات Tech Market</a></p>';
  document.getElementById("modalAdd").onclick=()=>{addToCart(id);closeDetails()};
  document.getElementById("productModal").hidden=false;
 }
@@ -558,6 +620,16 @@ let installPrompt=null;
 const installButton=document.getElementById("installApp");
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;installButton.hidden=false;});
 installButton.addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true;});
+function closeMenu(){document.getElementById("sideDrawer").classList.remove("open");document.getElementById("drawerBackdrop").classList.remove("open");document.getElementById("sideDrawer").setAttribute("aria-hidden","true");document.getElementById("menuToggle").setAttribute("aria-expanded","false");document.body.style.overflow="";}
+function openMenu(){document.getElementById("sideDrawer").classList.add("open");document.getElementById("drawerBackdrop").classList.add("open");document.getElementById("sideDrawer").setAttribute("aria-hidden","false");document.getElementById("menuToggle").setAttribute("aria-expanded","true");document.body.style.overflow="hidden";}
+document.getElementById("menuToggle").addEventListener("click",openMenu);
+document.getElementById("drawerClose").addEventListener("click",closeMenu);
+document.getElementById("drawerBackdrop").addEventListener("click",closeMenu);
+document.querySelectorAll(".side-drawer a").forEach(a=>a.addEventListener("click",closeMenu));
+document.getElementById("themeToggle").addEventListener("click",()=>{document.body.classList.toggle("light-mode");});
+document.getElementById("installFromMenu").addEventListener("click",()=>{if(installPrompt){installButton.click();}else{alert("إذا لم يظهر خيار التثبيت، افتح قائمة المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».");}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
+
 window.addEventListener("appinstalled",()=>{installButton.hidden=true;});
 
 </script>
