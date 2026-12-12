@@ -50,6 +50,30 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-art{min-height:180px}.grid{grid-template-columns:1fr 1fr}.columns{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}nav{gap:10px}.nav{align-items:flex-start}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.logo{font-size:18px}nav{font-size:12px}}
+
+/* Tech Market visual refresh */
+:root{--bg:#060d18;--panel:#0b1727;--panel2:#102239;--line:#203b57;--cyan:#39d8ef;--blue:#397cff;--text:#f7fbff;--muted:#afc0d1}
+body{background:radial-gradient(ellipse at 85% -8%,#174b69 0,transparent 38%),radial-gradient(ellipse at 0% 30%,#10243b 0,transparent 32%),var(--bg)}
+header{background:rgba(5,13,24,.88);backdrop-filter:blur(18px)}
+.nav{min-height:70px}.logo{letter-spacing:.5px}.logo:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-left:9px;box-shadow:0 0 18px #39d8ef99}
+.hero{padding:76px 0 55px;gap:42px}.hero h1{letter-spacing:-1px}.hero p{font-size:17px;line-height:2}
+.hero-art{position:relative;overflow:hidden;min-height:330px;background:linear-gradient(135deg,#143d5b,#071522 70%);border-color:#2a5875;box-shadow:0 24px 90px #0008}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #39d8ef33;border-radius:50%;width:280px;height:280px}
+.hero-art:after{width:370px;height:370px}
+.hero-art .device{z-index:1;font-size:126px;filter:drop-shadow(0 12px 28px #39d8ef66)}
+.kicker{letter-spacing:.4px}.btn{box-shadow:0 8px 24px #20cde533;transition:transform .2s,filter .2s}.btn:hover,button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+section{padding:34px 0}.section-head{margin-bottom:22px}.section-head h2{font-size:27px}
+.categories{gap:13px}.cat{min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(145deg,#10243a,#0a1727);transition:.2s}.cat b{font-size:29px}.cat:hover,.cat.active{border-color:var(--cyan);box-shadow:0 8px 28px #20d5ee18;transform:translateY(-2px)}
+.toolbar input,.toolbar select{min-height:48px}.grid{gap:18px}.card{padding:14px;border-radius:20px;background:linear-gradient(160deg,#122941,#091625);transition:transform .2s,border-color .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);border-color:#32718e;box-shadow:0 16px 34px #0005}
+.product-photo-wrap{height:205px;background:linear-gradient(145deg,#f8fbff,#e5edf4);border:1px solid #d8e3ed}.product-photo-wrap img{padding:12px}.product-art{height:205px;background:linear-gradient(145deg,#193c58,#0b1929);font-size:72px}
+.price{font-size:18px}.card .actions button{min-height:43px}.outline{transition:.2s}.outline:hover{border-color:var(--cyan);color:var(--cyan)}
+.notice{border-color:#81652d;background:linear-gradient(110deg,#2d2616,#201d17);line-height:1.9}
+.panel{background:linear-gradient(145deg,#10243a,#0a1727);border-radius:20px}
+#partners .panel{position:relative;overflow:hidden}#partners .panel:after{content:"✓";position:absolute;left:24px;top:10px;font-size:100px;color:#39d8ef12;font-weight:900}
+footer{background:#050b13;margin-top:55px}
+@media(max-width:760px){.hero{padding:48px 0 34px;gap:22px}.hero-art{min-height:220px}.hero-art .device{font-size:94px}.section-head h2{font-size:22px}.product-photo-wrap,.product-art{height:190px}}
+@media(max-width:480px){.hero h1{font-size:35px}.hero p{font-size:15px}.nav{gap:10px}.categories{gap:9px}.cat{min-height:90px;padding:11px 6px}.grid{gap:13px}}
+
 </style>
 </head>
 <body>
@@ -134,6 +158,18 @@ const products=[
 {id:"holder",name:"حوامل موبايل مكتبية وسيارة",category:"other",icon:"📱",description:"حوامل للمكتب والسيارة والتصوير، بتصميمات ومقاسات متعددة.",features:["مكتبي أو للسيارة","ثابت أو قابل للتعديل","التأكد من طريقة التثبيت"]},
 {id:"earbuds-case",name:"جراب حماية لعلبة السماعة",category:"other",icon:"🎧",description:"جراب سيليكون أو حماية لعلبة السماعة اللاسلكية. حدد موديل العلبة بدقة.",features:["موديلات مختلفة حسب السماعة","حلقة تعليق حسب النوع","تأكيد المقاس"]}
 ]
+
+const productImages={
+"ap-new-pro2":"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85",
+"ap-new-4":"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85",
+"ap-used-pro":"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85",
+"ap-used-3":"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85",
+"c-usbc":"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&q=85",
+"c-lightning":"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&q=85",
+"power-10k":"https://images.unsplash.com/photo-1609592424855-1b3a5c2c6e3a?auto=format&fit=crop&w=900&q=85"
+};
+products.forEach(p=>{if(productImages[p.id])p.image=productImages[p.id];});
+
 let cart={};
 try{const savedCart=JSON.parse(localStorage.getItem("tm_cart_v2")||"{}");if(savedCart&&typeof savedCart==="object"&&!Array.isArray(savedCart))cart=savedCart;}catch(e){cart={};}
 let activeCategory="all";
