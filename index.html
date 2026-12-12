@@ -50,12 +50,54 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-art{min-height:180px}.grid{grid-template-columns:1fr 1fr}.columns{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}nav{gap:10px}.nav{align-items:flex-start}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.logo{font-size:18px}nav{font-size:12px}}
+
+/* Tech Market storefront refresh */
+:root{--bg:#06101d;--panel:#0b1a2b;--panel2:#10263d;--line:#21415f;--text:#f5f9ff;--muted:#b1c2d3;--cyan:#35d9ed;--blue:#397fff;--green:#42d99a}
+body{background:radial-gradient(ellipse at 85% -5%,#17456a 0,transparent 34%),radial-gradient(ellipse at 0 35%,#0c263b 0,transparent 28%),var(--bg)}
+header{box-shadow:0 8px 30px #0003}
+.nav{min-height:72px}.logo{letter-spacing:.4px}
+.hero{padding:78px 0 54px;gap:38px}
+.hero-art{position:relative;overflow:hidden;min-height:310px;background:radial-gradient(circle at 50% 45%,#1b5878,#0b1c2c 65%);border-color:#2b5b7d}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #45d8ef33;border-radius:50%;width:260px;height:260px}
+.hero-art:after{width:330px;height:330px}
+.hero-art .device{z-index:1;font-size:118px}
+.kicker{letter-spacing:.3px}
+.hero h1{font-weight:900;letter-spacing:-1px}
+.hero p{font-size:16px;line-height:2}
+section{padding:34px 0}
+.section-head{margin-bottom:22px}
+.section-head h2{font-weight:900}
+.categories{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.cat{min-height:105px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:.18s ease}
+.cat:hover,.cat.active{transform:translateY(-2px);box-shadow:0 10px 28px #0003}
+.cat b{font-size:29px}
+.toolbar{padding:12px;border:1px solid var(--line);border-radius:16px;background:#0b1a2b}
+.toolbar input,.toolbar select{min-height:46px}
+.grid{gap:18px}
+.card{padding:14px;position:relative;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);border-color:#3a789b;box-shadow:0 16px 34px #0004}
+.product-art,.product-photo-wrap{height:185px}
+.product-art{font-size:70px}
+.card h3{font-size:16px;min-height:48px}
+.card p{line-height:1.8;min-height:66px}
+.card .actions{gap:7px}
+.card .actions button{padding:10px 8px}
+.notice{line-height:1.9}
+.panel{box-shadow:0 12px 34px #0002}
+#partners .panel{background:linear-gradient(120deg,#102b40,#0b1a2b)}
+#about h3,#partners h3{color:#f4fbff}
+input:focus,textarea:focus,select:focus{outline:2px solid #35d9ed88;border-color:var(--cyan)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+footer{line-height:2}
+@media(max-width:760px){.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:48px 0 30px}.hero-art{min-height:220px}}
+@media(max-width:480px){.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.cat{min-height:92px}.toolbar{padding:9px}.card p{min-height:0}.hero h1{font-size:36px}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="logo" href="#">TECH <span>MARKET</span></a>
-<nav><a href="#products">المنتجات</a><a href="#categories">الأقسام</a><a href="#partners">للمحلات</a><a href="#about">عن المتجر</a><a href="#order">اطلب الآن</a><a href="./privacy.html">الخصوصية</a><a href="./contact.html">تواصل</a></nav>
+<nav><a href="#products">المنتجات</a><a href="#categories">الأقسام</a><a href="#partners">للمحلات</a><a href="#about">عن المتجر</a><a href="#faq">الأسئلة الشائعة</a><a href="#order">اطلب الآن</a><a href="./privacy.html">الخصوصية</a><a href="./contact.html">تواصل</a></nav>
 <div style="display:flex;gap:8px;align-items:center"><button id="installApp" class="secondary" type="button" hidden>تثبيت التطبيق</button><a class="btn secondary" href="#cart">السلة <span id="cartCount">0</span></a></div>
 </div></header>
 <main class="wrap">
@@ -83,6 +125,7 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 <div class="toolbar"><input id="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"><select id="sort" aria-label="ترتيب المنتجات"><option value="default">الترتيب الافتراضي</option><option value="name-asc">الاسم: أ إلى ي</option><option value="name-desc">الاسم: ي إلى أ</option><option value="category">حسب القسم</option></select></div>
 <div class="grid" id="productGrid"></div>
 </section>
+<section aria-label="مميزات التسوق"><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="panel"><div style="font-size:28px">🛡️</div><h3>تأكيد قبل الشراء</h3><p class="muted">لا يتم اعتماد السعر أو الطلب إلا بعد مراجعة المحل وموافقتك على التفاصيل.</p></div><div class="panel"><div style="font-size:28px">🏪</div><h3>محلات محلية</h3><p class="muted">نربطك بالبائع المحلي مع توضيح حالة المنتج وتفاصيله قبل الاتفاق.</p></div><div class="panel"><div style="font-size:28px">📦</div><h3>اختيار الاستلام</h3><p class="muted">حدد طريقة الاستلام المناسبة، ويتم تأكيد تكلفة وموعد التوصيل قبل التنفيذ.</p></div></div></section>
 <section id="partners"><div class="section-head"><h2>للمحلات وأصحاب الأنشطة</h2><span class="muted">انضم إلى شركاء Tech Market</span></div><div class="panel"><h3>اعرض منتجات محلك بدون اشتراك شهري</h3><p class="muted">أنت تحتفظ ببضاعتك وتحدد أسعارك، ونحن نساعدك في عرض المنتجات واستقبال العملاء. يتم الاتفاق على عمولة واضحة عن كل عملية بيع مكتملة فقط.</p><ul class="muted"><li>لا نطلب منك تسليم مخزون أو دفع مقدم.</li><li>أنت تؤكد توافر المنتج وسعره قبل قبول الطلب.</li><li>نسبة العمولة وطريقة التسليم تُتفقان كتابةً قبل بدء التعاون.</li></ul><a class="btn" href="https://wa.me/201092752793?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%B5%D8%A7%D8%AD%D8%A8%20%D9%85%D8%AD%D9%84%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D8%A5%D9%84%D9%89%20%D8%B4%D8%B1%D9%83%D8%A7%D8%A1%20Tech%20Market.%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D9%88%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A9." target="_blank" rel="noopener">تواصل للانضمام كشريك</a></div></section><section id="cart"><div class="section-head"><h2>سلة المشتريات</h2><button class="secondary" onclick="clearCart()">إفراغ السلة</button></div>
 <div class="panel"><div id="cartItems" class="muted">السلة فارغة حاليًا.</div><div id="cartTotal" class="total" hidden><span>الإجمالي</span><span id="totalValue">بعد تأكيد المحل</span></div><p><small>لا يوجد سعر نهائي أو التزام بالشراء في هذه المرحلة. البائع سيؤكد السعر والتوافر أولًا.</small></p></div></section>
 <section id="order"><div class="section-head"><h2>طلب تأكيد المنتجات</h2><span class="muted">استفسار غير ملزم بالشراء</span></div>
@@ -103,6 +146,7 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 <button type="submit" style="width:100%;margin-top:14px">إرسال الطلب عبر واتساب</button></form></div>
 <div class="panel" id="about"><h3>عن Tech Market</h3><p class="muted">منصة تربط العملاء بالمحلات المحلية. نعرض المنتجات ونسهّل الطلب، بينما يحتفظ المحل بالمخزون ويجهز المنتج.</p><h3>كيف يعمل المتجر؟</h3><ul class="muted"><li>البائع يؤكد السعر والتوافر وحالة المنتج.</li><li>نستقبل استفسارك ونراجع تفاصيل المنتج مع البائع.</li><li>نؤكد السعر والتوصيل قبل موافقتك.</li><li>لا نطلب شراء مخزون مقدمًا.</li></ul><h3>سياسة الطلب</h3><ul class="muted"><li>نتأكد من الموديل والمواصفات قبل التأكيد.</li><li>نراجع السعر النهائي والتوافر.</li><li>نوضح تكلفة التوصيل وموعده.</li><li>نوضح سياسة الاستبدال والضمان كتابةً.</li><li>لا يُعتبر الاستفسار طلب شراء مؤكدًا إلا بعد موافقتك على السعر النهائي.</li></ul><p class="muted">الدفع الإلكتروني غير مفعّل حاليًا. الطلبات تُرسل للمراجعة عبر واتساب، ولا يتم تحصيل أموال قبل تأكيد تفاصيل الطلب.</p></div></div></section>
 </main>
+<section id="faq"><div class="section-head"><h2>أسئلة شائعة</h2><span class="muted">معلومات مهمة قبل إرسال الاستفسار</span></div><div class="columns"><div class="panel"><h3>هل الأسعار نهائية؟</h3><p class="muted">لا. السعر والتوافر يتم تأكيدهما من المحل الشريك قبل موافقتك على الشراء.</p><h3>هل المنتجات أصلية؟</h3><p class="muted">لا نفترض أصالة أي منتج من الاسم أو الصورة. اطلب إثبات الموديل والضمان وافحص المنتج مع البائع.</p></div><div class="panel"><h3>هل أحتاج للدفع مقدمًا؟</h3><p class="muted">لا تدفع قبل استلام تأكيد واضح بالسعر النهائي وحالة المنتج وطريقة التسليم وسياسة الاستبدال.</p><h3>هل يمكنني عرض منتجات محلي؟</h3><p class="muted">نعم، يمكن للمحلات التواصل معنا للاتفاق على العمولة وآلية تحديث الأسعار والتوافر.</p></div></div></section>
 <footer><div class="wrap"><div>© <span id="year"></span> Tech Market — تقنيّاتك اليومية، ببساطة</div><div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px"><a href="./about.html">من نحن</a><a href="./privacy.html">سياسة الخصوصية</a><a href="./terms.html">شروط الاستخدام والطلبات</a><a href="./contact.html">اتصل بنا</a></div><p>الأسعار والتوافر يؤكدهما البائع قبل إتمام أي طلب. لا تنقر على أي إعلان إلا إذا كنت مهتمًا به فعلًا.</p></div></footer>
 
 <div id="productModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
