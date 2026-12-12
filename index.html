@@ -50,6 +50,36 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-art{min-height:180px}.grid{grid-template-columns:1fr 1fr}.columns{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}nav{gap:10px}.nav{align-items:flex-start}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.logo{font-size:18px}nav{font-size:12px}}
+
+/* Tech Market storefront refresh */
+:root{--bg:#06101d;--panel:#0c1a2b;--panel2:#10243a;--line:#24435f;--text:#f5f8fc;--muted:#a9bbcd;--cyan:#31d7e8;--blue:#367dff;--green:#39d98a;--gold:#f0b95b}
+body{background:radial-gradient(ellipse at 78% -8%,#174363 0,transparent 34%),radial-gradient(ellipse at 0% 40%,#0b2438 0,transparent 38%),var(--bg)}
+.wrap{width:min(1180px,93%)}
+header{background:rgba(5,15,27,.94);box-shadow:0 8px 30px #0002}
+.nav{min-height:70px}.logo{letter-spacing:.4px}.logo:before{content:"◈";display:inline-grid;place-items:center;width:30px;height:30px;margin-left:8px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#06101d;font-size:19px;vertical-align:middle}
+nav a{transition:color .2s}nav a:hover{color:var(--cyan)}
+.hero{padding:72px 0 48px;gap:42px}.hero h1{letter-spacing:-1px}.hero p{font-size:16px;line-height:2}
+.hero-art{position:relative;overflow:hidden;min-height:310px;background:radial-gradient(circle at 50% 40%,#1d5673 0,#102b42 44%,#091522 78%);border-color:#2b5874}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #4ad8ee33;border-radius:50%;width:260px;height:260px}.hero-art:after{width:350px;height:350px}.hero-art .device{position:relative;z-index:1;font-size:112px;filter:drop-shadow(0 16px 22px #0009)}
+.hero .kicker{display:inline-flex;padding:6px 12px;border:1px solid #20d5ee44;border-radius:30px;background:#20d5ee12;font-size:13px}
+.hero .btn{display:inline-flex;margin-top:10px;padding:13px 22px;box-shadow:0 8px 25px #287cff35}
+.notice{border-color:#80602a;background:linear-gradient(100deg,#2b2413,#241e15);line-height:1.9}
+.section-head{align-items:center}.section-head h2{font-size:26px}.section-head .muted{font-size:13px}
+.categories{gap:13px}.cat{position:relative;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:linear-gradient(145deg,#11283d,#0b1929);border-color:#24435f;transition:transform .2s,border-color .2s,background .2s}.cat:hover{transform:translateY(-3px);border-color:var(--cyan)}.cat b{font-size:30px}.cat.active{background:linear-gradient(145deg,#123c50,#10243a);box-shadow:inset 0 0 0 1px #31d7e855}
+.toolbar{padding:12px;border:1px solid var(--line);border-radius:16px;background:#0a1928}.toolbar input,.toolbar select{min-height:46px}.toolbar input:focus,.toolbar select:focus,input:focus,textarea:focus{outline:2px solid #31d7e866;outline-offset:1px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{position:relative;overflow:hidden;padding:16px;background:linear-gradient(155deg,#11283d,#0a1726 78%);border-color:#24435f;box-shadow:0 10px 28px #0002;transition:transform .2s,border-color .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);border-color:#31d7e888;box-shadow:0 18px 35px #0004}.product-art{height:168px;background:radial-gradient(circle at 50% 45%,#214d68,#10273b 58%,#0a1928);font-size:70px;border:1px solid #2a526d}.card h3{font-size:17px;line-height:1.5;min-height:50px}.price{font-size:17px;color:#67e4ed}.source{line-height:1.6}.card p{line-height:1.8;min-height:48px}.card .actions{gap:9px}.card .actions button{padding:10px 8px;font-size:12px}.outline{transition:background .2s,border-color .2s}.outline:hover{background:#17344b;border-color:var(--cyan)}
+.panel{background:linear-gradient(145deg,#10243a,#0b1929);border-color:#24435f;box-shadow:0 12px 32px #0002}.panel h3{margin-top:0}.panel p,.panel li{line-height:1.9}
+#partners .panel{border-right:3px solid var(--cyan)}#about{scroll-margin-top:90px}
+.shipping-choice{border-radius:10px}.shipping-choice:hover{border-color:var(--cyan)}
+footer{background:#050d17;border-color:#1b344a}footer .wrap>div:first-child{color:#eaf4fc;font-weight:700}
+.modal{backdrop-filter:blur(7px)}.modal-card{background:linear-gradient(145deg,#10243a,#091522)}
+/* quick contact */
+.quick-contact{position:fixed;z-index:9;left:18px;bottom:18px;display:flex;align-items:center;gap:9px;padding:12px 16px;border-radius:40px;background:#20c879;color:#041b12;font-weight:900;box-shadow:0 10px 28px #0006}
+.quick-contact span{font-size:20px;line-height:1}
+@media(max-width:760px){.hero{padding:44px 0 32px;gap:22px}.hero-art{min-height:205px}.hero-art .device{font-size:82px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:12px}.product-art{height:135px;font-size:58px}.card .actions{flex-direction:column}.card .actions>*{width:100%}.nav{gap:10px}.quick-contact{left:12px;bottom:12px;padding:10px 13px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.cat{min-height:96px}.hero h1{font-size:36px}.section-head h2{font-size:22px}nav{max-width:65%;justify-content:flex-start}.quick-contact{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -63,9 +93,10 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 <div><div class="kicker">AirPods وكابلات وجرابات وباور بانك</div><h1>إكسسواراتك التقنية<br><span style="color:var(--cyan)">كلها في مكان واحد</span></h1>
 <p>اكتشف السماعات الجديدة والمستعملة، والكابلات، وجرابات الموبايل حسب الماركة، والباور بانك، وباقي الإكسسوارات. اسأل عن السعر والتوافر قبل تأكيد الطلب.</p>
 <a class="btn" href="#products">تصفّح المنتجات</a></div>
-<div class="hero-art"><div class="device">🛍️</div></div>
+<div class="hero-art" aria-label="تسوق الإلكترونيات والإكسسوارات"><div class="device">🎧</div></div>
 </div>
 <div class="notice">تنبيه: المعروض كتالوج مبدئي للأقسام والأنواع وليس تأكيدًا لتوافر المخزون أو أصالة أي قطعة. بالنسبة إلى AirPods المستعملة، اطلب صورًا حديثة واختبارًا للبطارية والصوت وتحقق من الأصالة والضمان قبل الشراء. السعر والتوافر يؤكدهما البائع قبل إتمام الطلب.</div>
+<section aria-label="مميزات المتجر"><div class="categories" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 12px"><div class="cat" style="cursor:default;min-height:88px"><b>✓</b><strong>تأكيد قبل الشراء</strong><small>السعر والتوافر من المحل</small></div><div class="cat" style="cursor:default;min-height:88px"><b>⌂</b><strong>محلات محلية</strong><small>تواصل مباشر بوضوح</small></div><div class="cat" style="cursor:default;min-height:88px"><b>↻</b><strong>طلب غير ملزم</strong><small>راجع التفاصيل أولًا</small></div></div></section>
 <section id="categories"><div class="section-head"><h2>تسوّق حسب القسم</h2><span class="muted">اختر القسم لعرض منتجاته</span></div>
 <div class="categories">
 <button class="cat active" data-category="all"><b>🛍️</b>كل المنتجات</button>
@@ -103,6 +134,7 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 <button type="submit" style="width:100%;margin-top:14px">إرسال الطلب عبر واتساب</button></form></div>
 <div class="panel" id="about"><h3>عن Tech Market</h3><p class="muted">منصة تربط العملاء بالمحلات المحلية. نعرض المنتجات ونسهّل الطلب، بينما يحتفظ المحل بالمخزون ويجهز المنتج.</p><h3>كيف يعمل المتجر؟</h3><ul class="muted"><li>البائع يؤكد السعر والتوافر وحالة المنتج.</li><li>نستقبل استفسارك ونراجع تفاصيل المنتج مع البائع.</li><li>نؤكد السعر والتوصيل قبل موافقتك.</li><li>لا نطلب شراء مخزون مقدمًا.</li></ul><h3>سياسة الطلب</h3><ul class="muted"><li>نتأكد من الموديل والمواصفات قبل التأكيد.</li><li>نراجع السعر النهائي والتوافر.</li><li>نوضح تكلفة التوصيل وموعده.</li><li>نوضح سياسة الاستبدال والضمان كتابةً.</li><li>لا يُعتبر الاستفسار طلب شراء مؤكدًا إلا بعد موافقتك على السعر النهائي.</li></ul><p class="muted">الدفع الإلكتروني غير مفعّل حاليًا. الطلبات تُرسل للمراجعة عبر واتساب، ولا يتم تحصيل أموال قبل تأكيد تفاصيل الطلب.</p></div></div></section>
 </main>
+<a class="quick-contact" href="https://wa.me/201092752793" target="_blank" rel="noopener" aria-label="تواصل مع Tech Market عبر واتساب"><span>◉</span> تواصل واتساب</a>
 <footer><div class="wrap"><div>© <span id="year"></span> Tech Market — تقنيّاتك اليومية، ببساطة</div><div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px"><a href="./about.html">من نحن</a><a href="./privacy.html">سياسة الخصوصية</a><a href="./terms.html">شروط الاستخدام والطلبات</a><a href="./contact.html">اتصل بنا</a></div><p>الأسعار والتوافر يؤكدهما البائع قبل إتمام أي طلب. لا تنقر على أي إعلان إلا إذا كنت مهتمًا به فعلًا.</p></div></footer>
 
 <div id="productModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
