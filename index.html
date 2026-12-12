@@ -50,6 +50,42 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-art{min-height:180px}.grid{grid-template-columns:1fr 1fr}.columns{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}nav{gap:10px}.nav{align-items:flex-start}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.logo{font-size:18px}nav{font-size:12px}}
+
+/* Tech Market storefront refresh */
+:root{--cyan:#35d7c5;--blue:#4285f4;--bg:#06101c;--panel:#0c1b2b;--panel2:#10263a;--line:#203b52}
+body{background:radial-gradient(ellipse at 12% 8%,#123d4b 0,transparent 34%),radial-gradient(ellipse at 90% 18%,#142e50 0,transparent 30%),var(--bg)}
+.nav{min-height:68px}.logo{letter-spacing:.4px}.hero{padding:76px 0 54px;gap:42px}
+.hero-art{position:relative;overflow:hidden;min-height:310px;background:radial-gradient(circle at 50% 45%,#1d5367 0,#102a40 42%,#091725 78%);border-color:#2b596b}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #35d7c533;border-radius:50%;width:260px;height:260px}
+.hero-art:after{width:340px;height:340px}.hero-art .device{position:relative;z-index:1;font-size:112px}
+.kicker{display:inline-flex;padding:6px 12px;border:1px solid #35d7c544;border-radius:30px;background:#0e3340}
+.hero h1{letter-spacing:-1px}.hero p{font-size:16px;line-height:2}
+.btn{box-shadow:0 8px 24px #35d7c522}.btn:hover,button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.notice{border-color:#80652b;background:linear-gradient(100deg,#302814,#211f18);line-height:1.9}
+.categories{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.cat{min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:.2s}
+.cat b{font-size:29px}.cat.active{box-shadow:inset 0 0 0 1px var(--cyan),0 8px 24px #35d7c51a}
+.toolbar{background:#0b1b2a;padding:12px;border:1px solid var(--line);border-radius:16px}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{padding:14px;border-radius:18px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);border-color:#36768a;box-shadow:0 14px 32px #0004}
+.product-art{height:165px;font-size:68px;background:radial-gradient(circle at 50% 35%,#24536b,#10283d 68%,#0a1a2a)}
+.card h3{min-height:52px;line-height:1.6}.card p{line-height:1.8;min-height:68px}
+.price{font-size:17px}.source{line-height:1.7}
+.card .actions{flex-wrap:wrap}.card .actions button{font-size:12px;padding:10px 8px}
+.section-head{margin-bottom:22px}.section-head h2{font-size:27px}
+.value-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 22px}
+.value-item{display:flex;gap:12px;align-items:center;padding:15px;border:1px solid var(--line);background:linear-gradient(135deg,#10263a,#0b1a29);border-radius:15px}
+.value-icon{font-size:25px}.value-item strong{display:block;font-size:14px}.value-item span{display:block;color:var(--muted);font-size:12px}
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.faq-grid details{padding:16px;border:1px solid var(--line);background:var(--panel);border-radius:14px}
+.faq-grid summary{font-weight:800;cursor:pointer}.faq-grid p{color:var(--muted);font-size:13px;margin-bottom:0}
+.floating-wa{position:fixed;bottom:20px;left:18px;z-index:8;border-radius:999px;padding:13px 18px;box-shadow:0 8px 28px #0007}
+footer{line-height:2.1}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.categories{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.hero{padding:42px 0 30px;gap:22px}.hero-art{min-height:200px}.value-strip{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:10px}.product-art{height:125px}.card h3{font-size:14px;min-height:45px}.card p{font-size:12px;min-height:86px}.card .actions button{font-size:11px;padding:9px 5px}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.cat{min-height:90px}.hero h1{font-size:34px}.hero-art .device{font-size:82px}.faq-grid{grid-template-columns:1fr}.section-head h2{font-size:22px}.floating-wa{bottom:12px;left:12px;padding:11px 14px}}
+
 </style>
 </head>
 <body>
@@ -64,6 +100,11 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 <p>اكتشف السماعات الجديدة والمستعملة، والكابلات، وجرابات الموبايل حسب الماركة، والباور بانك، وباقي الإكسسوارات. اسأل عن السعر والتوافر قبل تأكيد الطلب.</p>
 <a class="btn" href="#products">تصفّح المنتجات</a></div>
 <div class="hero-art"><div class="device">🛍️</div></div>
+</div>
+<div class="value-strip">
+<div class="value-item"><div class="value-icon">🛡️</div><div><strong>تأكيد قبل الشراء</strong><span>السعر والحالة والتوافر يراجعها البائع</span></div></div>
+<div class="value-item"><div class="value-icon">🏪</div><div><strong>محلات محلية شريكة</strong><span>المنتج يجهزه المحل صاحب المخزون</span></div></div>
+<div class="value-item"><div class="value-icon">💬</div><div><strong>طلب مباشر عبر واتساب</strong><span>استفسار أولًا دون دفع مسبق</span></div></div>
 </div>
 <div class="notice">تنبيه: المعروض كتالوج مبدئي للأقسام والأنواع وليس تأكيدًا لتوافر المخزون أو أصالة أي قطعة. بالنسبة إلى AirPods المستعملة، اطلب صورًا حديثة واختبارًا للبطارية والصوت وتحقق من الأصالة والضمان قبل الشراء. السعر والتوافر يؤكدهما البائع قبل إتمام الطلب.</div>
 <section id="categories"><div class="section-head"><h2>تسوّق حسب القسم</h2><span class="muted">اختر القسم لعرض منتجاته</span></div>
