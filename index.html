@@ -3,14 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07111f">
+<meta name="theme-color" content="#090b0f">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Tech Market">
 <meta name="description" content="Tech Market مصر: AirPods جديدة ومستعملة، كابلات، جرابات موبايل، باور بانك وإكسسوارات إلكترونية.">
-<title>Tech Market Egypt | AirPods وإكسسوارات الموبايل</title>
+<title>Tech Market | متجر الإلكترونيات والإكسسوارات</title>
+<meta property="og:title" content="Tech Market | كل احتياجاتك التقنية في مكان واحد">
+<meta property="og:description" content="تصفح AirPods والكابلات والجرابات والباور بانك والإكسسوارات. استفسر عن السعر والتوافر عبر واتساب.">
+<meta property="og:type" content="website">
 <style>
 :root{--bg:#07111f;--panel:#0d1b2d;--panel2:#10243a;--line:#1d3a56;--text:#f4f8fc;--muted:#a9bbcd;--cyan:#20d5ee;--blue:#287cff;--green:#39d98a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#12304b 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
@@ -51,45 +54,379 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-art{min-height:180px}.grid{grid-template-columns:1fr 1fr}.columns{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}nav{gap:10px}.nav{align-items:flex-start}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.logo{font-size:18px}nav{font-size:12px}}
 
-/* Tech Market visual refresh */
-:root{--bg:#060d18;--panel:#0b1727;--panel2:#102239;--line:#203b57;--cyan:#39d8ef;--blue:#397cff;--text:#f7fbff;--muted:#afc0d1}
-body{background:radial-gradient(ellipse at 85% -8%,#174b69 0,transparent 38%),radial-gradient(ellipse at 0% 30%,#10243b 0,transparent 32%),var(--bg)}
-header{background:rgba(5,13,24,.88);backdrop-filter:blur(18px)}
-.nav{min-height:70px}.logo{letter-spacing:.5px}.logo:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-left:9px;box-shadow:0 0 18px #39d8ef99}
-.hero{padding:76px 0 55px;gap:42px}.hero h1{letter-spacing:-1px}.hero p{font-size:17px;line-height:2}
-.hero-art{position:relative;overflow:hidden;min-height:330px;background:linear-gradient(135deg,#143d5b,#071522 70%);border-color:#2a5875;box-shadow:0 24px 90px #0008}
-.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #39d8ef33;border-radius:50%;width:280px;height:280px}
-.hero-art:after{width:370px;height:370px}
-.hero-art .device{z-index:1;font-size:126px;filter:drop-shadow(0 12px 28px #39d8ef66)}
-.kicker{letter-spacing:.4px}.btn{box-shadow:0 8px 24px #20cde533;transition:transform .2s,filter .2s}.btn:hover,button:hover{filter:brightness(1.08);transform:translateY(-1px)}
-section{padding:34px 0}.section-head{margin-bottom:22px}.section-head h2{font-size:27px}
-.categories{gap:13px}.cat{min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(145deg,#10243a,#0a1727);transition:.2s}.cat b{font-size:29px}.cat:hover,.cat.active{border-color:var(--cyan);box-shadow:0 8px 28px #20d5ee18;transform:translateY(-2px)}
-.toolbar input,.toolbar select{min-height:48px}.grid{gap:18px}.card{padding:14px;border-radius:20px;background:linear-gradient(160deg,#122941,#091625);transition:transform .2s,border-color .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);border-color:#32718e;box-shadow:0 16px 34px #0005}
-.product-photo-wrap{height:205px;background:linear-gradient(145deg,#f8fbff,#e5edf4);border:1px solid #d8e3ed}.product-photo-wrap img{padding:12px}.product-art{height:205px;background:linear-gradient(145deg,#193c58,#0b1929);font-size:72px}
-.price{font-size:18px}.card .actions button{min-height:43px}.outline{transition:.2s}.outline:hover{border-color:var(--cyan);color:var(--cyan)}
-.notice{border-color:#81652d;background:linear-gradient(110deg,#2d2616,#201d17);line-height:1.9}
-.panel{background:linear-gradient(145deg,#10243a,#0a1727);border-radius:20px}
-#partners .panel{position:relative;overflow:hidden}#partners .panel:after{content:"✓";position:absolute;left:24px;top:10px;font-size:100px;color:#39d8ef12;font-weight:900}
-footer{background:#050b13;margin-top:55px}
-@media(max-width:760px){.hero{padding:48px 0 34px;gap:22px}.hero-art{min-height:220px}.hero-art .device{font-size:94px}.section-head h2{font-size:22px}.product-photo-wrap,.product-art{height:190px}}
-@media(max-width:480px){.hero h1{font-size:35px}.hero p{font-size:15px}.nav{gap:10px}.categories{gap:9px}.cat{min-height:90px;padding:11px 6px}.grid{gap:13px}}
+/* Tech Market visual refresh — warm graphite, orange and ivory */
+:root{--bg:#090b0f;--panel:#11151b;--panel2:#191f27;--line:#303944;--text:#f7f4ef;--muted:#aeb6c0;--cyan:#ff8126;--blue:#ffad55;--green:#55c995}
+body{background:radial-gradient(ellipse at 85% -8%,#49230f 0,transparent 34%),radial-gradient(ellipse at 0 45%,#171d26 0,transparent 38%),var(--bg);letter-spacing:0}
+header{background:rgba(9,11,15,.92);border-bottom:1px solid #ffffff14}
+.nav{min-height:72px}.logo{letter-spacing:.7px;font-size:23px}.logo span{color:#ff8126}
+nav a{transition:color .2s}nav a:hover{color:#ff9b4b}
+button,.btn{background:linear-gradient(120deg,#ff8a32,#ffb45c);color:#1b1008;border-radius:12px;box-shadow:0 7px 22px #ff812622;transition:transform .18s,filter .18s}
+button:hover,.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.secondary,button.secondary{background:#171d25;color:var(--text);border:1px solid #3a424d;box-shadow:none}
+.hero{padding:76px 0 54px;gap:34px}.hero>div:first-child{position:relative;z-index:1}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:#ffad69;background:#ff812619;border:1px solid #ff81264d;border-radius:99px;padding:6px 13px;font-size:13px}
+.hero h1{font-size:clamp(36px,5.5vw,60px);letter-spacing:-1.2px;margin:18px 0}.hero h1 span{color:#ff9848!important}
+.hero p{font-size:16px;line-height:2;color:#b9c0c9}
+.hero-art{position:relative;overflow:hidden;min-height:300px;border:1px solid #ff9b4b44;border-radius:30px;background:radial-gradient(circle at 50% 45%,#663416 0,#24170f 40%,#11151b 78%);box-shadow:0 24px 80px #0008,inset 0 1px #ffffff12}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ff9b4b33;border-radius:50%;width:250px;height:250px}
+.hero-art:before{width:330px;height:330px}.hero-art:after{width:430px;height:430px}
+.hero-art .device{position:relative;z-index:1;font-size:112px;filter:drop-shadow(0 15px 28px #ff812655)}
+.notice{border-color:#9c572b;background:#28190f;color:#f8d8bd;border-radius:16px;padding:15px 18px}
+section{padding:34px 0}.section-head{margin-bottom:22px}.section-head h2{font-size:26px;letter-spacing:-.4px}
+.categories{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.cat{background:linear-gradient(150deg,#171d25,#10141a);border-color:#303944;border-radius:17px;padding:18px 10px;min-height:112px;transition:.2s}
+.cat b{font-size:28px;margin-bottom:6px}.cat:hover,.cat.active{border-color:#ff8a32;background:linear-gradient(145deg,#382113,#191b20);transform:translateY(-2px)}
+.toolbar{margin:20px 0}.toolbar input,.toolbar select{background:#111820;border-color:#38424e;min-height:48px}
+input,textarea,select{background:#10161d;border-color:#333d49;color:var(--text)}
+input:focus,textarea:focus,select:focus{outline:2px solid #ff812655;border-color:#ff8a32}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:linear-gradient(155deg,#1a2028,#11151b 70%);border-color:#303944;border-radius:21px;padding:16px;box-shadow:0 12px 32px #0003;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);border-color:#a85d2e;box-shadow:0 18px 42px #0006}
+.product-art{height:170px;border:1px solid #ffffff0c;background:radial-gradient(circle at 50% 35%,#593018,#211a16 55%,#151a21);font-size:66px}
+.product-photo-wrap{height:190px;background:#f7f5f0;border-radius:16px}
+.card h3{font-size:17px;line-height:1.55}.price{color:#ffad69;font-size:19px}.source{line-height:1.7}
+.card .actions{gap:8px}.card .actions button{padding:10px 9px;font-size:12px}
+.outline{background:transparent!important;color:#f7f4ef!important;border:1px solid #56606d!important;box-shadow:none!important}
+.columns{gap:20px}.panel{background:linear-gradient(145deg,#171d25,#10141a);border-color:#303944;border-radius:20px;box-shadow:0 12px 35px #0002}
+.pickup-panel{background:#0c1117;border-color:#303944}.shipping-choice{background:#171d25;border-color:#343e49}.shipping-choice.active{border-color:#ff8a32;background:#382113}
+.cart-row{border-color:#303944}.total{color:#ffad69}footer{border-color:#ffffff1a;background:#080a0d}
+.modal-card{background:#151b22;border-color:#3a424d}:focus-visible{outline:2px solid #ffad69;outline-offset:3px}
+@media(max-width:900px){.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.nav{gap:10px;flex-wrap:wrap}.nav nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;padding:4px 0 8px;scrollbar-width:none}.nav nav::-webkit-scrollbar{display:none}.hero{padding:42px 0 32px;gap:22px}.hero-art{min-height:210px}.hero-art .device{font-size:88px}.section-head h2{font-size:22px}}
+@media(max-width:480px){.wrap{width:min(100% - 28px,1120px)}.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cat{min-height:100px;padding:13px 8px}.grid{grid-template-columns:1fr;gap:13px}.card{padding:14px}.product-art{height:155px}.columns{grid-template-columns:1fr}.hero h1{font-size:39px}.hero p{font-size:14px}.logo{font-size:20px}}
 
+
+/* Storefront upgrade */
+.value-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 22px}.value-item{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #343d48;border-radius:16px;background:linear-gradient(145deg,#171d25,#10141a)}.value-item b{display:block;font-size:14px;color:#fff}.value-item span{display:block;color:#aeb6c0;font-size:12px}.value-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#ff81261a;font-size:21px}.product-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}.product-tag{font-size:11px;border:1px solid #654329;background:#2b1b11;color:#ffc18c;padding:4px 9px;border-radius:99px}.product-specs{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}.product-specs span{font-size:11px;color:#c6cbd2;background:#ffffff08;border:1px solid #ffffff12;padding:4px 8px;border-radius:8px}.card p{line-height:1.8;min-height:66px}.product-photo-wrap{position:relative;border:1px solid #ffffff12}.product-photo-wrap:after{content:"صورة منتج مرجعية";position:absolute;bottom:8px;left:8px;background:#111c;color:#fff;font-size:10px;padding:3px 7px;border-radius:7px}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.how-step{padding:18px;border:1px solid #303944;border-radius:16px;background:#121820}.how-step strong{display:block;color:#ffad69;margin-bottom:5px}.modal-product-image{width:100%;height:190px;object-fit:contain;background:#f5f2ec;border-radius:14px;margin:10px 0}@media(max-width:600px){.value-strip,.how-grid{grid-template-columns:1fr}.card p{min-height:0}}
+
+/* Readability and mobile product-card polish */
+html{font-size:16px}
+body{font-size:16px;line-height:1.85}
+.wrap{width:min(1160px,94%)}
+.hero{padding-top:58px;padding-bottom:42px}
+.hero h1{line-height:1.3;letter-spacing:-.5px}
+.hero p{font-size:16px;line-height:2.05}
+.section-head h2{font-size:clamp(22px,3vw,28px)}
+nav{font-size:14px}
+.cat{min-height:108px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.cat b{font-size:29px}
+.toolbar input,.toolbar select{min-height:50px;font-size:15px}
+.grid{align-items:stretch}
+.card{padding:17px;gap:11px}
+.product-photo-wrap{height:220px;background:linear-gradient(145deg,#f8f7f3,#e8e6e0);overflow:hidden}
+.product-photo-wrap img{height:100%;width:100%;object-fit:contain;padding:10px}
+.card h3{font-size:18px;line-height:1.65;min-height:0}
+.card p{font-size:14px;line-height:1.9;min-height:0}
+.price{font-size:21px;display:inline-flex;align-self:flex-start;padding:5px 11px;border-radius:10px;background:#ff81261a;border:1px solid #ff812644}
+.product-tag{font-size:12px}
+.product-specs span{font-size:12px;line-height:1.55}
+.card .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.card .actions button{min-height:46px;font-size:13px}
+.source{font-size:12px}
+.notice{font-size:14px;line-height:1.9}
+.panel{padding:20px}
+label{font-size:15px}
+input,textarea,select{font-size:15px;min-height:46px}
+.modal-card{padding:22px}
+.modal-card p,.modal-card li{font-size:15px;line-height:1.9}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 28px)}
+ .hero{padding:38px 0 28px}
+ .hero h1{font-size:clamp(32px,9vw,44px)}
+ .hero p{font-size:15px}
+ .categories{gap:9px}
+ .cat{min-height:100px;padding:13px 8px;font-size:14px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .card{padding:11px;border-radius:17px;gap:9px}
+ .product-photo-wrap{height:155px}
+ .card h3{font-size:15px;line-height:1.55}
+ .card p{font-size:12px;line-height:1.7}
+ .price{font-size:16px;padding:4px 8px}
+ .product-specs{gap:4px}
+ .product-specs span{font-size:10px;padding:4px 6px}
+ .card .actions{grid-template-columns:1fr}
+ .card .actions button{min-height:42px}
+ .product-meta{align-items:flex-start;flex-direction:column;gap:4px}
+}
+@media(max-width:380px){
+ .grid{grid-template-columns:1fr}
+ .product-photo-wrap{height:210px}
+ .card .actions{grid-template-columns:1fr 1fr}
+}
+
+/* Product photography presentation */
+.product-photo-wrap{background:#f7f7f5!important;display:grid;place-items:center;min-height:210px}.product-photo-wrap img{object-fit:contain!important;background:#f7f7f5}.product-photo-wrap:after{content:"صورة منتج مرجعية"!important;background:#18212dcc!important;color:#fff!important}
+
+/* Premium editorial storefront */
+:root{--bg:#08090c;--panel:#11151b;--panel2:#171d25;--line:#303640;--text:#f5f1ea;--muted:#b0aaa1;--cyan:#d9a36b;--blue:#f3c18d}
+body{background:radial-gradient(ellipse at 78% 0%,#3b2114 0,transparent 31%),radial-gradient(ellipse at 8% 42%,#18202a 0,transparent 34%),#08090c}
+.luxury-hero{min-height:590px;grid-template-columns:1.02fr .98fr;gap:38px;padding:58px 0 45px}
+.hero-copy{max-width:620px}.eyebrow{color:#e2b27f!important;font-size:14px!important;letter-spacing:1.5px;text-transform:uppercase;margin:22px 0 8px}
+.hero h1{font-size:clamp(40px,5.6vw,66px);line-height:1.25;letter-spacing:-1.8px}.hero h1 span{color:#e5a66d}
+.hero p{max-width:560px;font-size:16px;line-height:2.1}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.hero-actions .btn{padding:14px 21px}
+.hero-proof{display:flex;gap:18px;flex-wrap:wrap;margin-top:27px;color:#bdb6ad;font-size:12px}.hero-proof span:before{content:"✦";color:#e4a66b;margin-left:7px}
+.hero-visual{height:470px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid #78523866;border-radius:30px;background:radial-gradient(ellipse at 50% 45%,#56331d 0,#251a13 42%,#10141a 78%);box-shadow:0 30px 90px #0009,inset 0 1px #fff1}
+.hero-orbit{position:absolute;border:1px solid #d99b6544;border-radius:50%;transform:rotate(-25deg)}.orbit-one{width:390px;height:260px}.orbit-two{width:500px;height:350px}
+.hero-product{z-index:1;width:72%;height:72%;display:grid;place-items:center}.hero-product img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 25px 35px #0009)}
+.floating-note{position:absolute;z-index:2;background:#171b20eF;border:1px solid #ffffff24;border-radius:13px;padding:12px 15px;box-shadow:0 12px 35px #0007}.floating-note small,.floating-note b{display:block}.floating-note small{color:#c8a17b;font-size:10px;letter-spacing:1px}.floating-note b{font-size:13px}.note-top{top:35px;right:22px}.note-bottom{bottom:30px;left:22px}.note-bottom small{color:#b4b4b4;letter-spacing:0}
+.brand-strip{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid #ffffff20;padding:20px 0 16px;margin:8px 0 0}.brand-strip span,.editorial-card>span{font-size:10px;letter-spacing:1.7px;color:#dca36c}.brand-strip h2{margin:6px 0 0;font-size:25px}.brand-strip a{color:#e5ae7c;font-size:13px}
+.editorial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:24px 0 12px}
+.editorial-card{display:block;min-height:190px;padding:22px;border:1px solid #373a3d;border-radius:19px;background:linear-gradient(145deg,#1b2026,#111419);transition:.2s}
+.editorial-card:hover{transform:translateY(-3px);border-color:#b57b4d}.editorial-card h3{font-size:20px;margin:17px 0 8px}.editorial-card p{font-size:13px;line-height:1.9;color:#b9b6b0}.editorial-card b{color:#e8b17c;font-size:12px}
+.product-photo-wrap{height:230px!important;background:#f6f5f1!important;padding:10px;border-radius:17px!important}.product-photo-wrap img{object-fit:contain!important;padding:0!important}
+.product-photo-wrap:after{content:"صورة مرجعية" !important;background:#15191fdd!important;color:#fff!important}
+.product-tag{background:#2c2118!important;border-color:#725239!important;color:#edc59f!important}
+.product-meta .source{color:#d0a47a}
+.card{border-radius:22px;box-shadow:0 18px 50px #0004}
+.card h3{font-size:18px}
+.card p{font-size:13px;line-height:1.95}
+.card .actions button{font-size:13px;min-height:45px}
+.value-item{background:linear-gradient(145deg,#1b2026,#11151a);border-color:#373b40}
+.how-step{background:linear-gradient(145deg,#1a2027,#11151a);border-color:#383d44}
+footer .wrap{line-height:2.1}
+@media(max-width:760px){.luxury-hero{grid-template-columns:1fr;min-height:0;padding:38px 0 28px}.hero-visual{height:300px}.hero-product{width:65%;height:70%}.editorial-grid{grid-template-columns:1fr}.editorial-card{min-height:150px}.brand-strip{align-items:flex-start;gap:10px;flex-direction:column}.brand-strip h2{font-size:22px}.product-photo-wrap{height:190px!important}}
+
+/* New visual direction: clean premium electronics retail */
+:root{--bg:#f4f5f6;--panel:#fff;--panel2:#fff;--line:#e1e5e9;--text:#171b21;--muted:#68727e;--cyan:#d97732;--blue:#f2a45f;--green:#25845b}
+body{background:#f4f5f6;color:#171b21}
+header{background:#ffffffed;border-bottom:1px solid #e4e7ea;box-shadow:0 4px 18px #1a25300a}
+.logo{color:#171b21}.logo span{color:#df762e}
+nav{color:#515b67}nav a:hover{color:#d97732}
+button,.btn{background:#171b21;color:#fff;box-shadow:none;border-radius:9px}
+button:hover,.btn:hover{background:#303944}
+.btn.secondary,button.secondary{background:#fff;color:#202832;border:1px solid #d7dde3}
+.hero{padding-top:48px}
+.luxury-hero{min-height:510px}
+.hero-copy{padding:10px 0}
+.hero h1{color:#171b21;font-weight:900}
+.hero p{color:#5e6874}
+.hero-visual{background:linear-gradient(135deg,#f8f8f7,#e7eaed);border:1px solid #dfe3e6;box-shadow:0 25px 60px #1b26300d}
+.hero-orbit{border-color:#d0d5da}.hero-product svg{width:100%;height:100%;overflow:visible}
+.floating-note{background:#fff;border:1px solid #e1e5e9;color:#171b21;box-shadow:0 10px 30px #15202b12}
+.floating-note small{color:#d97732}
+.notice{background:#fff7ed;border-color:#f1d0ad;color:#72431f}
+.value-item,.how-step,.panel{background:#fff;border-color:#e3e7eb;box-shadow:0 8px 28px #1a25300a}
+.value-item b{color:#1b2027}.value-item span{color:#69737e}
+.value-icon{background:#fff1e5}
+.brand-strip{border-color:#e2e6e9}.brand-strip h2{color:#171b21}
+.editorial-card{background:#fff;border-color:#e1e5e9;box-shadow:0 8px 28px #1a25300a}
+.editorial-card h3{color:#171b21}.editorial-card p{color:#65707b}
+.categories .cat{background:#fff;color:#1b2027;border-color:#e1e5e9;box-shadow:0 6px 18px #17202a08}
+.categories .cat.active,.categories .cat:hover{background:#fff4e9;border-color:#e7a16a}
+.toolbar input,.toolbar select,input,textarea,select{background:#fff;color:#1b2027;border-color:#d8dee4}
+.grid .card{background:#fff;border-color:#e4e8eb;box-shadow:0 8px 25px #1a25300a}
+.card:hover{border-color:#e3a16d;box-shadow:0 15px 35px #1a253015}
+.product-photo-wrap.vector-product{height:220px!important;position:relative;overflow:hidden;padding:0!important;background:#f1f3f5!important;border:0!important}
+.product-illustration{display:block;width:100%;height:100%;object-fit:cover}
+.art-label{position:absolute;bottom:10px;right:10px;background:#fffE;border:1px solid #e3e7eb;color:#66717c;border-radius:99px;padding:3px 10px;font-size:10px}
+.product-photo-wrap.vector-product:after{display:none!important}
+.product-tag{background:#fff3e8!important;border-color:#f0d3b8!important;color:#9a511f!important}
+.product-meta .source{color:#78818b}
+.card h3{color:#1b2027}.card p{color:#66717c}
+.price{background:#fff4e9;border-color:#f0d7c0;color:#a95b24}
+.product-specs span{background:#f5f6f7;border-color:#e7eaed;color:#58636f}
+.outline{background:#fff!important;color:#202832!important;border-color:#d4dbe1!important}
+.columns .panel{background:#fff}.pickup-panel{background:#f8f9fa;border-color:#e2e6e9}
+.shipping-choice{background:#fff;color:#29313a;border-color:#dfe4e8}.shipping-choice.active{background:#fff4e9;border-color:#df8c4e}
+.cart-row{border-color:#e6e9ec}.total{color:#b45d25}
+footer{background:#fff;color:#68727e;border-color:#e2e6e9}
+.modal-card{background:#fff;border-color:#e1e5e9}.modal-card p,.modal-card li{color:#66717c}
+@media(max-width:760px){.luxury-hero{min-height:0}.hero-visual{height:300px}.product-photo-wrap.vector-product{height:165px!important}}
+
+/* Tech Market — final motion-led storefront system */
+:root{--bg:#07111e;--panel:#0d1a2a;--panel2:#12243a;--line:#243c55;--text:#f4f8fc;--muted:#a9b9ca;--cyan:#55dfff;--blue:#4d8cff;--green:#57d7a0}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{background:radial-gradient(ellipse at 78% -10%,#143c5a 0,transparent 32%),radial-gradient(ellipse at 8% 38%,#101d30 0,transparent 35%),#07111e;color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{background:rgba(7,17,30,.92);border-bottom:1px solid #6b9dc222;backdrop-filter:blur(18px)}
+.nav{min-height:74px}.logo{font-size:22px;letter-spacing:1px}.logo span{color:#55dfff}
+nav{gap:15px;color:#b7c7d8}nav a:hover{color:#55dfff}
+button,.btn{background:linear-gradient(115deg,#4bd8f7,#548cff);color:#061522;border-radius:12px;box-shadow:0 9px 25px #238bc52b;font-weight:800}
+button:hover,.btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn.secondary,button.secondary{background:#12243a;color:#e9f5ff;border:1px solid #35516c;box-shadow:none}
+.wrap{width:min(1200px,93%)}
+.luxury-hero{grid-template-columns:1fr 1fr;gap:34px;min-height:570px;padding:54px 0 42px}
+.hero-copy{max-width:620px}.kicker{background:#102b42;border:1px solid #2c607d;color:#73e4ff;border-radius:8px;padding:7px 12px;font-size:12px;letter-spacing:1px}
+.eyebrow{color:#72ddfa!important;letter-spacing:.3px;font-weight:700}
+.hero h1{font-size:clamp(38px,5.3vw,64px);line-height:1.3;letter-spacing:-1.4px;color:#f4f8fc}
+.hero h1 span{color:#5bdcff!important}
+.hero p{color:#b7c7d8;line-height:2.1;font-size:16px}
+.hero-actions{gap:12px;margin-top:24px}.hero-proof{gap:14px;color:#b7c7d8}
+.hero-proof span:before{color:#55dfff}
+.hero-visual{height:455px;border:1px solid #3d7493;border-radius:28px;background:radial-gradient(ellipse at 52% 46%,#1b5271 0,#102b43 42%,#0b1828 78%);box-shadow:0 25px 80px #0007,inset 0 1px #ffffff15}
+.motion-stage{position:relative;overflow:hidden;isolation:isolate}
+.stage-glow{position:absolute;width:290px;height:290px;border-radius:50%;background:#43cfff25;filter:blur(32px);animation:stageGlow 5s ease-in-out infinite alternate}
+.stage-orbit{position:absolute;border:1px solid #75dfff38;border-radius:50%;transform:rotate(-25deg)}
+.orbit-one{width:380px;height:250px;animation:orbitDrift 12s linear infinite}.orbit-two{width:500px;height:340px;animation:orbitDrift 18s linear infinite reverse}
+.hero-product{position:relative;z-index:1;width:88%;height:82%;display:grid;place-items:center}
+.hero-product svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 24px #0006)}
+.hero-earbuds{transform-origin:105px 110px;animation:earbudFloat 4s ease-in-out infinite}
+.hero-powerbank{transform-origin:95px 145px;animation:powerTilt 5s ease-in-out infinite}
+.hero-cable{stroke-dasharray:650;stroke-dashoffset:0;animation:cableGlow 3.5s ease-in-out infinite}
+.floating-note{background:#102238eF;border:1px solid #6aa0bf55;color:#f3f8ff;border-radius:13px;box-shadow:0 12px 35px #0005}
+.floating-note small{color:#65dfff}.note-top{top:24px;right:22px}.note-bottom{bottom:30px;left:20px}
+.stage-caption{position:absolute;bottom:12px;right:50%;transform:translateX(50%);font-size:10px;letter-spacing:2px;color:#9dc6db;white-space:nowrap}
+.stage-caption i{display:inline-block;width:4px;height:4px;background:#59dfff;border-radius:50%;margin:0 9px 2px}
+.notice{background:#18283a;border:1px solid #35516b;color:#d8e8f6;border-radius:14px;font-size:13px;line-height:1.9}
+.value-item,.how-step,.panel{background:linear-gradient(145deg,#11243a,#0c1929);border:1px solid #29435c;box-shadow:0 12px 35px #0002}
+.value-item b{color:#f4f8fc}.value-item span{color:#aebfd0}.value-icon{background:#173a53}
+.brand-strip{border-color:#29445e}.brand-strip span,.editorial-card>span{color:#62dafa}
+.brand-strip h2,.section-head h2{color:#f4f8fc}
+.editorial-grid{gap:16px}
+.editorial-card{background:linear-gradient(145deg,#142940,#0c1928);border:1px solid #29455f;box-shadow:0 12px 32px #0002;border-radius:18px;transition:.25s}
+.editorial-card:hover{border-color:#58dafa;transform:translateY(-5px);box-shadow:0 18px 42px #0005}
+.editorial-card h3{color:#f2f8ff}.editorial-card p{color:#aec0d2}.editorial-card b{color:#65ddfa}
+.categories{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.cat{background:linear-gradient(145deg,#132840,#0d1c2d);border:1px solid #2b4965;color:#eef7ff;border-radius:16px;min-height:110px;transition:.22s}
+.cat b{font-size:27px}.cat:hover,.cat.active{background:linear-gradient(145deg,#16415d,#112b43);border-color:#55dfff;box-shadow:0 9px 26px #21b8e51c;transform:translateY(-3px)}
+.toolbar input,.toolbar select,input,textarea,select{background:#0c1a2a;border-color:#2b4964;color:#f1f7fd;border-radius:11px;min-height:48px}
+input:focus,textarea:focus,select:focus{outline:2px solid #55dfff66;border-color:#55dfff}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:linear-gradient(160deg,#14263a,#0d1928 78%);border:1px solid #29445d;border-radius:20px;padding:15px;box-shadow:0 14px 38px #0003;transition:transform .24s,border-color .24s,box-shadow .24s}
+.card:hover{transform:translateY(-5px);border-color:#4b9abd;box-shadow:0 20px 45px #0006}
+.product-motion-scene{height:220px;position:relative;overflow:hidden;border-radius:15px;background:#e3edf5}
+.product-illustration{width:100%;height:100%;display:block}
+.product-motion-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff8 48%,transparent 65%);transform:translateX(-130%);animation:sceneShine 6s ease-in-out infinite;z-index:2;pointer-events:none}
+.art-label{position:absolute;bottom:9px;right:10px;background:#0a2034df;border:1px solid #4b7996;color:#e7f8ff;border-radius:99px;padding:4px 10px;font-size:10px;z-index:3}
+.art-earbuds{transform-origin:250px 160px;animation:productFloat 4s ease-in-out infinite}
+.art-cable{transform-origin:250px 190px;animation:cablePulse 4s ease-in-out infinite}
+.art-case{transform-origin:250px 170px;animation:caseRock 5s ease-in-out infinite}
+.art-power{transform-origin:250px 170px;animation:powerLift 4.5s ease-in-out infinite}
+.art-accessory{transform-origin:250px 170px;animation:productFloat 4s ease-in-out infinite}
+.art-pulse{transform-origin:center;animation:ringPulse 4s ease-out infinite}
+.product-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.product-tag{background:#12314a;border-color:#315a79;color:#8be8ff}
+.product-meta .source{color:#9eb4c8}
+.card h3{color:#f4f8fc;font-size:17px;line-height:1.6}
+.card p{color:#afc0d1;font-size:13px;line-height:1.85}
+.price{color:#7ce4ff;background:#102c42;border:1px solid #2b5c78;border-radius:9px;font-size:18px}
+.product-specs span{background:#152b40;border-color:#2b4964;color:#d2e5f3}
+.card .actions button{min-height:44px}
+.outline{background:transparent!important;border:1px solid #47627c!important;color:#e7f3ff!important;box-shadow:none!important}
+.columns{gap:18px}.panel{border-radius:18px}.pickup-panel{background:#0a1726;border-color:#29445d}
+.shipping-choice{background:#132940;color:#e9f5ff;border-color:#35516c}.shipping-choice.active{background:#16435e;border-color:#55dfff}
+.cart-row{border-color:#29445d}.total{color:#71e1ff}
+footer{background:#060d16;border-color:#243b52;color:#aabed0}
+.modal-card{background:#102137;border-color:#35516c;color:#f4f8fc}
+.modal-card p,.modal-card li{color:#b6c7d7}
+.modal-product-image{background:#e5edf4}
+:focus-visible{outline:2px solid #69e4ff;outline-offset:3px}
+@keyframes productFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes earbudFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes powerTilt{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(-8deg) translateY(-7px)}}
+@keyframes powerLift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes caseRock{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg) translateY(-5px)}}
+@keyframes cablePulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 #52dfff00)}50%{transform:scale(1.025);filter:drop-shadow(0 0 9px #52dfff88)}}
+@keyframes cableGlow{0%,100%{opacity:.7}50%{opacity:1;filter:drop-shadow(0 0 7px #4edfff)}}
+@keyframes ringPulse{0%{transform:scale(.8);opacity:.35}100%{transform:scale(1.18);opacity:0}}
+@keyframes stageGlow{from{transform:scale(.85);opacity:.5}to{transform:scale(1.15);opacity:1}}
+@keyframes orbitDrift{from{transform:rotate(-25deg)}to{transform:rotate(335deg)}}
+@keyframes sceneShine{0%,62%{transform:translateX(-130%)}82%,100%{transform:translateX(130%)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+@media(max-width:900px){.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.luxury-hero{min-height:0}}
+@media(max-width:760px){.luxury-hero{grid-template-columns:1fr;padding:36px 0 26px;gap:22px}.hero-visual{height:340px}.hero-product{width:95%;height:76%}.hero h1{font-size:clamp(36px,9vw,48px)}.hero p{font-size:14px}.nav{gap:8px}.nav nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;padding:5px 0 8px}.nav nav::-webkit-scrollbar{display:none}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.editorial-grid{grid-template-columns:1fr}.product-motion-scene{height:180px}.grid{gap:12px}.card{padding:11px}.card h3{font-size:15px}.card p{font-size:12px}.card .actions{grid-template-columns:1fr}.stage-caption{font-size:9px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.product-motion-scene{height:220px}.card .actions{grid-template-columns:1fr 1fr}}
+
+/* New navigation drawer and real product-photo layout */
+.nav{gap:12px}.menu-toggle{width:46px;height:46px;min-width:46px;padding:0!important;display:grid;place-items:center;background:#171d25!important;color:#f5f1ea!important;border:1px solid #454d58!important;box-shadow:none!important;font-size:24px}
+.nav nav{display:none!important}
+.nav .nav-actions{margin-right:auto;display:flex;gap:8px;align-items:center}
+.drawer-backdrop{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;visibility:hidden;transition:.22s}
+.drawer-backdrop.open{opacity:1;visibility:visible}
+.side-drawer{position:fixed;z-index:41;top:0;right:0;width:min(360px,88vw);height:100dvh;overflow:auto;background:#111820;border-left:1px solid #3b4652;box-shadow:-18px 0 55px #0008;padding:20px;transform:translateX(105%);transition:transform .25s ease}
+.side-drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid #ffffff1b}
+.drawer-head strong{font-size:20px;letter-spacing:.5px}.drawer-head strong span{color:#e5a66d}
+.drawer-close{background:#222b35!important;color:#fff!important;border:1px solid #46515e!important;box-shadow:none!important;padding:8px 12px!important}
+.drawer-label{font-size:11px;letter-spacing:1.3px;color:#d9a36b;margin:20px 0 8px}
+.drawer-links{display:grid;gap:7px}
+.drawer-links a,.drawer-action{display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff06;color:#f4f0e9;font-size:14px;text-align:right}
+.drawer-links a:active,.drawer-action:active{background:#3b291c}
+.drawer-action{width:100%;cursor:pointer;font-family:inherit}
+.drawer-links .drawer-icon{width:28px;text-align:center;font-size:18px}
+.drawer-contact{margin-top:18px;padding:15px;border-radius:15px;background:linear-gradient(135deg,#1d352d,#17231f);border:1px solid #4a745f}
+.drawer-contact p{font-size:12px;color:#c5d3c9;margin:5px 0 12px}
+.drawer-contact a{display:block;text-align:center;padding:11px;border-radius:10px;background:#25b86b;color:#062112;font-weight:800}
+.photo-frame{height:235px;background:#f5f5f2;border-radius:16px;overflow:hidden;display:grid;place-items:center;position:relative;border:1px solid #ffffff17}
+.photo-frame img{width:100%;height:100%;object-fit:contain;padding:9px;display:block}
+.photo-frame .photo-fallback{display:none;color:#6a7077;font-size:13px;text-align:center;padding:20px}
+.photo-frame.failed img{display:none}.photo-frame.failed .photo-fallback{display:block}
+.photo-caption{position:absolute;bottom:8px;right:8px;background:#101820d9;color:#fff;border-radius:7px;padding:3px 8px;font-size:10px}
+.modal-photo{width:100%;height:240px;object-fit:contain;background:#f5f5f2;border-radius:14px;padding:8px}
+.whatsapp-float{position:fixed;z-index:30;left:18px;bottom:18px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#20bd69;color:#052413;font-size:27px;box-shadow:0 8px 28px #0008;border:2px solid #ffffff30}
+.whatsapp-float span{position:absolute;left:68px;white-space:nowrap;background:#101820;color:#fff;border:1px solid #ffffff25;border-radius:9px;padding:5px 9px;font-size:11px}
+@media(max-width:760px){.nav{min-height:66px;flex-wrap:nowrap}.nav .nav-actions{gap:6px}.nav .nav-actions .btn{padding:10px 11px;font-size:12px}.menu-toggle{width:43px;height:43px;min-width:43px}.photo-frame{height:185px}.whatsapp-float{left:14px;bottom:14px;width:54px;height:54px}}
+@media(min-width:761px){.side-drawer{width:380px}}
+
+
+body.light-mode{--bg:#f4f1eb;--panel:#fff;--panel2:#f6f3ee;--line:#ddd4c9;--text:#202329;--muted:#686b70;background:#f4f1eb;color:#202329}
+body.light-mode header{background:#fffF;border-color:#ddd4c9}
+body.light-mode .side-drawer{background:#fff;color:#202329}
+body.light-mode .drawer-links a,body.light-mode .drawer-action{background:#f5f2ed;color:#202329;border-color:#e2ddd5}
+body.light-mode .card,body.light-mode .panel,body.light-mode .editorial-card{background:#fff;color:#202329;border-color:#ded8cf}
+body.light-mode .card p,body.light-mode .muted{color:#666}
+
+
+/* Tech Market AI shopping assistant */
+.ai-assistant{margin:30px 0 18px;padding:22px;border:1px solid #1c6680;border-radius:24px;background:radial-gradient(circle at 90% 0%,#164d69 0,transparent 42%),linear-gradient(145deg,#0d2034,#091522);box-shadow:0 18px 55px #0004}
+.ai-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}.ai-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(140deg,#20d5ee,#287cff);color:#061421;font-size:24px;font-weight:900}.ai-head h2{margin:0;font-size:22px}.ai-assistant p{color:#b8cddd;margin:6px 0 14px}.ai-prompts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.ai-prompt{border:1px solid #28607a;background:#102d43;color:#d8f5ff;border-radius:999px;padding:8px 12px;font-size:12px}.ai-input-row{display:flex;gap:9px}.ai-input-row input{flex:1;min-width:0;background:#071522;border-color:#28516b}.ai-answer{white-space:pre-wrap;background:#071522;border:1px solid #23465e;border-radius:14px;padding:15px;margin-top:13px;min-height:60px;color:#effaff}.ai-answer:empty{display:none}.ai-meta{font-size:12px;color:#91afc3!important;margin-top:10px!important}.ai-supplier-note{border-top:1px solid #24465c;margin-top:15px;padding-top:12px;font-size:13px;color:#b9cddd}.ai-assistant button:disabled{opacity:.6;cursor:wait}
+@media(max-width:600px){.ai-assistant{padding:16px}.ai-input-row{flex-direction:column}.ai-input-row button{width:100%}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
 <a class="logo" href="#">TECH <span>MARKET</span></a>
-<nav><a href="#products">المنتجات</a><a href="#categories">الأقسام</a><a href="#partners">للمحلات</a><a href="#about">عن المتجر</a><a href="#order">اطلب الآن</a><a href="./privacy.html">الخصوصية</a><a href="./contact.html">تواصل</a></nav>
-<div style="display:flex;gap:8px;align-items:center"><button id="installApp" class="secondary" type="button" hidden>تثبيت التطبيق</button><a class="btn secondary" href="#cart">السلة <span id="cartCount">0</span></a></div>
+<div class="nav-actions"><button id="installApp" class="secondary" type="button" hidden>تنزيل التطبيق</button><a class="btn secondary" href="#cart">السلة <span id="cartCount">0</span></a></div>
 </div></header>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+ <div class="drawer-head"><strong>TECH <span>MARKET</span></strong><button class="drawer-close" id="drawerClose" type="button">إغلاق ×</button></div>
+ <div class="drawer-label">القائمة الرئيسية</div>
+ <div class="drawer-links">
+  <a href="#products"><span class="drawer-icon">▦</span>كل المنتجات</a>
+  <a href="#ai-assistant"><span class="drawer-icon">✦</span>مساعد التسوق الذكي</a>
+  <a href="#categories"><span class="drawer-icon">▤</span>أقسام المتجر</a>
+  <a href="#cart"><span class="drawer-icon">🛒</span>سلة الاستفسارات</a>
+  <a href="#order"><span class="drawer-icon">📦</span>اطلب منتجًا</a>
+  <a href="#partners"><span class="drawer-icon">🏪</span>انضم كمحل شريك</a>
+ </div>
+ <div class="drawer-label">الخدمات والمعلومات</div>
+ <div class="drawer-links">
+  <a href="./guides.html"><span class="drawer-icon">📘</span>دليل الشراء</a>
+  <a href="./authenticity.html"><span class="drawer-icon">✓</span>فحص الأصالة</a>
+  <a href="./shipping.html"><span class="drawer-icon">🚚</span>الشحن والاستلام</a>
+  <a href="./faq.html"><span class="drawer-icon">؟</span>الأسئلة الشائعة</a>
+  <a href="./about.html"><span class="drawer-icon">ℹ</span>عن Tech Market</a>
+  <a href="./contact.html"><span class="drawer-icon">✉</span>اتصل بنا</a>
+ </div>
+ <div class="drawer-label">الإعدادات</div>
+ <div class="drawer-links">
+  <button class="drawer-action" id="themeToggle" type="button"><span class="drawer-icon">◐</span>تبديل مظهر الموقع</button>
+  <button class="drawer-action" id="installFromMenu" type="button"><span class="drawer-icon">⬇</span>تنزيل التطبيق على الهاتف</button>
+ </div>
+ <div class="drawer-contact"><strong>تحتاج مساعدة؟</strong><p>تواصل مباشرة مع Tech Market عبر واتساب للاستفسار عن المنتجات.</p><a href="https://wa.me/201092752793" target="_blank" rel="noopener">مراسلة واتساب</a></div>
+</aside>
 <main class="wrap">
-<div class="hero">
-<div><div class="kicker">AirPods وكابلات وجرابات وباور بانك</div><h1>إكسسواراتك التقنية<br><span style="color:var(--cyan)">كلها في مكان واحد</span></h1>
-<p>اكتشف السماعات الجديدة والمستعملة، والكابلات، وجرابات الموبايل حسب الماركة، والباور بانك، وباقي الإكسسوارات. اسأل عن السعر والتوافر قبل تأكيد الطلب.</p>
-<a class="btn" href="#products">تصفّح المنتجات</a></div>
-<div class="hero-art"><div class="device">🛍️</div></div>
+<div class="hero luxury-hero">
+<div class="hero-copy"><div class="kicker">TECH MARKET / EGYPT · TECH & ACCESSORIES</div><p class="eyebrow">اختيارات تقنية يومية — بتفاصيل أوضح</p><h1>التقنية اللي تحتاجها،<br><span>اختارها بثقة.</span></h1><p>اكتشف السماعات والإكسسوارات والكابلات وملحقات الموبايل. قارن التفاصيل، اسأل عن السعر والتوافر، وتأكد من المنتج قبل إتمام الطلب.</p><div class="hero-actions"><a class="btn" href="#products">اكتشف الكتالوج <span>←</span></a><a class="btn secondary" href="./guides.html">دليل الاختيار</a></div><div class="hero-proof"><span>كتالوج متعدد الأقسام</span><span>استفسار مباشر</span><span>لا دفع مسبق عبر الموقع</span></div></div>
+<div class="hero-visual motion-stage">
+<div class="stage-glow"></div><div class="stage-orbit orbit-one"></div><div class="stage-orbit orbit-two"></div>
+<div class="hero-product animated-hero-product">
+<svg viewBox="0 0 560 430" role="img" aria-label="عرض متحرك لسماعات وكابل وباور بانك" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="hcase" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cbd5df"/></linearGradient><linearGradient id="hmetal" x2="1" y2="1"><stop stop-color="#64758a"/><stop offset="1" stop-color="#172436"/></linearGradient><linearGradient id="hblue" x2="1" y2="1"><stop stop-color="#56e0ff"/><stop offset="1" stop-color="#397cff"/></linearGradient><filter id="hshadow"><feGaussianBlur stdDeviation="12"/></filter></defs>
+<ellipse cx="280" cy="365" rx="205" ry="23" fill="#000" opacity=".25" filter="url(#hshadow)"/>
+<g class="hero-powerbank" transform="translate(45 85) rotate(-12 95 125)"><rect x="20" y="20" width="145" height="235" rx="28" fill="url(#hmetal)" stroke="#8da4bc" stroke-width="2"/><rect x="34" y="38" width="117" height="200" rx="18" fill="#1c2c40"/><rect x="53" y="58" width="80" height="7" rx="4" fill="#8298af"/><rect x="62" y="94" width="65" height="28" rx="8" fill="#071321" stroke="#4d6d8b"/><text x="94" y="113" font-size="14" fill="#5fe2ff" text-anchor="middle">88%</text><circle cx="94" cy="215" r="5" fill="#59dfff"/></g>
+<g class="hero-earbuds" transform="translate(220 45)"><rect x="18" y="105" width="175" height="112" rx="48" fill="url(#hcase)" stroke="#9eacba" stroke-width="2"/><path d="M20 147 Q105 180 191 147" fill="none" stroke="#aebbc8" stroke-width="3"/><circle cx="105" cy="184" r="4" fill="#8c9aaa"/><g fill="#fff" stroke="#b8c5d1" stroke-width="2"><path d="M63 10 Q29 3 29 42 L36 112 Q39 134 57 123 Q66 117 65 97 L66 48 Q80 34 63 10Z"/><path d="M145 10 Q179 3 179 42 L172 112 Q169 134 151 123 Q142 117 143 97 L142 48 Q128 34 145 10Z"/></g></g>
+<g class="hero-cable"><path d="M170 320 C112 370 240 406 296 350 C348 297 294 268 249 300" fill="none" stroke="#4cdaff" stroke-width="12" stroke-linecap="round"/><path d="M170 320 C112 370 240 406 296 350 C348 297 294 268 249 300" fill="none" stroke="#d8f8ff" stroke-width="2" stroke-linecap="round" opacity=".8"/><rect x="231" y="286" width="42" height="22" rx="7" fill="#d9e5ef" stroke="#8495a8" stroke-width="2" transform="rotate(-25 252 297)"/></g>
+</svg></div>
+<div class="floating-note note-top"><small>TECH MARKET / EGYPT</small><b>إكسسواراتك في مكان واحد</b></div>
+<div class="floating-note note-bottom"><b>شوف التفاصيل قبل ما تختار</b><small>صور توضيحية متحركة — اسأل عن القطعة الفعلية</small></div>
+<div class="stage-caption">AUDIO <i></i> POWER <i></i> EVERYDAY TECH</div>
 </div>
-<div class="notice">تنبيه: المعروض كتالوج مبدئي للأقسام والأنواع وليس تأكيدًا لتوافر المخزون أو أصالة أي قطعة. بالنسبة إلى AirPods المستعملة، اطلب صورًا حديثة واختبارًا للبطارية والصوت وتحقق من الأصالة والضمان قبل الشراء. السعر والتوافر يؤكدهما البائع قبل إتمام الطلب.</div>
+</div>
+<div class="notice">شفافية المتجر: العروض المتحركة رسومات توضيحية لشرح فئة المنتج وليست صورًا للقطعة الفعلية. اطلب صور المنتج الحقيقي وتأكد من الموديل والحالة والسعر والضمان من البائع قبل الشراء.</div><div class="value-strip"><div class="value-item"><div class="value-icon">🔎</div><div><b>اختيار أوضح</b><span>تفاصيل تساعدك تقارن</span></div></div><div class="value-item"><div class="value-icon">💬</div><div><b>تأكيد قبل الشراء</b><span>السعر والتوافر عبر واتساب</span></div></div><div class="value-item"><div class="value-icon">📦</div><div><b>استلام مرن</b><span>توصيل أو استلام حسب الاتفاق</span></div></div></div>
+<section class="brand-strip"><div><span>01 / SHOP BY NEED</span><h2>اختار القسم. قارن التفاصيل.</h2></div><a href="./guides.html">اقرأ دليل الشراء ←</a></section>
 <section id="categories"><div class="section-head"><h2>تسوّق حسب القسم</h2><span class="muted">اختر القسم لعرض منتجاته</span></div>
 <div class="categories">
 <button class="cat active" data-category="all"><b>🛍️</b>كل المنتجات</button>
@@ -103,7 +440,17 @@ footer{background:#050b13;margin-top:55px}
 <button class="cat" data-category="powerbank"><b>🔋</b>باور بانك</button>
 <button class="cat" data-category="other"><b>✨</b>إكسسوارات أخرى</button>
 </div></section>
-<section id="products"><div class="section-head"><h2>منتجات وإكسسوارات Tech Market</h2><span class="muted" id="productCount">10 منتجات</span></div>
+<section class="editorial-grid"><a class="editorial-card" href="./authenticity.html"><span>BUY SMART / 01</span><h3>إزاي تفحص AirPods؟</h3><p>رقم الموديل، الرقم التسلسلي، الاقتران، وتجربة الصوت.</p><b>اقرأ الدليل ←</b></a><a class="editorial-card" href="./guides.html#cables"><span>BUY SMART / 02</span><h3>اختيار الكابل والشاحن</h3><p>القدرة، البروتوكولات، ونوع المنفذ المناسب لجهازك.</p><b>اقرأ الدليل ←</b></a><a class="editorial-card" href="./guides.html#powerbanks"><span>BUY SMART / 03</span><h3>قبل شراء باور بانك</h3><p>السعة، القدرة، المنافذ، وسلامة البطارية.</p><b>اقرأ الدليل ←</b></a></section>
+<section id="how"><div class="section-head"><h2>تجربة شراء واضحة</h2><span class="muted">3 خطوات بسيطة</span></div><div class="how-grid"><div class="how-step"><strong>01 — اختار المنتج</strong><span class="muted">راجع التفاصيل وحدد الموديل المناسب.</span></div><div class="how-step"><strong>02 — ابعت استفسارك</strong><span class="muted">أضف المنتجات لقائمة الاستفسار وأرسلها عبر واتساب.</span></div><div class="how-step"><strong>03 — أكّد قبل الدفع</strong><span class="muted">المحل يؤكد السعر والتوافر والضمان والتوصيل قبل موافقتك.</span></div></div></section><section class="ai-assistant" id="ai-assistant" aria-labelledby="aiTitle">
+ <div class="ai-head"><div class="ai-mark">AI</div><div><div class="kicker">SMART SHOPPING · TECH MARKET</div><h2 id="aiTitle">مساعد Tech Market الذكي</h2></div></div>
+ <p>احكيله أنت محتاج إيه، نوع موبايلك وميزانيتك، وهو يساعدك تختار من الكتالوج ويقارن المواصفات ويسألك لو محتاج تفاصيل إضافية.</p>
+ <div class="ai-prompts"><button type="button" class="ai-prompt" data-ai-prompt="رشح لي سماعة مناسبة وقارن المتاح">رشح لي سماعة</button><button type="button" class="ai-prompt" data-ai-prompt="عايز كابل شحن مناسب، إزاي أختار؟">محتاج كابل شحن</button><button type="button" class="ai-prompt" data-ai-prompt="قارن لي بين المنتجات المتاحة في الكتالوج">قارن المنتجات</button><button type="button" class="ai-prompt" data-ai-prompt="عايز جراب مناسب لموبايلي، اسألني عن الموديل">جراب لموبايلي</button></div>
+ <form id="aiForm" class="ai-input-row"><input id="aiQuestion" maxlength="900" placeholder="مثال: عايز سماعة للمكالمات والميزانية محدودة..." autocomplete="off" aria-label="اكتب طلبك للمساعد الذكي" required><button id="aiSend" type="submit">اسأل المساعد ←</button></form>
+ <div id="aiAnswer" class="ai-answer" role="status" aria-live="polite"></div>
+ <div class="ai-supplier-note"><strong>الموردون:</strong> المساعد لن يعرض إلا موردين مسجلين وموثّقين. حاليًا لا توجد بيانات موردين موثقة مضافة إلى قاعدة المتجر؛ يمكنك طلب البحث عن مورد عبر <a href="https://wa.me/201092752793?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%86%20%D9%85%D9%88%D8%B1%D8%AF%20%D9%84%D9%85%D9%86%D8%AA%D8%AC" target="_blank" rel="noopener" style="color:#20d5ee;text-decoration:underline">واتساب المتجر</a>.</div>
+ <p class="ai-meta">قد تكون إجابات الذكاء الاصطناعي غير دقيقة؛ راجع المواصفات والسعر والتوافر مع البائع قبل الشراء.</p>
+</section>
+<section id="products"><div class="section-head"><h2>كتالوج المنتجات والإكسسوارات</h2><span class="muted" id="productCount">10 منتجات</span></div>
 <div class="toolbar"><input id="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"><select id="sort" aria-label="ترتيب المنتجات"><option value="default">الترتيب الافتراضي</option><option value="name-asc">الاسم: أ إلى ي</option><option value="name-desc">الاسم: ي إلى أ</option><option value="category">حسب القسم</option></select></div>
 <div class="grid" id="productGrid"></div>
 </section>
@@ -123,11 +470,19 @@ footer{background:#050b13;margin-top:55px}
 <div id="shippingCenterList" class="shipping-list"></div>
 <small>هذه نقاط مدرجة في الخرائط والأدلة العامة؛ تأكد من قبول المركز لنوع شحنتك ومواعيد العمل قبل اختيار الاستلام.</small>
 </div>
+<label for="paymentMethod">طريقة الدفع</label>
+<select id="paymentMethod" required>
+<option value="cod">الدفع عند الاستلام</option>
+<option value="vodafone">فودافون كاش</option>
+<option value="instapay">إنستا باي</option>
+</select>
+<div id="paymentInfo" class="shipping-info">الدفع عند الاستلام: تدفع بعد استلام الطلب والتحقق منه.</div>
 <label for="notes">ملاحظات إضافية</label><textarea id="notes" maxlength="500" placeholder="اللون أو الموديل أو أي تفاصيل أخرى"></textarea>
 <button type="submit" style="width:100%;margin-top:14px">إرسال الطلب عبر واتساب</button></form></div>
-<div class="panel" id="about"><h3>عن Tech Market</h3><p class="muted">منصة تربط العملاء بالمحلات المحلية. نعرض المنتجات ونسهّل الطلب، بينما يحتفظ المحل بالمخزون ويجهز المنتج.</p><h3>كيف يعمل المتجر؟</h3><ul class="muted"><li>البائع يؤكد السعر والتوافر وحالة المنتج.</li><li>نستقبل استفسارك ونراجع تفاصيل المنتج مع البائع.</li><li>نؤكد السعر والتوصيل قبل موافقتك.</li><li>لا نطلب شراء مخزون مقدمًا.</li></ul><h3>سياسة الطلب</h3><ul class="muted"><li>نتأكد من الموديل والمواصفات قبل التأكيد.</li><li>نراجع السعر النهائي والتوافر.</li><li>نوضح تكلفة التوصيل وموعده.</li><li>نوضح سياسة الاستبدال والضمان كتابةً.</li><li>لا يُعتبر الاستفسار طلب شراء مؤكدًا إلا بعد موافقتك على السعر النهائي.</li></ul><p class="muted">الدفع الإلكتروني غير مفعّل حاليًا. الطلبات تُرسل للمراجعة عبر واتساب، ولا يتم تحصيل أموال قبل تأكيد تفاصيل الطلب.</p></div></div></section>
+<div class="panel" id="about"><h3>عن Tech Market</h3><p class="muted">منصة تربط العملاء بالمحلات المحلية. نعرض المنتجات ونسهّل الطلب، بينما يحتفظ المحل بالمخزون ويجهز المنتج.</p><h3>كيف يعمل المتجر؟</h3><ul class="muted"><li>البائع يؤكد السعر والتوافر وحالة المنتج.</li><li>نستقبل استفسارك ونراجع تفاصيل المنتج مع البائع.</li><li>نؤكد السعر والتوصيل قبل موافقتك.</li><li>لا نطلب شراء مخزون مقدمًا.</li></ul><h3>سياسة الطلب</h3><ul class="muted"><li>نتأكد من الموديل والمواصفات قبل التأكيد.</li><li>نراجع السعر النهائي والتوافر.</li><li>نوضح تكلفة التوصيل وموعده.</li><li>نوضح سياسة الاستبدال والضمان كتابةً.</li><li>لا يُعتبر الاستفسار طلب شراء مؤكدًا إلا بعد موافقتك على السعر النهائي.</li></ul><p class="muted">طرق الدفع المتاحة للاختيار: الدفع عند الاستلام، فودافون كاش، وإنستا باي. التحويل الإلكتروني لا يتم إلا بعد تأكيد السعر النهائي وبيانات الدفع الرسمية مع المتجر. لا تحوّل أي مبلغ قبل استلام تأكيد الطلب.</p></div></div></section>
 </main>
-<footer><div class="wrap"><div>© <span id="year"></span> Tech Market — تقنيّاتك اليومية، ببساطة</div><div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px"><a href="./about.html">من نحن</a><a href="./privacy.html">سياسة الخصوصية</a><a href="./terms.html">شروط الاستخدام والطلبات</a><a href="./contact.html">اتصل بنا</a></div><p>الأسعار والتوافر يؤكدهما البائع قبل إتمام أي طلب. لا تنقر على أي إعلان إلا إذا كنت مهتمًا به فعلًا.</p></div></footer>
+<footer><div class="wrap"><div>© <span id="year"></span> Tech Market — تقنيّاتك اليومية، ببساطة</div><div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px"><a href="./about.html">من نحن</a><a href="./guides.html">أدلة الشراء</a><a href="./authenticity.html">فحص الأصالة</a><a href="./shipping.html">الشحن والاستلام</a><a href="./returns.html">الاستبدال والضمان</a><a href="./references.html">المصادر والمراجع</a><a href="./faq.html">الأسئلة الشائعة</a><a href="./privacy.html">الخصوصية</a><a href="./terms.html">الشروط</a><a href="./contact.html">اتصل بنا</a></div><p>الأسعار والتوافر يؤكدهما البائع قبل إتمام أي طلب. الصور المرجعية لا تعني توافر المنتج أو أصالته. تحقق من البائع قبل الشراء.</p></div></footer>
+<a class="whatsapp-float" href="https://wa.me/201092752793" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">◉<span>واتساب</span></a>
 
 <div id="productModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
  <div class="modal-card">
@@ -140,36 +495,51 @@ footer{background:#050b13;margin-top:55px}
 <script>
 const WHATSAPP_NUMBER="201092752793";
 const products=[
-{id:"ap-new-pro2",name:"AirPods Pro 2 – جديدة",category:"airpods-new",icon:"🎧",description:"سماعة جديدة. يتم التحقق من الموديل والأصالة والضمان ومحتويات العلبة مع البائع قبل الطلب.",features:["حالة المنتج: جديد","تأكيد رقم الموديل والأصالة","توضيح الضمان وسياسة الاستبدال"]},
-{id:"ap-new-4",name:"AirPods 4 – جديدة",category:"airpods-new",icon:"🎧",description:"سماعة AirPods 4 جديدة. تأكد من الإصدار والمواصفات والضمان مع البائع قبل الطلب.",features:["حالة المنتج: جديد","تحديد الإصدار والموديل","التحقق من الأصالة والضمان"]},
-{id:"ap-used-pro",name:"AirPods Pro – مستعملة",category:"airpods-used",icon:"♻️",description:"سماعة مستعملة بحالة يحددها البائع. اطلب صورًا حديثة واختبارًا للبطارية والميكروفون والشحن قبل الشراء.",features:["فحص السماعتين والعلبة","اختبار الصوت والميكروفون والشحن","توضيح أي خدوش أو عيوب"]},
-{id:"ap-used-3",name:"AirPods 3 – مستعملة",category:"airpods-used",icon:"♻️",description:"سماعة مستعملة. الحالة وعمر البطارية والملحقات المتاحة يتم تأكيدها مع البائع.",features:["فحص الاقتران والشحن","اختبار البطارية والصوت","توضيح سياسة التجربة أو الاستبدال"]},
-{id:"c-usbc",name:"كابل USB-C إلى USB-C",category:"cables",icon:"🔌",description:"كابل شحن ونقل بيانات. اختر الطول والقدرة المناسبة لجهازك، وتأكد من دعم الشحن المطلوب.",features:["أطوال متعددة حسب المتاح","قدرات الشحن تختلف حسب الموديل","تأكيد نوع الكابل ومواصفاته"]},
-{id:"c-lightning",name:"كابل Lightning للآيفون",category:"cables",icon:"🔌",description:"كابل Lightning للشحن ومزامنة البيانات للأجهزة المتوافقة.",features:["تحديد الطول","توضيح نوع الكابل واعتماده إن وجد","التأكد من التوافق"]},
-{id:"c-micro",name:"كابل Micro USB",category:"cables",icon:"🔌",description:"كابل للأجهزة التي تستخدم منفذ Micro USB، مثل بعض السماعات والملحقات.",features:["تحديد الطول","تأكيد جودة التصنيع","توافق المنفذ"]},
-{id:"case-iphone-clear",name:"جراب شفاف للآيفون",category:"cases-iphone",icon:"📱",description:"جراب شفاف لموديلات iPhone متعددة. اختر موديل هاتفك بدقة قبل الطلب.",features:["موديلات iPhone متعددة حسب التوافر","شفاف أو مقاوم للاصفرار حسب النوع","حماية الحواف والكاميرا حسب التصميم"]},
-{id:"case-iphone-magsafe",name:"جراب MagSafe للآيفون",category:"cases-iphone",icon:"🧲",description:"جراب متوافق مع MagSafe لموديلات iPhone المدعومة.",features:["تحديد موديل iPhone","حلقة مغناطيسية حسب النوع","ألوان وتصميمات متنوعة"]},
-{id:"case-samsung",name:"جراب Samsung سيليكون أو شفاف",category:"cases-samsung",icon:"📱",description:"جرابات لهواتف Samsung Galaxy. حدد سلسلة الهاتف ورقم الموديل لتجنب اختيار مقاس غير مناسب.",features:["Galaxy A أو S حسب التوافر","سيليكون أو شفاف أو حماية قوية","تحديد رقم الموديل"]},
-{id:"case-xiaomi",name:"جراب Xiaomi / Redmi / POCO",category:"cases-xiaomi",icon:"📱",description:"جرابات لهواتف Xiaomi وRedmi وPOCO بمقاسات وتصميمات مختلفة.",features:["تحديد اسم الهاتف ورقم الموديل","شفاف أو سيليكون أو حماية ضد الصدمات","ألوان مختلفة حسب المتاح"]},
-{id:"case-other",name:"جرابات OPPO وvivo وRealme",category:"cases-other",icon:"🛡️",description:"جرابات لهواتف OPPO وvivo وRealme وغيرها. اكتب موديل الهاتف في ملاحظات الطلب.",features:["تأكيد الموديل والمقاس","اختيار التصميم والخامة","ألوان مختلفة حسب المتاح"]},
-{id:"pb-10k",name:"باور بانك 10000mAh",category:"powerbank",icon:"🔋",description:"بطارية متنقلة للاستخدام اليومي. تختلف القدرة الفعلية وسرعة الشحن والمنافذ حسب الموديل.",features:["سعة معلنة 10000mAh","تأكيد قدرة الخرج والمنافذ","التحقق من الضمان"]},
-{id:"pb-20k",name:"باور بانك 20000mAh",category:"powerbank",icon:"🔋",description:"سعة أكبر للاستخدام أثناء التنقل. راجع الوزن وقدرة الشحن ومواصفات المنتج قبل الشراء.",features:["سعة معلنة 20000mAh","تأكيد دعم PD أو QC إن وجد","توضيح عدد المنافذ والضمان"]},
-{id:"charger",name:"رؤوس شواحن USB-C وUSB-A",category:"other",icon:"⚡",description:"شواحن حائط بقدرات مختلفة. اختر الشاحن المتوافق مع هاتفك وكابلك.",features:["قدرات متعددة حسب الموديل","تأكيد بروتوكول الشحن","مراجعة بيانات السلامة والضمان"]},
-{id:"holder",name:"حوامل موبايل مكتبية وسيارة",category:"other",icon:"📱",description:"حوامل للمكتب والسيارة والتصوير، بتصميمات ومقاسات متعددة.",features:["مكتبي أو للسيارة","ثابت أو قابل للتعديل","التأكد من طريقة التثبيت"]},
-{id:"earbuds-case",name:"جراب حماية لعلبة السماعة",category:"other",icon:"🎧",description:"جراب سيليكون أو حماية لعلبة السماعة اللاسلكية. حدد موديل العلبة بدقة.",features:["موديلات مختلفة حسب السماعة","حلقة تعليق حسب النوع","تأكيد المقاس"]}
+{id:"ap-new-pro2",name:"AirPods Pro 2 – جديدة",category:"airpods-new",icon:"🎧",image:"https://images.hometheaterreview.com/htr-stateless/2024/12/757d7f3f-9cea-42f7-950b-4e4b54cb0f9f.7b5c0548ce9e62b090439cdf30898046.jpeg",imageSource:"https://www.apple.com/au/newsroom/2024/09/get-ready-to-upgrade-to-the-new-iphone-16-apple-watch-and-airpods-lineups/",description:"سماعة جديدة. يتم التحقق من الموديل والأصالة والضمان ومحتويات العلبة مع البائع قبل الطلب.",features:["حالة المنتج: جديد","تأكيد رقم الموديل والأصالة","توضيح الضمان وسياسة الاستبدال"]},
+{id:"ap-new-4",name:"AirPods 4 – جديدة",category:"airpods-new",icon:"🎧",image:"https://www.ultratechlb.store/cdn/shop/files/AirPods-4-2_bf1fe9c9-1238-4dc5-a224-75f0568234ae.jpg?v=1729935898",imageSource:"https://www.apple.com/eg/airpods-4/",description:"سماعة AirPods 4 جديدة. تأكد من الإصدار والمواصفات والضمان مع البائع قبل الطلب.",features:["حالة المنتج: جديد","تحديد الإصدار والموديل","التحقق من الأصالة والضمان"]},
+{id:"ap-used-pro",name:"AirPods Pro – مستعملة",category:"airpods-used",icon:"♻️",image:"https://images.hometheaterreview.com/htr-stateless/2024/12/757d7f3f-9cea-42f7-950b-4e4b54cb0f9f.7b5c0548ce9e62b090439cdf30898046.jpeg",imageSource:"https://www.apple.com/au/newsroom/2024/09/get-ready-to-upgrade-to-the-new-iphone-16-apple-watch-and-airpods-lineups/",description:"سماعة مستعملة بحالة يحددها البائع. اطلب صورًا حديثة واختبارًا للبطارية والميكروفون والشحن قبل الشراء.",features:["فحص السماعتين والعلبة","اختبار الصوت والميكروفون والشحن","توضيح أي خدوش أو عيوب"]},
+{id:"ap-used-3",name:"AirPods 3 – مستعملة",category:"airpods-used",icon:"♻️",image:"https://item.tscimg.ca/TSC/1/11/117/0x0/117518_ALTMORE1.jpg?impolicy=XL2",imageSource:"https://www.apple.com/eg/airpods-4/",description:"سماعة مستعملة. الحالة وعمر البطارية والملحقات المتاحة يتم تأكيدها مع البائع.",features:["فحص الاقتران والشحن","اختبار البطارية والصوت","توضيح سياسة التجربة أو الاستبدال"]},
+{id:"c-usbc",name:"كابل USB-C إلى USB-C",category:"cables",icon:"🔌",image:"https://f.fcdn.app/imgs/1a4366/www.mundomac.com/mmacuy/02e1/original/catalogo/CAB004BT1MBK_CAB004BT1MBK_3/480_480/belkin-cable-trenzado-usb-c-a-usb-c-60w-1m-black-belkin-cable-trenzado-usb-c-a-usb-c-60w-1m-black.jpg",imageSource:"https://www.belkin.com/au/p/braided-usb-c-to-usb-c-cable-60w-1m-2-packs/CAB004bt1MWH2PK.html",description:"كابل شحن ونقل بيانات. اختر الطول والقدرة المناسبة لجهازك، وتأكد من دعم الشحن المطلوب.",features:["أطوال متعددة حسب المتاح","قدرات الشحن تختلف حسب الموديل","تأكيد نوع الكابل ومواصفاته"]},
+{id:"c-lightning",name:"كابل Lightning للآيفون",category:"cables",icon:"🔌",image:"https://digital.loblaws.ca/SDM/SDM_092636319694/en/1/92636319694_enfr_01_1200.jpeg",description:"كابل Lightning للشحن ومزامنة البيانات للأجهزة المتوافقة.",features:["تحديد الطول","توضيح نوع الكابل واعتماده إن وجد","التأكد من التوافق"]},
+{id:"c-micro",name:"كابل Micro USB",category:"cables",icon:"🔌",image:"https://rexant.kz/upload/iblock/a47/us822miuprk608h51t1iar7gyrq6uegu/a_18_4269.jpg",description:"كابل للأجهزة التي تستخدم منفذ Micro USB، مثل بعض السماعات والملحقات.",features:["تحديد الطول","تأكيد جودة التصنيع","توافق المنفذ"]},
+{id:"case-iphone-clear",name:"جراب شفاف للآيفون",category:"cases-iphone",icon:"📱",image:"https://i.pinimg.com/originals/95/fe/bc/95febc9a5aff6bdcd92e33c561644399.png",imageSource:"https://www.icasestores.com/products/transparent-protective-slim-case-phone",description:"جراب شفاف لموديلات iPhone متعددة. اختر موديل هاتفك بدقة قبل الطلب.",features:["موديلات iPhone متعددة حسب التوافر","شفاف أو مقاوم للاصفرار حسب النوع","حماية الحواف والكاميرا حسب التصميم"]},
+{id:"case-iphone-magsafe",name:"جراب MagSafe للآيفون",category:"cases-iphone",icon:"🧲",image:"https://api.technopolis.bg/medias/502356.jpg-Product-details-main?context=bWFzdGVyfHJvb3R8MTA0NjY2fGltYWdlL2pwZWd8YURabUwyaGhaaTh6TVRjM05qa3lNVGt4TVRNeU5pNXFjR2N8ZjQwMTI2MDZmNTM0OWIxOTM4OWFkODYzN2Y3N2IwYTczN2Y5OTMyMTlmMTEwYzQwNmI0YjhlOWExN2MxMWNmMw",imageSource:"https://www.icasestores.com/products/magnetic-clear-with-camera-lens-protector-case",description:"جراب متوافق مع MagSafe لموديلات iPhone المدعومة.",features:["تحديد موديل iPhone","حلقة مغناطيسية حسب النوع","ألوان وتصميمات متنوعة"]},
+{id:"case-samsung",name:"جراب Samsung سيليكون أو شفاف",category:"cases-samsung",icon:"📱",image:"https://forrosmarangel.com/cdn/shop/files/0c73d7f4-c036-40c1-aa28-186f3003671a_39a2ed91-134a-45ed-8d8f-4c08a3df9c6f.png?v=1771867366&width=1500",imageSource:"https://forrosmarangel.com/collections",description:"جرابات لهواتف Samsung Galaxy. حدد سلسلة الهاتف ورقم الموديل لتجنب اختيار مقاس غير مناسب.",features:["Galaxy A أو S حسب التوافر","سيليكون أو شفاف أو حماية قوية","تحديد رقم الموديل"]},
+{id:"case-xiaomi",name:"جراب Xiaomi / Redmi / POCO",category:"cases-xiaomi",icon:"📱",image:"https://i5.walmartimages.com/asr/0a6837b5-edfa-4ca9-a685-f93f841dc031.86523a842ddc30e57995f823799fafbb.jpeg?odnBg=FFFFFF&odnHeight=612&odnWidth=612",description:"جرابات لهواتف Xiaomi وRedmi وPOCO بمقاسات وتصميمات مختلفة.",features:["تحديد اسم الهاتف ورقم الموديل","شفاف أو سيليكون أو حماية ضد الصدمات","ألوان مختلفة حسب المتاح"]},
+{id:"case-other",name:"جرابات OPPO وvivo وRealme",category:"cases-other",icon:"🛡️",image:"https://down-th.img.susercontent.com/file/sg-11134201-7ra3x-mbewty4rgzc960",description:"جرابات لهواتف OPPO وvivo وRealme وغيرها. اكتب موديل الهاتف في ملاحظات الطلب.",features:["تأكيد الموديل والمقاس","اختيار التصميم والخامة","ألوان مختلفة حسب المتاح"]},
+{id:"pb-10k",name:"باور بانك 10000mAh",category:"powerbank",icon:"🔋",image:"https://img.zoreaksesuar.com/xipin-px102-hizli-sarj-ozellikli-led-gostergeli-dual-usb-tasinabilir-akilli-powerbank-10000mah-powerbank-xipin-274010-26-B.jpg",imageSource:"https://www.zoreaksesuar.com/xipin-px102-hizli-sarj-ozellikli-led-gostergeli-dual-usb-tasinabilir-akilli-powerbank-10000mah",description:"بطارية متنقلة للاستخدام اليومي. تختلف القدرة الفعلية وسرعة الشحن والمنافذ حسب الموديل.",features:["سعة معلنة 10000mAh","تأكيد قدرة الخرج والمنافذ","التحقق من الضمان"]},
+{id:"pb-20k",name:"باور بانك 20000mAh",category:"powerbank",icon:"🔋",image:"https://depo.md/images/detailed/5383/4d158e09383fcef9b83b6420b8fc5a90.jpg",imageSource:"https://depo.md/25683-ro.html",description:"سعة أكبر للاستخدام أثناء التنقل. راجع الوزن وقدرة الشحن ومواصفات المنتج قبل الشراء.",features:["سعة معلنة 20000mAh","تأكيد دعم PD أو QC إن وجد","توضيح عدد المنافذ والضمان"]},
+{id:"charger",name:"رؤوس شواحن USB-C وUSB-A",category:"other",icon:"⚡",image:"https://media-prod-use-1.mirakl.net/SOURCE/5e627db78d1b46b2b4936b3107029d6d",imageSource:"https://www.samsung.com/",description:"شواحن حائط بقدرات مختلفة. اختر الشاحن المتوافق مع هاتفك وكابلك.",features:["قدرات متعددة حسب الموديل","تأكيد بروتوكول الشحن","مراجعة بيانات السلامة والضمان"]},
+{id:"holder",name:"حوامل موبايل مكتبية وسيارة",category:"other",icon:"📱",image:"https://www.all4iphone.fr/66130-marketplace_default/support-voiture-universel-reglable-avec-fixation-ventouse-frac4921.jpg",imageSource:"https://www.all4iphone.fr/support-voiture-universel-reglable-avec-fixation-ventouse-frac4921.html",description:"حوامل للمكتب والسيارة والتصوير، بتصميمات ومقاسات متعددة.",features:["مكتبي أو للسيارة","ثابت أو قابل للتعديل","التأكد من طريقة التثبيت"]},
+{id:"earbuds-case",name:"جراب حماية لعلبة السماعة",category:"other",icon:"🎧",image:"https://acdn-us.mitiendanube.com/stores/001/228/164/products/img_40681-0f63dbc6f6320ea53d15916709419495-1024-1024.webp",imageSource:"https://limestore.ar/productos/funda-para-auriculares-inalambricos/",description:"جراب سيليكون أو حماية لعلبة السماعة اللاسلكية. حدد موديل العلبة بدقة.",features:["موديلات مختلفة حسب السماعة","حلقة تعليق حسب النوع","تأكيد المقاس"]} ,
+{id:"c-usbc-60",name:"كابل USB-C سريع 60W",category:"cables",icon:"🔌",image:"https://www.belkin.com/on/demandware.static/-/Sites-master-product-catalog-blk/default/dw99605604/images/hi-res/8/34951032f9448115_CAB004BT0M-WHT_BoostCharge_USB-C_to_USB-C_Gallery_Shot_05_WEB.png",imageSource:"https://www.belkin.com/au/p/braided-usb-c-to-usb-c-cable-60w-1m-2-packs/CAB004bt1MWH2PK.html",description:"كابل USB-C للهواتف والتابلت وبعض اللابتوبات. قدرة الشحن تعتمد على الشاحن والجهاز والكابل.",features:["قدرة معلنة تصل إلى 60W حسب الإصدار","للشحن ونقل البيانات حسب الموديل","أطوال مختلفة حسب المتاح","تحقق من توافقه مع جهازك"]},
+{id:"c-braided",name:"كابل USB-C مجدول",category:"cables",icon:"🧵",image:"https://lcd-phone.com/145982-large_default/cable-tresse-usb-c-usb-c-2m-belkin-cab004bt2mwh-blanc.jpg",imageSource:"https://lcd-phone.com/fr/type-c-usb-micro-usb/54580-cable-tresse-usb-c-usb-c-2m-belkin-cab004bt2mwh-blanc-0745883884124.html",description:"كابل بغطاء مجدول لتقليل التشابك وتحمل الاستخدام اليومي. المواصفات تختلف حسب المورد.",features:["تصميم مجدول","أطوال متعددة حسب المتاح","تأكيد قدرة الشحن ونقل البيانات","فحص الأطراف قبل الاستلام"]},
+{id:"c-3in1",name:"كابل شحن 3 في 1",category:"cables",icon:"🔗",image:"https://m.media-amazon.com/images/I/41a9hflE1BL.jpg",description:"كابل متعدد الأطراف لأكثر من نوع منفذ. تحقق من المواصفات لأن بعض الإصدارات لا تدعم الشحن السريع.",features:["رؤوس متعددة حسب الإصدار","مناسب للأجهزة المتوافقة فقط","تأكيد نوع المخارج قبل الطلب"]},
+{id:"c-lightning-braid",name:"كابل Lightning مجدول",category:"cables",icon:"⚡",image:"https://digital.loblaws.ca/SDM/SDM_092636319694/en/1/92636319694_enfr_01_1200.jpeg",description:"كابل لأجهزة iPhone التي تستخدم منفذ Lightning. تحقق من الاعتماد والتوافق مع جهازك.",features:["منفذ Lightning","تحديد الطول واللون","توضيح الاعتماد إن وجد","تأكيد التوافق مع الجهاز"]},
+{id:"case-iphone-armor",name:"جراب حماية قوي للآيفون",category:"cases-iphone",icon:"🛡️",image:"https://i.pinimg.com/originals/95/fe/bc/95febc9a5aff6bdcd92e33c561644399.png",imageSource:"https://www.icasestores.com/products/transparent-protective-slim-case-phone",description:"جراب بحواف مرتفعة لتغطية الهاتف والكاميرا وفق التصميم. الحماية ليست ضمانًا ضد الكسر.",features:["حدد موديل iPhone بدقة","حواف مرتفعة حسب التصميم","خامات وألوان متعددة","تأكد من توافقه مع الشحن اللاسلكي"]},
+{id:"case-samsung-clear",name:"جراب شفاف Samsung Galaxy",category:"cases-samsung",icon:"📱",image:"https://forrosmarangel.com/cdn/shop/files/0c73d7f4-c036-40c1-aa28-186f3003671a_39a2ed91-134a-45ed-8d8f-4c08a3df9c6f.png?v=1771867366&width=1500",imageSource:"https://forrosmarangel.com/collections",description:"جراب شفاف لسلسلة Samsung Galaxy. حدد رقم الموديل الكامل لتجنب اختلاف أبعاد الكاميرا والأزرار.",features:["سلاسل A وS حسب التوافر","خامة مرنة أو صلبة حسب الإصدار","فتحات دقيقة حسب الموديل","حدد رقم الموديل قبل الطلب"]},
+{id:"case-samsung-armor",name:"جراب حماية Samsung",category:"cases-samsung",icon:"🛡️",image:"https://youget.pt/161860-large_default/capa-silicone-samsung-galaxy-s24-5g-transparente.jpg",description:"جراب حماية للاستخدام اليومي. مستوى الحماية يختلف حسب الخامة والتصميم.",features:["تحديد موديل Galaxy بدقة","حواف حماية حسب التصميم","اختيار اللون والخامة","لا توجد شهادة حماية إلا إذا أكدها المورد"]},
+{id:"case-xiaomi-clear",name:"جراب شفاف Redmi وPOCO",category:"cases-xiaomi",icon:"📱",image:"https://i5.walmartimages.com/asr/0a6837b5-edfa-4ca9-a685-f93f841dc031.86523a842ddc30e57995f823799fafbb.jpeg?odnBg=FFFFFF&odnHeight=612&odnWidth=612",description:"جراب شفاف لأجهزة Redmi وPOCO المتوافقة. أسماء السلاسل وحدها لا تكفي لتحديد المقاس.",features:["حدد الاسم الكامل ورقم الموديل","اختيار شفاف أو ملون حسب المتاح","تأكد من فتحات الكاميرا والأزرار"]},
+{id:"case-oppo",name:"جراب OPPO A وReno",category:"cases-other",icon:"📱",image:"https://down-th.img.susercontent.com/file/sg-11134201-7ra3x-mbewty4rgzc960",description:"جرابات لموديلات OPPO المختلفة. أرسل اسم الهاتف ورقم الموديل للمحل قبل تأكيد الطلب.",features:["سلاسل A وReno حسب التوافر","خامات سيليكون أو شفافة أو حماية","تأكيد المقاس قبل الشراء","ألوان حسب المخزون"]},
+{id:"case-vivo",name:"جراب vivo Y وV Series",category:"cases-other",icon:"📱",image:"https://coconutcases.com/cdn/shop/files/61OvX5SEiKL.jpg?v=1725279200",description:"جرابات لهواتف vivo بمقاسات مختلفة. يجب مطابقة رقم الموديل وليس الاسم التجاري فقط.",features:["سلاسل Y وV حسب التوافر","اختيار الخامة والتصميم","تأكيد موضع الكاميرا والأزرار","ألوان حسب المخزون"]},
+{id:"pb-22w",name:"باور بانك 10000mAh شحن سريع",category:"powerbank",icon:"🔋",image:"https://img.zoreaksesuar.com/xipin-px102-hizli-sarj-ozellikli-led-gostergeli-dual-usb-tasinabilir-akilli-powerbank-10000mah-powerbank-xipin-274010-26-B.jpg",imageSource:"https://www.zoreaksesuar.com/xipin-px102-hizli-sarj-ozellikli-led-gostergeli-dual-usb-tasinabilir-akilli-powerbank-10000mah",description:"باور بانك للاستخدام اليومي. قدرة الخرج الفعلية وعدد المنافذ يختلفان حسب الموديل.",features:["سعة اسمية 10000mAh","قدرة شحن سريع حسب الإصدار","تأكيد المنافذ","اطلب صورة لملصق المواصفات والضمان"]},
+{id:"pb-slim",name:"باور بانك نحيف للسفر",category:"powerbank",icon:"🔋",image:"https://cdn.shopify.com/s/files/1/0947/1387/2685/files/anker-zolo-power-bank-20000mah-22-5w-with-built-in-usb-c-cable-black-656.png",description:"تصميم نحيف يسهل حمله. السعة والوزن وسرعة الشحن يتم تأكيدها من بيانات المنتج الفعلية.",features:["تصميم مدمج حسب الموديل","تأكيد السعة الفعلية والمعلنة","توضيح الوزن والأبعاد"]},
+{id:"charger-20w",name:"شاحن USB-C قدرة 20W",category:"other",icon:"🔌",image:"https://media-prod-use-1.mirakl.net/SOURCE/5e627db78d1b46b2b4936b3107029d6d",imageSource:"https://www.samsung.com/",description:"رأس شاحن USB-C بقدرة معلنة 20W حسب المنتج. اختر شاحنًا موثوقًا ومتوافقًا مع جهازك.",features:["منفذ USB-C","قدرة معلنة 20W عند تأكيدها من المورد","التوافق يعتمد على الجهاز والكابل","اطلب بيانات السلامة والضمان"]},
+{id:"charger-25w",name:"شاحن USB-C قدرة 25W",category:"other",icon:"⚡",image:"https://media-prod-use-1.mirakl.net/SOURCE/5e627db78d1b46b2b4936b3107029d6d",imageSource:"https://www.samsung.com/",description:"شاحن USB-C للأجهزة المتوافقة مع قدرة 25W. لا تفترض أن كل هاتف سيشحن بهذه السرعة.",features:["قدرة معلنة 25W حسب الإصدار","تأكيد دعم بروتوكول الشحن","قد تحتاج إلى كابل متوافق","تأكيد الأصالة والضمان من البائع"]},
+{id:"holder-car",name:"حامل موبايل للسيارة",category:"other",icon:"🚘",image:"https://www.all4iphone.fr/66130-marketplace_default/support-voiture-universel-reglable-avec-fixation-ventouse-frac4921.jpg",imageSource:"https://www.all4iphone.fr/support-voiture-universel-reglable-avec-fixation-ventouse-frac4921.html",description:"حامل لتثبيت الهاتف داخل السيارة. تختلف طريقة التثبيت بين فتحة التكييف والزجاج ولوحة القيادة.",features:["اختيار طريقة التثبيت","مقاس مناسب لعرض الهاتف","تأكيد قوة المفصل والتثبيت","لا يعيق مجال رؤية السائق"]},
+{id:"stand-desk",name:"حامل موبايل مكتبي قابل للتعديل",category:"other",icon:"📐",image:"https://tm-prd-cdn.themarket.co.nz/resizer/view?b=productimages&h=1080&key=4d8f41ad4c0ad830109da46c24b955ed&w=1080",imageSource:"https://www.thewarehouse.co.nz/p/adjustable-phone-stand-holder-foldable-tablet-desktop-stand-portable-wide-compatibility-white/M36857732.html",description:"حامل مكتبي لمشاهدة المحتوى أو مكالمات الفيديو. تحقق من زاوية الميل وثبات القاعدة.",features:["زاوية قابلة للتعديل حسب النوع","مناسب للموبايلات المتوافقة","قاعدة ثابتة حسب التصميم","تأكيد الخامة والأبعاد"]},
+{id:"screen-protector",name:"اسكرينة حماية شاشة",category:"other",icon:"🛡️",image:"https://www.jiomart.com/images/product/original/rvxonsritg/phone-stuff-tempered-glass-to-edge-perfect-fit-compatible-glossy-finish-9h-hardness-screen-protector-guard-product-images-orvxonsritg-p608890491-0-202405011358.jpg?im=Resize%3D%281000%2C1000%29",imageSource:"https://www.jiomart.com/",description:"واقي شاشة زجاجي أو مرن حسب الموديل. حدد الهاتف بدقة لضمان تغطية الشاشة وعدم حجب المستشعرات.",features:["زجاج مقوى أو حماية مرنة حسب المتاح","تحديد موديل الهاتف الكامل","تأكيد توافقها مع الجراب","التركيب حسب اتفاقك مع البائع"]},
+{id:"watch-strap",name:"سوار ساعة ذكية",category:"other",icon:"⌚",image:"https://straplaboratory.com.au/cdn/shop/products/29EmmaOrange.jpg?v=1666519020",imageSource:"https://straplaboratory.com.au/products/classic-orange-sport-band-for-apple-watch",description:"أساور بديلة لساعات ذكية بمقاسات وأقفال مختلفة. تحقق من عرض السوار ونوع التثبيت.",features:["مقاسات متعددة حسب الساعة","سيليكون أو خامات أخرى حسب المتاح","تأكيد عرض السوار ونوع القفل","لا تفترض التوافق بين كل الساعات"]},
+{id:"wireless-pad",name:"قاعدة شحن لاسلكي Qi",category:"other",icon:"⚡",image:"https://www.mmobiel.com/media/image/d6/17/9d/Illu-File-07eJZLk0mAzbEjh.jpg",imageSource:"https://www.mmobiel.com/media/image/d6/17/9d/Illu-File-07eJZLk0mAzbEjh.jpg",description:"قاعدة شحن لاسلكي للأجهزة المتوافقة. يجب التأكد من معيار الشحن والقدرة المطلوبة قبل الشراء.",features:["توافق Qi حسب الموديل","تأكيد قدرة الخرج ومحول الطاقة","لا تشمل كل القواعد محول الحائط"]},
+{id:"car-charger",name:"شاحن سيارة USB-C",category:"other",icon:"🚗",image:"https://i5.walmartimages.com/asr/a9705c98-5932-4b20-b228-4436a96b5e78.213d91dbc29da041fcf6dccacaaf3151.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768",imageSource:"https://www.walmart.com/",description:"شاحن سيارة بمخرج USB-C للأجهزة المتوافقة. تحقق من القدرة والحماية الكهربائية ومواصفات السيارة.",features:["مخرج USB-C حسب الإصدار","تأكيد قدرة الشحن","تحقق من توافقه مع السيارة والكابل"]},
+{id:"charger-samsung-25",name:"شاحن USB-C 25W",category:"other",icon:"🔌",image:"https://media-prod-use-1.mirakl.net/SOURCE/5e627db78d1b46b2b4936b3107029d6d",imageSource:"https://www.samsung.com/",imageSource:"https://www.samsung.com/",description:"شاحن USB-C بقدرة 25W كما هو معلن في هذا النوع من المنتجات. لا تُفترض السرعة القصوى إلا بعد مطابقة الهاتف والكابل.",features:["قدرة 25W حسب الموديل الفعلي","تحقق من دعم بروتوكول الشحن","تأكيد الأصالة والضمان"]},
+{id:"c-braided-belkin",name:"كابل USB-C مجدول 60W",category:"cables",icon:"🧵",image:"https://lcd-phone.com/145982-large_default/cable-tresse-usb-c-usb-c-2m-belkin-cab004bt2mwh-blanc.jpg",imageSource:"https://lcd-phone.com/fr/type-c-usb-micro-usb/54580-cable-tresse-usb-c-usb-c-2m-belkin-cab004bt2mwh-blanc-0745883884124.html",description:"صورة مرجعية لكابل مجدول USB-C من Belkin. مواصفات 60W تنطبق فقط على المنتج المطابق للموديل المعروض.",features:["تصميم مجدول","تحقق من دعم USB Power Delivery","راجع علامة القدرة والموديل على العبوة"]},
+{id:"pb-ugreen-20",name:"باور بانك UGREEN 20000mAh",category:"powerbank",icon:"🔋",image:"https://depo.md/images/detailed/5383/4d158e09383fcef9b83b6420b8fc5a90.jpg",imageSource:"https://depo.md/25683-ro.html",description:"صورة مرجعية لباور بانك UGREEN بسعة معلنة 20000mAh. تختلف المنافذ والقدرة حسب رقم الموديل.",features:["سعة اسمية 20000mAh","تحقق من رقم الموديل والقدرة","افحص سلامة البطارية والضمان"]},
+{id:"pb-xipin-10",name:"باور بانك 10000mAh صغير",category:"powerbank",icon:"🔋",image:"https://img.zoreaksesuar.com/xipin-px102-hizli-sarj-ozellikli-led-gostergeli-dual-usb-tasinabilir-akilli-powerbank-10000mah-powerbank-xipin-274010-26-B.jpg",imageSource:"https://www.zoreaksesuar.com/xipin-px102-hizli-sarj-ozellikli-led-gostergeli-dual-usb-tasinabilir-akilli-powerbank-10000mah",description:"صورة مرجعية لباور بانك صغير بسعة معلنة 10000mAh. تأكد من السعة الفعلية ومنافذ الإدخال والإخراج.",features:["تصميم مدمج","تأكيد السعة والقدرة الفعلية","التحقق من الضمان وسلامة المنتج"]},
+{id:"car-holder-pro",name:"حامل موبايل للسيارة بقاعدة شفط",category:"other",icon:"🚘",image:"https://www.all4iphone.fr/66130-marketplace_default/support-voiture-universel-reglable-avec-fixation-ventouse-frac4921.jpg",imageSource:"https://www.all4iphone.fr/support-voiture-universel-reglable-avec-fixation-ventouse-frac4921.html",description:"حامل سيارة بذراع قابل للتعديل وقاعدة تثبيت شفط. ثبته في مكان لا يحجب الرؤية أو أدوات التحكم.",features:["ذراع قابل للتعديل","قاعدة تثبيت شفط","تأكد من ثباته ومقاس الهاتف"]},
+{id:"screen-glass",name:"واقي شاشة زجاجي",category:"other",icon:"🛡️",image:"https://www.jiomart.com/images/product/original/rvxonsritg/phone-stuff-tempered-glass-to-edge-perfect-fit-compatible-glossy-finish-9h-hardness-screen-protector-guard-product-images-orvxonsritg-p608890491-0-202405011358.jpg?im=Resize%3D%281000%2C1000%29",imageSource:"https://www.jiomart.com/",description:"صورة مرجعية لواقي شاشة زجاجي. اختر المقاس المطابق تمامًا لموديل الهاتف.",features:["تحديد موديل الهاتف بدقة","تأكد من تغطية الشاشة والحواف","تحقق من توافقه مع الجراب"]},
+{id:"case-samsung-clear-real",name:"جراب شفاف Samsung Galaxy",category:"cases-samsung",icon:"📱",image:"https://forrosmarangel.com/cdn/shop/files/0c73d7f4-c036-40c1-aa28-186f3003671a_39a2ed91-134a-45ed-8d8f-4c08a3df9c6f.png?v=1771867366&width=1500",description:"صورة مرجعية لجراب شفاف لهاتف Samsung. الموديل الظاهر بالصورة قد يختلف عن موديل هاتفك.",features:["تحديد رقم موديل Galaxy","تأكيد فتحات الكاميرا والأزرار","اختيار الخامة واللون"]}
 ]
-
-const productImages={
-"ap-new-pro2":"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85",
-"ap-new-4":"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85",
-"ap-used-pro":"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85",
-"ap-used-3":"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85",
-"c-usbc":"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&q=85",
-"c-lightning":"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&q=85",
-"power-10k":"https://images.unsplash.com/photo-1609592424855-1b3a5c2c6e3a?auto=format&fit=crop&w=900&q=85"
-};
-products.forEach(p=>{if(productImages[p.id])p.image=productImages[p.id];});
-
 let cart={};
 try{const savedCart=JSON.parse(localStorage.getItem("tm_cart_v2")||"{}");if(savedCart&&typeof savedCart==="object"&&!Array.isArray(savedCart))cart=savedCart;}catch(e){cart={};}
 let activeCategory="all";
@@ -206,6 +576,12 @@ document.getElementById("deliveryMode").addEventListener("change",e=>{
  if(pickup&&!document.getElementById("shippingCenter").value)selectShippingCenter("post-nazla");
 });
 
+function categoryLabel(category){return ({"airpods-new":"AirPods جديدة","airpods-used":"AirPods مستعملة","cables":"كابلات","cases-iphone":"جرابات iPhone","cases-samsung":"جرابات Samsung","cases-xiaomi":"جرابات Xiaomi","cases-other":"جرابات ماركات أخرى","powerbank":"باور بانك","other":"إكسسوارات متنوعة"})[category]||"إكسسوارات"}
+function categoryLabel(category){return ({"airpods-new":"AirPods جديدة","airpods-used":"AirPods مستعملة","cables":"كابلات","cases-iphone":"جرابات iPhone","cases-samsung":"جرابات Samsung","cases-xiaomi":"جرابات Xiaomi","cases-other":"جرابات ماركات أخرى","powerbank":"باور بانك","other":"إكسسوارات متنوعة"})[category]||"إكسسوارات"}
+function productPhoto(p, extraClass=""){
+ const url=p.image||"";
+ return '<div class="photo-frame '+extraClass+'" data-photo-frame><img src="'+escapeHtml(url)+'" alt="'+escapeHtml(p.name)+'" loading="lazy" onerror="this.parentElement.classList.add(\'failed\')"><span class="photo-caption">صورة مرجعية للموديل</span><span class="photo-fallback">الصورة غير متاحة حاليًا<br>اطلب صورة حديثة من البائع</span></div>';
+}
 function renderProducts(){
  const q=document.getElementById("search").value.trim().toLowerCase();
  let list=products.filter(p=>(activeCategory==="all"||p.category===activeCategory)&&(!q||(p.name+" "+p.description+" "+(p.features||[]).join(" ")).toLowerCase().includes(q)));
@@ -214,14 +590,23 @@ function renderProducts(){
  if(sort==="name-desc")list.sort((a,b)=>b.name.localeCompare(a.name,"ar"));
  if(sort==="category")list.sort((a,b)=>a.category.localeCompare(b.category)||a.name.localeCompare(b.name,"ar"));
  document.getElementById("productCount").textContent=list.length+" منتجًا";
- document.getElementById("productGrid").innerHTML=list.length?list.map(p=>'<article class="card">'+(p.image?'<div class="product-photo-wrap"><img class="product-photo" loading="lazy" src="'+escapeHtml(p.image)+'" alt="'+escapeHtml(p.name)+'" onerror="this.closest(\'.product-photo-wrap\').innerHTML=\'<div class=product-art>📦</div>\'"></div>':'<div class="product-art">'+p.icon+'</div>')+'<h3>'+escapeHtml(p.name)+'</h3><div class="price">اسأل عن السعر</div><div class="source">السعر والتوافر يؤكدهما البائع قبل الطلب</div><p>'+escapeHtml(p.description)+'</p><div class="actions"><button onclick="addToCart(\''+p.id+'\')">أضف لقائمة الاستفسار</button><button class="outline" onclick="showDetails(\''+p.id+'\')">تفاصيل المنتج</button></div></article>').join(""):'<div class="empty">لا توجد منتجات مطابقة للبحث.</div>';
+ const grid=document.getElementById("productGrid");
+ if(!list.length){grid.innerHTML='<div class="empty">لا توجد منتجات مطابقة للبحث.</div>';return;}
+ grid.innerHTML=list.map(p=>{
+  const photo=productPhoto(p);
+  const specs=(p.features||[]).slice(0,2).map(x=>'<span>'+escapeHtml(x)+'</span>').join("");
+  return '<article class="card">'+photo+
+   '<div class="product-meta"><span class="product-tag">'+escapeHtml(categoryLabel(p.category))+'</span><span class="source">تحقق من التوافر</span></div>'+
+   '<h3>'+escapeHtml(p.name)+'</h3><div class="price">اسأل عن السعر</div>'+
+   '<p>'+escapeHtml(p.description)+'</p><div class="product-specs">'+specs+'</div>'+
+   '<div class="actions"><button onclick="addToCart(\''+p.id+'\')">أضف للاستفسار</button><button class="outline" onclick="showDetails(\''+p.id+'\')">التفاصيل</button></div></article>';
+ }).join("");
 }
-
 function showDetails(id){
  const p=products.find(x=>x.id===id);if(!p)return;
  document.getElementById("modalTitle").textContent=p.name;
  const features=p.features||["المواصفات الدقيقة والموديل واللون يراجعها المحل قبل تأكيد الطلب."];
- document.getElementById("modalBody").innerHTML='<p>'+escapeHtml(p.description)+'</p><h3>تفاصيل ومواصفات</h3><ul>'+features.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul><div class="notice">السعر والتوافر والضمان ومدة التوصيل يتم تأكيدها من المحل الشريك قبل موافقتك على الشراء.</div>';
+ document.getElementById("modalBody").innerHTML=productPhoto(p,"modal-photo-frame")+'<p>'+escapeHtml(p.description)+'</p><h3>تفاصيل ومواصفات المنتج</h3><ul>'+features.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul><div class="notice">الصورة مرجعية للموديل وليست تأكيدًا أن القطعة المعروضة هي نفس قطعة البائع. في المنتجات المستعملة، اطلب صورًا حديثة للقطعة الفعلية وحالتها قبل الشراء.</div>'+(p.imageSource?'<p><a href="'+escapeHtml(p.imageSource)+'" target="_blank" rel="noopener">مرجع الموديل ↗</a></p>':"")+'<p><a href="./references.html">راجع مصادر وإرشادات Tech Market</a></p>';
  document.getElementById("modalAdd").onclick=()=>{addToCart(id);closeDetails()};
  document.getElementById("productModal").hidden=false;
 }
@@ -244,19 +629,56 @@ function renderCart(){
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeCategory=b.dataset.category;renderProducts()}));
 document.getElementById("search").addEventListener("input",renderProducts);document.getElementById("sort").addEventListener("change",renderProducts);
+const paymentMethod=document.getElementById("paymentMethod");
+const paymentInfo=document.getElementById("paymentInfo");
+function updatePaymentInfo(){
+ const info={cod:"الدفع عند الاستلام: تدفع بعد استلام الطلب والتحقق منه.",vodafone:"فودافون كاش: لا تحوّل الآن. سيؤكد المتجر رقم المحفظة والمبلغ بعد تأكيد الطلب.",instapay:"إنستا باي: لا تحوّل الآن. سيؤكد المتجر عنوان الدفع والمبلغ بعد تأكيد الطلب."};
+ paymentInfo.textContent=info[paymentMethod.value]||info.cod;
+}
+paymentMethod.addEventListener("change",updatePaymentInfo);updatePaymentInfo();
 document.getElementById("orderForm").addEventListener("submit",e=>{
- e.preventDefault();const selectedEntries=Object.entries(cart).filter(([id,q])=>products.some(p=>p.id===id)&&q>0);if(!selectedEntries.length){alert("أضف منتجًا واحدًا على الأقل إلى قائمة الاستفسار أولًا.");document.getElementById("products").scrollIntoView({behavior:"smooth"});return;}const rawPhone=document.getElementById("phone").value.replace(/[\\s()-]/g,"");if(!/^(?:\\+?20|0)?1[0125][0-9]{8}$/.test(rawPhone)){alert("اكتب رقم هاتف مصري صحيحًا للتواصل.");return;}if(document.getElementById("deliveryMode").value==="pickup"&&!document.getElementById("shippingCenter").value){alert("اختر مركز الشحن أولًا.");return;}const items=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?p.name+" × "+q:""}).filter(Boolean).join("\n")||"لم يتم اختيار منتج من السلة";
+ e.preventDefault();const selectedEntries=Object.entries(cart).filter(([id,q])=>products.some(p=>p.id===id)&&q>0);if(!selectedEntries.length){alert("أضف منتجًا واحدًا على الأقل إلى قائمة الاستفسار أولًا.");document.getElementById("products").scrollIntoView({behavior:"smooth"});return;}const rawPhone=document.getElementById("phone").value.replace(/[\s()-]/g,"");if(!/^(?:\+?20|0)?1[0125][0-9]{8}$/.test(rawPhone)){alert("اكتب رقم هاتف مصري صحيحًا للتواصل.");return;}if(document.getElementById("deliveryMode").value==="pickup"&&!document.getElementById("shippingCenter").value){alert("اختر مركز الشحن أولًا.");return;}const items=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?p.name+" × "+q:""}).filter(Boolean).join("\n")||"لم يتم اختيار منتج من السلة";
  const total=0;
  const mode=document.getElementById("deliveryMode").value;const chosen=shippingCenters.find(x=>x.id===document.getElementById("shippingCenter").value);const pickupText=mode==="pickup"?(chosen?"استلام من مركز: "+chosen.name+"\nالعنوان: "+chosen.address+"\nالهاتف: "+chosen.phone:"لم يتم اختيار مركز شحن"):"توصيل إلى عنوان العميل: "+document.getElementById("area").value;
- const msg="طلب جديد من موقع Tech Market\nالاسم: "+document.getElementById("customer").value+"\nالهاتف: "+document.getElementById("phone").value+"\nمنطقة التوصيل: "+document.getElementById("area").value+"\nطريقة الاستلام: "+pickupText+"\nالمنتجات:\n"+items+"\nالسعر النهائي: يُؤكده المحل قبل الشراء\nملاحظات: "+document.getElementById("notes").value+"\n\nهذا استفسار غير ملزم. يرجى تأكيد السعر والتوافر والتوصيل وسياسة الاستبدال قبل موافقة العميل على الشراء.";
+ const paymentLabels={cod:"الدفع عند الاستلام",vodafone:"فودافون كاش (بعد تأكيد بيانات المحفظة)",instapay:"إنستا باي (بعد تأكيد عنوان الدفع)"};const paymentText=paymentLabels[paymentMethod.value]||paymentLabels.cod;const msg="طلب جديد من موقع Tech Market\nالاسم: "+document.getElementById("customer").value+"\nالهاتف: "+document.getElementById("phone").value+"\nمنطقة التوصيل: "+document.getElementById("area").value+"\nطريقة الدفع: "+paymentText+"\nطريقة الاستلام: "+pickupText+"\nالمنتجات:\n"+items+"\nالسعر النهائي: يُؤكده المحل قبل الشراء\nملاحظات: "+document.getElementById("notes").value+"\n\nهذا استفسار غير ملزم. يرجى تأكيد السعر والتوافر والتوصيل وسياسة الاستبدال قبل موافقة العميل على الشراء.";
  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
 });
+
+// AI shopping assistant: requests run through the private Cloudflare Worker binding.
+const aiForm=document.getElementById("aiForm");
+const aiQuestion=document.getElementById("aiQuestion");
+const aiAnswer=document.getElementById("aiAnswer");
+const aiSend=document.getElementById("aiSend");
+async function askTechMarketAI(question){
+ const q=String(question||"").trim();if(!q)return;
+ aiQuestion.value=q;aiAnswer.textContent="جاري فهم طلبك ومراجعة المنتجات المتاحة...";aiSend.disabled=true;aiSend.textContent="لحظة...";
+ try{
+  const catalog=products.map(p=>({id:p.id,name:p.name,category:p.category,description:p.description,features:p.features||[]}));
+  const response=await fetch("/api/assistant",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({question:q,products:catalog})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"المساعد غير متاح حاليًا.");
+  aiAnswer.textContent=data.answer||"لم يصل رد واضح. حاول صياغة طلبك بطريقة أخرى.";
+ }catch(error){aiAnswer.textContent=error.message||"تعذر الاتصال بالمساعد. حاول مرة أخرى."}
+ finally{aiSend.disabled=false;aiSend.textContent="اسأل المساعد ←";}
+}
+aiForm.addEventListener("submit",e=>{e.preventDefault();askTechMarketAI(aiQuestion.value)});
+document.querySelectorAll("[data-ai-prompt]").forEach(button=>button.addEventListener("click",()=>askTechMarketAI(button.dataset.aiPrompt)));
 document.getElementById("year").textContent=new Date().getFullYear();renderShippingCenters();renderProducts();renderCart();
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }
 let installPrompt=null;
 const installButton=document.getElementById("installApp");
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;installButton.hidden=false;});
 installButton.addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true;});
+function closeMenu(){document.getElementById("sideDrawer").classList.remove("open");document.getElementById("drawerBackdrop").classList.remove("open");document.getElementById("sideDrawer").setAttribute("aria-hidden","true");document.getElementById("menuToggle").setAttribute("aria-expanded","false");document.body.style.overflow="";}
+function openMenu(){document.getElementById("sideDrawer").classList.add("open");document.getElementById("drawerBackdrop").classList.add("open");document.getElementById("sideDrawer").setAttribute("aria-hidden","false");document.getElementById("menuToggle").setAttribute("aria-expanded","true");document.body.style.overflow="hidden";}
+document.getElementById("menuToggle").addEventListener("click",openMenu);
+document.getElementById("drawerClose").addEventListener("click",closeMenu);
+document.getElementById("drawerBackdrop").addEventListener("click",closeMenu);
+document.querySelectorAll(".side-drawer a").forEach(a=>a.addEventListener("click",closeMenu));
+document.getElementById("themeToggle").addEventListener("click",()=>{document.body.classList.toggle("light-mode");});
+document.getElementById("installFromMenu").addEventListener("click",()=>{if(installPrompt){installButton.click();}else{alert("إذا لم يظهر خيار التثبيت، افتح قائمة المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».");}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
+
 window.addEventListener("appinstalled",()=>{installButton.hidden=true;});
 
 </script>
