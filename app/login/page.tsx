@@ -1,2 +1,3 @@
+import Link from "next/link";
 import LoginForm from "./login-form";
-export default function LoginPage(){return <main className="wrap"><header className="nav"><a className="logo" href="/">TECH <span>MARKET</span></a><a href="/">العودة للمتجر</a></header><section style={{maxWidth:520,margin:"40px auto"}}><h1>حساب Tech Market</h1><p className="muted">سجّل الدخول لمتابعة طلباتك أو أنشئ حساب عميل جديد.</p><LoginForm/></section></main>}
+export default function LoginPage(){return <main className="wrap"><header className="nav"><Link className="logo" href="/">TECH <span>MARKET</span></Link><Link href="/">العودة للمتجر</Link></header><section style={{maxWidth:520,margin:"40px auto"}}><h1>حساب Tech Market</h1><p className="muted">سجّل الدخول لمتابعة طلباتك أو أنشئ حساب عميل جديد.</p><LoginForm/></section></main>}
