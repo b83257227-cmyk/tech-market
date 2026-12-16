@@ -1,0 +1,3 @@
+import CheckoutForm from "./checkout-form";
+import Link from "next/link";
+export default function CheckoutPage(){return <main className="wrap"><header className="nav"><Link className="logo" href="/">TECH <span>MARKET</span></Link><Link href="/">العودة للمتجر</Link></header><section style={{maxWidth:850,margin:"25px auto"}}><h1>إتمام الطلب</h1><p className="muted">راجع المنتجات وأدخل بيانات الاستلام. لن يتم تحصيل أي مبلغ إلكترونيًا من هذه الصفحة.</p><CheckoutForm/></section></main>}
