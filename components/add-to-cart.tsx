@@ -1,0 +1,4 @@
+"use client";
+export default function AddToCart({productId,disabled=false}:{productId:string;disabled?:boolean}){
+ return <button type="button" disabled={disabled} onClick={()=>{try{const key="tm-cart-v2";const cart=JSON.parse(localStorage.getItem(key)||"[]") as {productId:string;quantity:number}[];const line=cart.find(x=>x.productId===productId);const next=line?cart.map(x=>x.productId===productId?{...x,quantity:Math.min(10,x.quantity+1)}:x):[...cart,{productId,quantity:1}];localStorage.setItem(key,JSON.stringify(next));window.location.href="/checkout";}catch{alert("تعذر تحديث السلة. حاول مرة أخرى.");}}}>أضف للسلة</button>;
+}
