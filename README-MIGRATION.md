@@ -19,3 +19,10 @@ The database starts empty of products and shipping centers. Do not publish demo 
 
 ## Migration status
 This branch is a working migration, not production-ready. The original `main` branch remains unchanged while authentication, catalog, checkout, admin, partner, shipping, and operational tests are completed.
+
+## Current infrastructure
+- Supabase project: `gfvskfxenniquzawvpjs` (eu-central-1, healthy).
+- Vercel project: `tech-market` created with the public Supabase URL and publishable key configured. It is not yet connected to GitHub because the Vercel account needs a GitHub Login Connection.
+- Git branch: `supabase-next-migration`; the existing `main` branch remains untouched.
+- Product image storage currently uses the Supabase Storage bucket `product-images`. Cloudflare R2 bucket creation was blocked because R2 has not yet been enabled in the Cloudflare dashboard.
+- Security advisor: no anonymous SECURITY DEFINER execution remains. The authenticated order-creation RPC is intentionally SECURITY DEFINER and checks the authenticated user, product publication, price, stock, and shipping-center status before committing the order.
