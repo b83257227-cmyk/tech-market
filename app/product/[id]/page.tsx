@@ -1,0 +1,7 @@
+import {supabase} from "@/lib/supabase";
+import Link from "next/link";
+export default async function ProductPage({params}:{params:Promise<{id:string}>}){
+ const {id}=await params;let product:any=null;
+ if(supabase){const r=await supabase.from("products").select("id,name_ar,description,brand,model,condition,price_egp,stock_quantity,image_urls,warranty_text").eq("id",id).eq("is_active",true).eq("is_demo",false).maybeSingle();product=r.data;}
+ return <main className="wrap"><header className="nav"><Link className="logo" href="/">TECH <span>MARKET</span></Link><Link href="/">الرئيسية</Link></header><section>{!product?<div className="empty">المنتج غير موجود أو لم يعد متاحًا.</div>:<article className="card" style={{maxWidth:720,margin:"auto"}}><div className="product-art">📦</div><h1>{product.name_ar}</h1><p>{product.description}</p><b className="price">{product.price_egp===null?"السعر بعد التأكيد":product.price_egp.toLocaleString("ar-EG")+" ج.م"}</b><p>الماركة: {product.brand??"يؤكدها البائع"} · الموديل: {product.model??"يؤكده البائع"}</p><p>الحالة: {product.condition==="new"?"جديد":product.condition==="used"?"مستعمل":"مجدد"} · المخزون: {product.stock_quantity}</p><p>الضمان: {product.warranty_text??"يؤكده البائع قبل الطلب"}</p><Link className="btn" href="/login">سجّل الدخول لإتمام الطلب</Link></article>}</section></main>;
+}
