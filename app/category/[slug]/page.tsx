@@ -1,0 +1,7 @@
+import {supabase} from "@/lib/supabase";
+import Link from "next/link";
+export default async function CategoryPage({params}:{params:Promise<{slug:string}>}){
+ const {slug}=await params;let category:{id:string;name_ar:string}|null=null;let products:{id:string;name_ar:string;description:string|null;price_egp:number|null;stock_quantity:number;condition:string}[]=[];
+ if(supabase){const c=await supabase.from("categories").select("id,name_ar").eq("slug",slug).eq("is_active",true).maybeSingle();category=c.data;if(category){const p=await supabase.from("products").select("id,name_ar,description,price_egp,stock_quantity,condition").eq("category_id",category.id).eq("is_active",true).eq("is_demo",false).gt("stock_quantity",0).order("created_at",{ascending:false});products=p.data??[];}}
+ return <main className="wrap"><header className="nav"><Link className="logo" href="/">TECH <span>MARKET</span></Link><Link href="/">الرئيسية</Link></header><section><h1>{category?.name_ar??"القسم غير موجود"}</h1>{products.length===0?<div className="empty">لا توجد منتجات متاحة في هذا القسم حاليًا.</div>:<div className="grid">{products.map(p=><article className="card" key={p.id}><div className="product-art">📦</div><h3>{p.name_ar}</h3><p>{p.description}</p><b className="price">{p.price_egp===null?"السعر بعد التأكيد":p.price_egp.toLocaleString("ar-EG")+" ج.م"}</b><small className="muted">المتاح: {p.stock_quantity}</small><Link className="btn" href={"/product/"+p.id}>تفاصيل المنتج</Link></article>)}</div>}</section></main>;
+}
