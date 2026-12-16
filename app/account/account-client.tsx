@@ -1,0 +1,10 @@
+"use client";
+import {useEffect,useState} from "react";import {getSupabaseBrowserClient} from "@/lib/supabase-browser";
+type Order={id:string;order_number:number;status:string;payment_status:string;subtotal_egp:number;created_at:string};
+export default function AccountClient(){const [orders,setOrders]=useState<Order[]>([]);const [email,setEmail]=useState("");const [loading,setLoading]=useState(true);const [error,setError]=useState("");
+ useEffect(()=>{let live=true;async function load(){try{const s=getSupabaseBrowserClient();const {data:{user}}=await s.auth.getUser();if(!user){if(live)setLoading(false);return;}setEmail(user.email??"");const {data,error}=await s.from("orders").select("id,order_number,status,payment_status,subtotal_egp,created_at").order("created_at",{ascending:false});if(error)throw error;if(live)setOrders(data??[]);}catch(e){if(live)setError(e instanceof Error?e.message:"تعذر تحميل الطلبات.");}finally{if(live)setLoading(false);}}load();return()=>{live=false}},[]);
+ async function logout(){const s=getSupabaseBrowserClient();await s.auth.signOut();window.location.href="/";}
+ if(loading)return <p className="muted">جارٍ تحميل الحساب…</p>;
+ if(!email)return <div className="card"><p>سجّل الدخول لعرض طلباتك.</p><a className="btn" href="/login">تسجيل الدخول</a></div>;
+ return <div className="card"><p>الحساب: {email}</p><button onClick={logout}>تسجيل الخروج</button>{error&&<p role="alert">{error}</p>}<h2>طلباتي</h2>{orders.length===0?<p className="muted">لا توجد طلبات بعد.</p>:orders.map(o=><article key={o.id} style={{padding:12,borderBottom:"1px solid var(--line)"}}><b>طلب #{o.order_number}</b><p className="muted">{new Date(o.created_at).toLocaleString("ar-EG")} · {o.status==="pending"?"قيد المراجعة":o.status} · {o.subtotal_egp.toLocaleString("ar-EG")} ج.م</p><small className="muted">حالة الدفع: {o.payment_status}</small></article>)}</div>;
+}
