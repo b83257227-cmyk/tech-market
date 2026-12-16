@@ -1,0 +1,2 @@
+import PartnerApplicationForm from "./partner-application-form";import Link from "next/link";
+export default function PartnersPage(){return <main className="wrap"><header className="nav"><Link className="logo" href="/">TECH <span>MARKET</span></Link><Link href="/">الرئيسية</Link></header><section style={{maxWidth:720,margin:"25px auto"}}><h1>انضم إلى شركاء Tech Market</h1><p className="muted">قدّم بيانات محلك. سيظل الحساب عميلًا حتى تراجع الإدارة الطلب وتوافق عليه.</p><PartnerApplicationForm/></section></main>}
