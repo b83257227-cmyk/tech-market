@@ -435,6 +435,26 @@ header{top:0}.nav{min-height:76px}.menu-toggle{width:44px;height:44px;border:1px
  .mobile-dock a span{font-size:8px}
 }
 
+
+/* Tech Market signature experience */
+:root{--tm-gold:#efbd86;--tm-cyan:#45d8e8}
+body{background:radial-gradient(ellipse at 8% 12%,#142a3d 0,transparent 34%),radial-gradient(ellipse at 92% 42%,#2a1c16 0,transparent 30%),#080d14}
+.luxury-hero{position:relative;isolation:isolate}.luxury-hero:before{content:"";position:absolute;inset:8px -18px;border:1px solid #e7b27a20;border-radius:34px;pointer-events:none;z-index:-1}
+.hero-copy h1 span{background:linear-gradient(100deg,#f3d5b0,#d99b62 55%,#fff0d9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-proof span{border-color:#e6aa6e35;background:linear-gradient(135deg,#ffffff0d,#ffffff03)}
+.tm-command{display:grid;grid-template-columns:1.1fr 2fr;gap:18px;align-items:center;margin:22px 0 28px;padding:22px;border:1px solid #e6aa6e42;border-radius:22px;background:linear-gradient(115deg,#241a14,#121b25 58%,#102638);box-shadow:0 20px 55px #0005}
+.tm-command h2{margin:4px 0;font-size:23px}.tm-command p{margin:0;color:#c5cbd2;font-size:13px}.tm-command .eyebrow{color:var(--tm-gold);font-size:11px;letter-spacing:1px}
+.tm-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.tm-shortcut{display:flex;min-height:78px;align-items:center;gap:10px;padding:12px;border:1px solid #ffffff18;border-radius:14px;background:#ffffff08;transition:.2s}
+.tm-shortcut:hover{transform:translateY(-3px);border-color:#e6aa6e80;background:#ffffff12}
+.tm-shortcut b{display:block;font-size:13px}.tm-shortcut small{display:block;color:#aebdca;font-size:10px}
+.tm-shortcut i{font-style:normal;font-size:23px;color:#efbd86}
+.tm-story{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.tm-story article{position:relative;overflow:hidden;min-height:155px;padding:17px;border:1px solid #ffffff18;border-radius:17px;background:linear-gradient(145deg,#172433,#0e1721)}
+.tm-story article:after{content:"";position:absolute;width:110px;height:110px;border:1px solid #e6aa6e35;border-radius:50%;left:-34px;bottom:-48px;box-shadow:0 0 0 14px #e6aa6e08,0 0 0 28px #e6aa6e05}
+.tm-story strong{display:block;font-size:16px;color:#f0c18e}.tm-story p{color:#aebdca;font-size:12px;max-width:280px}
+.section-head h2{letter-spacing:-.4px}
+@media(max-width:760px){.tm-command{grid-template-columns:1fr;padding:16px;margin:15px 0 20px}.tm-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.tm-story{grid-template-columns:1fr}.tm-story article{min-height:120px}.luxury-hero:before{inset:4px -6px;border-radius:22px}}
 </style>
 </head>
 <body>
@@ -497,7 +517,7 @@ header{top:0}.nav{min-height:76px}.menu-toggle{width:44px;height:44px;border:1px
 </div>
 </div>
 <div class="notice">شفافية المتجر: العروض المتحركة رسومات توضيحية لشرح فئة المنتج وليست صورًا للقطعة الفعلية. اطلب صور المنتج الحقيقي وتأكد من الموديل والحالة والسعر والضمان من البائع قبل الشراء.</div><div class="value-strip"><div class="value-item"><div class="value-icon">🔎</div><div><b>اختيار أوضح</b><span>تفاصيل تساعدك تقارن</span></div></div><div class="value-item"><div class="value-icon">💬</div><div><b>تأكيد قبل الشراء</b><span>السعر والتوافر عبر واتساب</span></div></div><div class="value-item"><div class="value-icon">📦</div><div><b>استلام مرن</b><span>توصيل أو استلام حسب الاتفاق</span></div></div></div>
-<section class="brand-strip"><div><span>01 / SHOP BY NEED</span><h2>اختار القسم. قارن التفاصيل.</h2></div><a href="./guides.html">اقرأ دليل الشراء ←</a></section>
+<section class="tm-command" aria-label="مركز خدمات Tech Market"><div><div class="eyebrow">TECH MARKET / CUSTOMER & PARTNER HUB</div><h2>مش مجرد متجر… دي منصتك التقنية.</h2><p>من أول اختيار المنتج لحد متابعة الطلب، ومع خدمات خاصة للعملاء والمحلات والموردين والمندوبين.</p></div><div class="tm-shortcuts"><a class="tm-shortcut" href="./track.html"><i>⌖</i><span><b>تتبع طلبك</b><small>الحالة ورقم الشحنة</small></span></a><a class="tm-shortcut" href="./ai-helper.html"><i>✦</i><span><b>المساعد الذكي</b><small>بحث ومساعدة مجانية</small></span></a><a class="tm-shortcut" href="./workspace.html"><i>▣</i><span><b>مساحة حسابك</b><small>خدمات حسب نوع الحساب</small></span></a><a class="tm-shortcut" href="./support.html"><i>◉</i><span><b>مركز الدعم</b><small>طلبات ومتابعة المساعدة</small></span></a><a class="tm-shortcut" href="./seller.html"><i>▤</i><span><b>بوابة الشركاء</b><small>إدارة المنتجات بعد الاعتماد</small></span></a><a class="tm-shortcut" href="./delivery.html"><i>➜</i><span><b>بوابة التوصيل</b><small>مهام المندوب المعتمد</small></span></a></div></section><section class="tm-story"><article><strong>اختيار مبني على التفاصيل</strong><p>قارن الموديل والحالة والسعر والضمان قبل اتخاذ قرار الشراء.</p></article><article><strong>متابعة أوضح بعد الطلب</strong><p>تابع رقم الطلب والشحنة وموعد الوصول المتوقع عند توفر تحديث.</p></article><article><strong>منظومة شركاء متكاملة</strong><p>مساحات منفصلة للمحلات والموردين والتوصيل مع مراجعة الإدارة.</p></article></section><section class="brand-strip"><div><span>01 / SHOP BY NEED</span><h2>اختار القسم. قارن التفاصيل.</h2></div><a href="./guides.html">اقرأ دليل الشراء ←</a></section>
 <section id="categories"><div class="section-head"><h2>تسوّق حسب القسم</h2><span class="muted">اختر القسم لعرض منتجاته</span></div>
 <div class="categories">
 <button class="cat active" data-category="all"><b>🛍️</b>كل المنتجات</button>
