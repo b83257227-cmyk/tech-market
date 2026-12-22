@@ -371,6 +371,28 @@ body.light-mode .card p,body.light-mode .muted{color:#666}
 .ai-assistant{margin:30px 0 18px;padding:22px;border:1px solid #1c6680;border-radius:24px;background:radial-gradient(circle at 90% 0%,#164d69 0,transparent 42%),linear-gradient(145deg,#0d2034,#091522);box-shadow:0 18px 55px #0004}
 .ai-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}.ai-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(140deg,#20d5ee,#287cff);color:#061421;font-size:24px;font-weight:900}.ai-head h2{margin:0;font-size:22px}.ai-assistant p{color:#b8cddd;margin:6px 0 14px}.ai-prompts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.ai-prompt{border:1px solid #28607a;background:#102d43;color:#d8f5ff;border-radius:999px;padding:8px 12px;font-size:12px}.ai-input-row{display:flex;gap:9px}.ai-input-row input{flex:1;min-width:0;background:#071522;border-color:#28516b}.ai-answer{white-space:pre-wrap;background:#071522;border:1px solid #23465e;border-radius:14px;padding:15px;margin-top:13px;min-height:60px;color:#effaff}.ai-answer:empty{display:none}.ai-meta{font-size:12px;color:#91afc3!important;margin-top:10px!important}.ai-supplier-note{border-top:1px solid #24465c;margin-top:15px;padding-top:12px;font-size:13px;color:#b9cddd}.ai-assistant button:disabled{opacity:.6;cursor:wait}
 @media(max-width:600px){.ai-assistant{padding:16px}.ai-input-row{flex-direction:column}.ai-input-row button{width:100%}}
+
+/* Partner onboarding experience */
+.partner-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.partner-intro{position:relative;overflow:hidden;background:radial-gradient(circle at 100% 0,#4a2b19 0,transparent 42%),linear-gradient(145deg,#1a2028,#10141a)}
+.partner-eyebrow{display:inline-block;color:#f0b982;font-size:11px;letter-spacing:1.5px;font-weight:800;margin-bottom:10px}
+.partner-intro h3{font-size:clamp(23px,3vw,32px);line-height:1.5;margin:5px 0 12px}
+.partner-intro>p,.partner-form-panel>p{color:var(--muted);font-size:14px;line-height:2}
+.partner-benefits{display:grid;gap:11px;margin:22px 0}
+.partner-benefits>div{padding:12px 14px;border:1px solid #ffffff16;border-radius:13px;background:#ffffff05}
+.partner-benefits b,.partner-benefits span{display:block}
+.partner-benefits b{color:#f0b982;font-size:14px}
+.partner-benefits span{color:var(--muted);font-size:12px;margin-top:3px}
+.partner-process{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:#d8c6b4;font-size:11px;border-top:1px solid #ffffff18;padding-top:15px}
+.partner-process i{width:18px;height:1px;background:#a56c43}
+.partner-form-panel form{display:grid;gap:5px}
+.partner-form-panel label{margin:8px 0 1px}
+.partner-form-panel input,.partner-form-panel select,.partner-form-panel textarea{width:100%}
+.partner-form-panel textarea{min-height:85px}
+.partner-submit{width:100%;margin-top:13px;min-height:49px}
+.partner-privacy{display:block;line-height:1.8;margin-top:12px;color:var(--muted)}
+@media(max-width:760px){.partner-layout{grid-template-columns:1fr}.partner-intro,.partner-form-panel{padding:17px}}
+@media(prefers-reduced-motion:reduce){.partner-layout *{scroll-behavior:auto;transition:none!important}}
 </style>
 </head>
 <body>
@@ -454,7 +476,36 @@ body.light-mode .card p,body.light-mode .muted{color:#666}
 <div class="toolbar"><input id="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"><select id="sort" aria-label="ترتيب المنتجات"><option value="default">الترتيب الافتراضي</option><option value="name-asc">الاسم: أ إلى ي</option><option value="name-desc">الاسم: ي إلى أ</option><option value="category">حسب القسم</option></select></div>
 <div class="grid" id="productGrid"></div>
 </section>
-<section id="partners"><div class="section-head"><h2>للمحلات وأصحاب الأنشطة</h2><span class="muted">انضم إلى شركاء Tech Market</span></div><div class="panel"><h3>اعرض منتجات محلك بدون اشتراك شهري</h3><p class="muted">أنت تحتفظ ببضاعتك وتحدد أسعارك، ونحن نساعدك في عرض المنتجات واستقبال العملاء. يتم الاتفاق على عمولة واضحة عن كل عملية بيع مكتملة فقط.</p><ul class="muted"><li>لا نطلب منك تسليم مخزون أو دفع مقدم.</li><li>أنت تؤكد توافر المنتج وسعره قبل قبول الطلب.</li><li>نسبة العمولة وطريقة التسليم تُتفقان كتابةً قبل بدء التعاون.</li></ul><a class="btn" href="https://wa.me/201092752793?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%B5%D8%A7%D8%AD%D8%A8%20%D9%85%D8%AD%D9%84%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D8%A5%D9%84%D9%89%20%D8%B4%D8%B1%D9%83%D8%A7%D8%A1%20Tech%20Market.%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D9%88%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%84%D8%A9." target="_blank" rel="noopener">تواصل للانضمام كشريك</a></div></section><section id="cart"><div class="section-head"><h2>سلة المشتريات</h2><button class="secondary" onclick="clearCart()">إفراغ السلة</button></div>
+<section id="partners">
+ <div class="section-head"><h2>للمحلات وأصحاب الأنشطة</h2><span class="muted">انضم إلى شبكة شركاء Tech Market</span></div>
+ <div class="partner-layout">
+  <div class="panel partner-intro">
+   <span class="partner-eyebrow">PARTNER WITH US / EGYPT</span>
+   <h3>خلّي منتجات محلك توصل لعملاء أكتر.</h3>
+   <p>Tech Market يساعد العملاء يكتشفوا المنتجات ويتواصلوا مع المحلات. المحل الشريك يحتفظ بالمخزون، ويؤكد السعر والتوافر والتفاصيل قبل أي اتفاق مع العميل.</p>
+   <div class="partner-benefits">
+    <div><b>بدون اشتراك شهري</b><span>نظام التعاون والعمولة يتم الاتفاق عليه مسبقًا وبوضوح.</span></div>
+    <div><b>أنت المتحكم في منتجاتك</b><span>تحدد الأصناف والأسعار والتوافر وتحدّثها عند الحاجة.</span></div>
+    <div><b>تواصل مباشر ومنظم</b><span>نستقبل بيانات اهتمامك ونكمل مناقشة التفاصيل معك.</span></div>
+   </div>
+   <div class="partner-process"><span>01 · بيانات المحل</span><i></i><span>02 · مراجعة وتواصل</span><i></i><span>03 · اتفاق مكتوب</span></div>
+  </div>
+  <div class="panel partner-form-panel">
+   <h3>طلب الانضمام كشريك</h3>
+   <p class="muted">املأ البيانات الأساسية، وسيفتح واتساب برسالة جاهزة لإرسالها إلى فريق Tech Market.</p>
+   <form id="partnerForm">
+    <label for="partnerShop">اسم المحل أو النشاط</label><input id="partnerShop" required maxlength="90" placeholder="مثال: اسم محل الإلكترونيات">
+    <label for="partnerContact">اسم الشخص المسؤول</label><input id="partnerContact" required maxlength="60" placeholder="الاسم">
+    <label for="partnerPhone">رقم التواصل</label><input id="partnerPhone" required inputmode="tel" maxlength="24" placeholder="رقم الهاتف أو واتساب">
+    <label for="partnerArea">المحافظة والمنطقة</label><input id="partnerArea" required maxlength="100" placeholder="مثال: البدرشين – الجيزة">
+    <label for="partnerCategory">نوع المنتجات</label><select id="partnerCategory" required><option value="">اختر القسم الأقرب لنشاطك</option><option>إكسسوارات موبايل</option><option>سماعات وصوتيات</option><option>شواحن وكابلات وباور بانك</option><option>هواتف وأجهزة إلكترونية</option><option>أكثر من قسم</option><option>أخرى</option></select>
+    <label for="partnerNotes">تفاصيل إضافية (اختياري)</label><textarea id="partnerNotes" maxlength="450" placeholder="اذكر المنتجات المتوفرة أو أي تفاصيل تحب توضحها."></textarea>
+    <button type="submit" class="partner-submit">إرسال طلب الانضمام عبر واتساب ←</button>
+   </form>
+   <small class="partner-privacy">لن تُحفظ البيانات في الموقع؛ تُدرج في رسالة واتساب بعد ضغط زر الإرسال. لا ترسل بيانات بنكية أو كلمات مرور.</small>
+  </div>
+ </div>
+</section><section id="cart"><div class="section-head"><h2>سلة المشتريات</h2><button class="secondary" onclick="clearCart()">إفراغ السلة</button></div>
 <div class="panel"><div id="cartItems" class="muted">السلة فارغة حاليًا.</div><div id="cartTotal" class="total" hidden><span>الإجمالي</span><span id="totalValue">بعد تأكيد المحل</span></div><p><small>لا يوجد سعر نهائي أو التزام بالشراء في هذه المرحلة. البائع سيؤكد السعر والتوافر أولًا.</small></p></div></section>
 <section id="order"><div class="section-head"><h2>طلب تأكيد المنتجات</h2><span class="muted">استفسار غير ملزم بالشراء</span></div>
 <div class="columns"><div class="panel"><form id="orderForm">
@@ -681,5 +732,20 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
 
 window.addEventListener("appinstalled",()=>{installButton.hidden=true;});
 
+
+const partnerForm=document.getElementById("partnerForm");
+partnerForm?.addEventListener("submit",e=>{
+ e.preventDefault();
+ const shop=document.getElementById("partnerShop").value.trim();
+ const contact=document.getElementById("partnerContact").value.trim();
+ const phone=document.getElementById("partnerPhone").value.trim();
+ const area=document.getElementById("partnerArea").value.trim();
+ const category=document.getElementById("partnerCategory").value;
+ const notes=document.getElementById("partnerNotes").value.trim();
+ if(!shop||!contact||!phone||!area||!category){alert("راجع البيانات المطلوبة قبل الإرسال.");return;}
+ if(phone.replace(/[^0-9+]/g,"").length<8){alert("اكتب رقم تواصل صحيحًا.");return;}
+ const message="طلب انضمام شريك جديد إلى Tech Market\\nاسم المحل: "+shop+"\\nالشخص المسؤول: "+contact+"\\nرقم التواصل: "+phone+"\\nالمنطقة: "+area+"\\nنوع المنتجات: "+category+"\\nتفاصيل إضافية: "+(notes||"لا يوجد") + "\\n\\nيرجى التواصل لمناقشة طريقة التعاون والعمولة وشروط عرض المنتجات كتابةً.";
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
+});
 </script>
 </body></html>
