@@ -529,7 +529,7 @@ header{top:0}.nav{min-height:76px}.menu-toggle{width:44px;height:44px;border:1px
   </div>
   <div class="panel partner-form-panel">
    <h3>طلب الانضمام كشريك</h3>
-   <p class="muted">املأ البيانات الأساسية، وسيفتح واتساب برسالة جاهزة لإرسالها إلى فريق Tech Market.</p>
+   <p class="muted">املأ البيانات الأساسية بعد تسجيل الدخول. سنحفظ طلبك في لوحة الإدارة، ثم نفتح واتساب لاستكمال التواصل.</p>
    <form id="partnerForm">
     <label for="partnerShop">اسم المحل أو النشاط</label><input id="partnerShop" required maxlength="90" placeholder="مثال: اسم محل الإلكترونيات">
     <label for="partnerContact">اسم الشخص المسؤول</label><input id="partnerContact" required maxlength="60" placeholder="الاسم">
@@ -539,7 +539,7 @@ header{top:0}.nav{min-height:76px}.menu-toggle{width:44px;height:44px;border:1px
     <label for="partnerNotes">تفاصيل إضافية (اختياري)</label><textarea id="partnerNotes" maxlength="450" placeholder="اذكر المنتجات المتوفرة أو أي تفاصيل تحب توضحها."></textarea>
     <button type="submit" class="partner-submit">إرسال طلب الانضمام عبر واتساب ←</button>
    </form>
-   <small class="partner-privacy">لن تُحفظ البيانات في الموقع؛ تُدرج في رسالة واتساب بعد ضغط زر الإرسال. لا ترسل بيانات بنكية أو كلمات مرور.</small>
+   <small class="partner-privacy">يتطلب إرسال الطلب حسابًا مسجلًا. سيظهر الطلب في لوحة إدارة Tech Market للمراجعة. لا ترسل بيانات بنكية أو كلمات مرور.</small>
   </div>
  </div>
 </section><section id="cart"><div class="section-head"><h2>سلة المشتريات</h2><button class="secondary" onclick="clearCart()">إفراغ السلة</button></div>
@@ -788,7 +788,7 @@ window.addEventListener("appinstalled",()=>{installButton.hidden=true;});
 
 
 const partnerForm=document.getElementById("partnerForm");
-partnerForm?.addEventListener("submit",e=>{
+partnerForm?.addEventListener("submit",async e=>{
  e.preventDefault();
  const shop=document.getElementById("partnerShop").value.trim();
  const contact=document.getElementById("partnerContact").value.trim();
@@ -796,9 +796,17 @@ partnerForm?.addEventListener("submit",e=>{
  const area=document.getElementById("partnerArea").value.trim();
  const category=document.getElementById("partnerCategory").value;
  const notes=document.getElementById("partnerNotes").value.trim();
+ const button=partnerForm.querySelector('button[type="submit"]');
  if(!shop||!contact||!phone||!area||!category){alert("راجع البيانات المطلوبة قبل الإرسال.");return;}
  if(phone.replace(/[^0-9+]/g,"").length<8){alert("اكتب رقم تواصل صحيحًا.");return;}
- const message="طلب انضمام شريك جديد إلى Tech Market\nاسم المحل: "+shop+"\nالشخص المسؤول: "+contact+"\nرقم التواصل: "+phone+"\nالمنطقة: "+area+"\nنوع المنتجات: "+category+"\nتفاصيل إضافية: "+(notes||"لا يوجد") + "\n\nيرجى التواصل لمناقشة طريقة التعاون والعمولة وشروط عرض المنتجات كتابةً.";
+ const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+ if(authError||!user){alert("سجّل الدخول أو أنشئ حسابًا أولًا، ثم ارجع لإرسال طلب الشراكة.");location.href="./account.html?next=partner";return;}
+ button.disabled=true;const oldLabel=button.textContent;button.textContent="جارٍ حفظ طلب الشراكة...";
+ const {error}=await supabaseClient.from("partner_applications").insert({user_id:user.id,business_name:shop,contact_phone:phone,city:area,activity_description:"المسؤول: "+contact+"\nنوع المنتجات: "+category+"\nتفاصيل: "+(notes||"لا يوجد")});
+ button.disabled=false;button.textContent=oldLabel;
+ if(error){alert(error.code==="23505"?"لديك طلب شراكة مسجل بالفعل. تواصل معنا لتحديث بياناته.":"تعذر حفظ الطلب: "+error.message);return;}
+ const message="طلب انضمام شريك جديد إلى Tech Market\nاسم المحل: "+shop+"\nالشخص المسؤول: "+contact+"\nرقم التواصل: "+phone+"\nالمنطقة: "+area+"\nنوع المنتجات: "+category+"\nتفاصيل إضافية: "+(notes||"لا يوجد")+"\n\nتم تسجيل الطلب على الموقع، ونرجو التواصل لمناقشة طريقة التعاون والعمولة وشروط عرض المنتجات كتابةً.";
+ alert("تم حفظ طلب الشراكة في الموقع. سيتم فتح واتساب لاستكمال التواصل.");
  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
 });
 </script>
