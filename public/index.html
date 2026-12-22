@@ -418,6 +418,23 @@ header{top:0}.nav{min-height:76px}.menu-toggle{width:44px;height:44px;border:1px
 .detail-info-grid>div{padding:11px;border:1px solid #ffffff17;border-radius:11px;background:#0e141b;min-width:0}
 .detail-info-grid small,.detail-info-grid b{display:block}.detail-info-grid small{color:#e6aa72;font-size:11px}.detail-info-grid b{font-size:13px;overflow-wrap:anywhere}
 @media(max-width:480px){.detail-info-grid{grid-template-columns:1fr 1fr}.detail-info-grid>div{padding:9px}.detail-info-grid b{font-size:12px}}
+
+/* Mobile navigation final spacing */
+@media(max-width:760px){
+ .mobile-dock{grid-template-columns:repeat(6,minmax(0,1fr));padding-left:5px;padding-right:5px}
+ .mobile-dock a{min-width:0;font-size:18px}
+ .mobile-dock a span{font-size:9px;white-space:nowrap}
+ .whatsapp-float{display:none!important}
+ .nav .logo{white-space:nowrap;font-size:20px;letter-spacing:.25px;flex:0 0 auto}
+ .nav .nav-actions{min-width:0;gap:5px}
+ .nav .nav-actions .btn{white-space:nowrap}
+}
+@media(max-width:390px){
+ .nav .logo{font-size:17px}
+ .nav .nav-actions .btn{padding:8px 9px;font-size:11px}
+ .mobile-dock a span{font-size:8px}
+}
+
 </style>
 </head>
 <body>
@@ -552,7 +569,7 @@ header{top:0}.nav{min-height:76px}.menu-toggle{width:44px;height:44px;border:1px
 <button type="submit" style="width:100%;margin-top:14px">إرسال الطلب عبر واتساب</button></form></div>
 <div class="panel" id="about"><h3>عن Tech Market</h3><p class="muted">منصة تربط العملاء بالمحلات المحلية. نعرض المنتجات ونسهّل الطلب، بينما يحتفظ المحل بالمخزون ويجهز المنتج.</p><h3>كيف يعمل المتجر؟</h3><ul class="muted"><li>البائع يؤكد السعر والتوافر وحالة المنتج.</li><li>نستقبل استفسارك ونراجع تفاصيل المنتج مع البائع.</li><li>نؤكد السعر والتوصيل قبل موافقتك.</li><li>لا نطلب شراء مخزون مقدمًا.</li></ul><h3>سياسة الطلب</h3><ul class="muted"><li>نتأكد من الموديل والمواصفات قبل التأكيد.</li><li>نراجع السعر النهائي والتوافر.</li><li>نوضح تكلفة التوصيل وموعده.</li><li>نوضح سياسة الاستبدال والضمان كتابةً.</li><li>لا يُعتبر الاستفسار طلب شراء مؤكدًا إلا بعد موافقتك على السعر النهائي.</li></ul><p class="muted">طرق الدفع المتاحة للاختيار: الدفع عند الاستلام، فودافون كاش، وإنستا باي. التحويل الإلكتروني لا يتم إلا بعد تأكيد السعر النهائي وبيانات الدفع الرسمية مع المتجر. لا تحوّل أي مبلغ قبل استلام تأكيد الطلب.</p></div></div></section>
 </main>
-<nav class="mobile-dock" aria-label="اختصارات المتجر"><a href="#">⌂<span>الرئيسية</span></a><a href="#categories">▦<span>الأقسام</span></a><a href="#products">⌕<span>المنتجات</span></a><a href="#cart">🛒<span>السلة</span></a><a href="#partners">♧<span>الشركاء</span></a></nav>
+<nav class="mobile-dock" aria-label="اختصارات المتجر"><a href="#">⌂<span>الرئيسية</span></a><a href="#categories">▦<span>الأقسام</span></a><a href="#products">⌕<span>المنتجات</span></a><a href="#cart">🛒<span>السلة</span></a><a href="#partners">♧<span>الشركاء</span></a><a href="https://wa.me/201092752793" target="_blank" rel="noopener">◉<span>واتساب</span></a></nav>
 <footer><div class="wrap"><div>© <span id="year"></span> Tech Market — تقنيّاتك اليومية، ببساطة</div><div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px"><a href="./about.html">من نحن</a><a href="./guides.html">أدلة الشراء</a><a href="./authenticity.html">فحص الأصالة</a><a href="./shipping.html">الشحن والاستلام</a><a href="./returns.html">الاستبدال والضمان</a><a href="./references.html">المصادر والمراجع</a><a href="./faq.html">الأسئلة الشائعة</a><a href="./privacy.html">الخصوصية</a><a href="./terms.html">الشروط</a><a href="./contact.html">اتصل بنا</a></div><p>الأسعار والتوافر يؤكدهما البائع قبل إتمام أي طلب. الصور المرجعية لا تعني توافر المنتج أو أصالته. تحقق من البائع قبل الشراء.</p></div></footer>
 <a class="whatsapp-float" href="https://wa.me/201092752793" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">◉<span>واتساب</span></a>
 
