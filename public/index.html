@@ -407,13 +407,16 @@ header{top:0}.nav{min-height:76px}.menu-toggle{width:44px;height:44px;border:1px
 }
 @media(max-width:480px){.announcement-bar a{font-size:10px}.announcement-bar span{display:none}.nav-actions .btn{padding:9px 12px;font-size:12px}.menu-toggle{width:40px;height:40px}}
 
+
+/* WhatsApp floating control: keep clear of the mobile navigation dock */
+@media(max-width:760px){.whatsapp-float{bottom:calc(82px + env(safe-area-inset-bottom))!important;left:14px!important;z-index:29!important}.whatsapp-float span{left:64px;bottom:8px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
 <a class="logo" href="#">TECH <span>MARKET</span></a>
-<div class="nav-actions"><button id="installApp" class="secondary" type="button" hidden>تنزيل التطبيق</button><a class="btn secondary" href="#cart">السلة <span id="cartCount">0</span></a></div>
+<div class="nav-actions"><button id="installApp" class="secondary" type="button" hidden>تنزيل التطبيق</button><a class="btn secondary" href="./account.html">حسابي</a><a class="btn secondary" href="#cart">السلة <span id="cartCount">0</span></a></div>
 </div></header>
 <div class="announcement-bar"><div class="wrap"><span>TECH MARKET</span><b>اختيارات تقنية وإكسسوارات في مكان واحد</b><a href="#products">ابدأ التسوق ←</a></div></div>
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
