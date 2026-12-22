@@ -760,12 +760,56 @@ function updatePaymentInfo(){
  paymentInfo.textContent=info[paymentMethod.value]||info.cod;
 }
 paymentMethod.addEventListener("change",updatePaymentInfo);updatePaymentInfo();
-document.getElementById("orderForm").addEventListener("submit",e=>{
- e.preventDefault();const selectedEntries=Object.entries(cart).filter(([id,q])=>products.some(p=>p.id===id)&&q>0);if(!selectedEntries.length){alert("أضف منتجًا واحدًا على الأقل إلى قائمة الاستفسار أولًا.");document.getElementById("products").scrollIntoView({behavior:"smooth"});return;}const rawPhone=document.getElementById("phone").value.replace(/[\s()-]/g,"");if(!/^(?:\+?20|0)?1[0125][0-9]{8}$/.test(rawPhone)){alert("اكتب رقم هاتف مصري صحيحًا للتواصل.");return;}if(document.getElementById("deliveryMode").value==="pickup"&&!document.getElementById("shippingCenter").value){alert("اختر مركز الشحن أولًا.");return;}const items=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?p.name+" × "+q:""}).filter(Boolean).join("\n")||"لم يتم اختيار منتج من السلة";
- const total=0;
- const mode=document.getElementById("deliveryMode").value;const chosen=shippingCenters.find(x=>x.id===document.getElementById("shippingCenter").value);const pickupText=mode==="pickup"?(chosen?"استلام من مركز: "+chosen.name+"\nالعنوان: "+chosen.address+"\nالهاتف: "+chosen.phone:"لم يتم اختيار مركز شحن"):"توصيل إلى عنوان العميل: "+document.getElementById("area").value;
- const paymentLabels={cod:"الدفع عند الاستلام",vodafone:"فودافون كاش (بعد تأكيد بيانات المحفظة)",instapay:"إنستا باي (بعد تأكيد عنوان الدفع)"};const paymentText=paymentLabels[paymentMethod.value]||paymentLabels.cod;const msg="طلب جديد من موقع Tech Market\nالاسم: "+document.getElementById("customer").value+"\nالهاتف: "+document.getElementById("phone").value+"\nمنطقة التوصيل: "+document.getElementById("area").value+"\nطريقة الدفع: "+paymentText+"\nطريقة الاستلام: "+pickupText+"\nالمنتجات:\n"+items+"\nالسعر النهائي: يُؤكده المحل قبل الشراء\nملاحظات: "+document.getElementById("notes").value+"\n\nهذا استفسار غير ملزم. يرجى تأكيد السعر والتوافر والتوصيل وسياسة الاستبدال قبل موافقة العميل على الشراء.";
- window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
+document.getElementById("orderForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const selectedEntries=Object.entries(cart).filter(([id,q])=>products.some(p=>p.id===id)&&q>0);
+ if(!selectedEntries.length){alert("أضف منتجًا واحدًا على الأقل إلى السلة أولًا.");document.getElementById("products").scrollIntoView({behavior:"smooth"});return;}
+ const rawPhone=document.getElementById("phone").value.replace(/[\\s()-]/g,"");
+ if(!/^(?:\\+?20|0)?1[0125][0-9]{8}$/.test(rawPhone)){alert("اكتب رقم هاتف مصري صحيحًا للتواصل.");return;}
+ const mode=document.getElementById("deliveryMode").value;
+ const chosen=shippingCenters.find(x=>x.id===document.getElementById("shippingCenter").value);
+ if(mode==="pickup"&&!chosen){alert("اختر مركز الشحن أولًا.");return;}
+ const selectedProducts=selectedEntries.map(([id,q])=>({product:products.find(p=>p.id===id),quantity:q}));
+ const liveItems=selectedProducts.filter(x=>x.product.isLive);
+ const demoItems=selectedProducts.filter(x=>!x.product.isLive);
+ if(liveItems.length&&demoItems.length){alert("افصل المنتجات المنشورة عن المنتجات الاسترشادية في طلبين منفصلين.");return;}
+ const customer=document.getElementById("customer").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const area=document.getElementById("area").value.trim();
+ const paymentMethodValue=paymentMethod.value;
+ const paymentMap={cod:"cash_on_delivery",vodafone:"vodafone_cash",instapay:"instapay"};
+ const paymentLabels={cod:"الدفع عند الاستلام",vodafone:"فودافون كاش (بعد تأكيد بيانات المحفظة)",instapay:"إنستا باي (بعد تأكيد عنوان الدفع)"};
+ const notes=document.getElementById("notes").value.trim();
+ const button=e.currentTarget.querySelector('button[type="submit"]');
+ const oldLabel=button.textContent;
+ button.disabled=true;
+ button.textContent="جارٍ تجهيز الطلب...";
+ try{
+  if(liveItems.length){
+   const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+   if(authError||!user){alert("لإتمام طلب المنتجات المنشورة وحفظه في حسابك، سجّل الدخول أولًا.");location.href="./account.html?next=checkout";return;}
+   const orderAddress=mode==="pickup"?"استلام من مركز: "+chosen.name+" — "+chosen.address+" — "+chosen.phone:area;
+   const payload=liveItems.map(x=>({product_id:x.product.id,quantity:x.quantity}));
+   const {data,error}=await supabaseClient.rpc("create_store_order",{
+    p_items:payload,p_customer_name:customer,p_phone:phone,p_address:orderAddress,
+    p_payment_method:paymentMap[paymentMethodValue]||"cash_on_delivery",
+    p_shipping_center_id:null,p_notes:notes||null
+   });
+   if(error)throw error;
+   const order=Array.isArray(data)?data[0]:data;
+   if(!order||!order.order_number)throw new Error("تم إرسال الطلب لكن لم يصل رقم تأكيد. تواصل مع خدمة العملاء قبل إعادة المحاولة.");
+   const message="تم تسجيل طلب جديد في Tech Market\\nرقم الطلب: #"+order.order_number+"\\nالاسم: "+customer+"\\nالهاتف: "+phone+"\\nالإجمالي: "+Number(order.subtotal_egp).toLocaleString("ar-EG")+" ج.م (قبل الشحن إن وجد)\\nطريقة الدفع: "+(paymentLabels[paymentMethodValue]||paymentLabels.cod)+"\\nيرجى التواصل لتأكيد تفاصيل الاستلام.";
+   window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
+   alert("تم حفظ طلبك في الموقع. رقم الطلب: #"+order.order_number);
+   clearCart();
+   return;
+  }
+  const items=selectedProducts.map(x=>x.product.name+" × "+x.quantity).join("\\n");
+  const pickupText=mode==="pickup"?"استلام من مركز: "+chosen.name+"\\nالعنوان: "+chosen.address+"\\nالهاتف: "+chosen.phone:"توصيل إلى عنوان العميل: "+area;
+  const msg="استفسار عن منتجات استرشادية من Tech Market\\nالاسم: "+customer+"\\nالهاتف: "+phone+"\\nطريقة الدفع المفضلة: "+(paymentLabels[paymentMethodValue]||paymentLabels.cod)+"\\nطريقة الاستلام: "+pickupText+"\\nالمنتجات:\\n"+items+"\\nالسعر والتوافر يحتاجان إلى تأكيد المحل.\\nملاحظات: "+notes+"\\nهذا استفسار غير ملزم بالشراء.";
+  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank","noopener");
+ }catch(error){alert("تعذر تسجيل الطلب: "+(error.message||"حاول مرة أخرى أو تواصل مع خدمة العملاء."));}
+ finally{button.disabled=false;button.textContent=oldLabel;}
 });
 
 document.getElementById("year").textContent=new Date().getFullYear();renderShippingCenters();renderProducts();renderCart();loadLiveCatalog();
