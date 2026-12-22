@@ -709,7 +709,9 @@ async function loadLiveCatalog(){
    features:[p.brand?"العلامة التجارية: "+p.brand:"",p.model?"الموديل: "+p.model:"",p.condition==="used"?"الحالة: مستعمل":p.condition==="refurbished"?"الحالة: مجدد":"الحالة: جديد",p.warranty_text?"الضمان: "+p.warranty_text:""].filter(Boolean),
    condition:p.condition,model:p.model,warranty:p.warranty_text,price:p.price_egp,stock:p.stock_quantity,isLive:true
   }));
-  const notice=document.getElementById("liveCatalogNotice");if(notice)notice.hidden=false;
+  const hasAvailableStock=data.some(p=>Number(p.stock_quantity||0)>0&&Number(p.price_egp)>0);
+  const notice=document.getElementById("liveCatalogNotice");
+  if(notice){notice.hidden=hasAvailableStock;if(!hasAvailableStock)notice.textContent="توجد منتجات مسجلة، لكن لا توجد كميات متاحة بسعر مؤكد حاليًا. المنتجات أدناه غير قابلة للشراء حتى تحديث المخزون والسعر.";}
   renderProducts();
  } catch(error) { const notice=document.getElementById("liveCatalogNotice");if(notice){notice.hidden=false;notice.textContent="تعذر تحديث كتالوج المنتجات الفعلية الآن. المعروض أدناه استرشادي فقط، ولا يؤكد السعر أو المخزون.";}console.warn("تعذر تحميل المنتجات المنشورة:",error); }
 }
