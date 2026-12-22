@@ -410,6 +410,14 @@ header{top:0}.nav{min-height:76px}.menu-toggle{width:44px;height:44px;border:1px
 
 /* WhatsApp floating control: keep clear of the mobile navigation dock */
 @media(max-width:760px){.whatsapp-float{bottom:calc(82px + env(safe-area-inset-bottom))!important;left:14px!important;z-index:29!important}.whatsapp-float span{left:64px;bottom:8px}}
+
+/* Marketplace-style product detail hierarchy */
+.detail-buy-panel{padding:15px;margin:14px 0;border:1px solid #765238;border-radius:15px;background:linear-gradient(135deg,#2a1b12,#151a20)}
+.detail-price-label{font-size:12px;color:#e6aa72}.detail-buy-panel strong{display:block;font-size:22px;color:#f4c18e;margin:2px 0}.detail-buy-panel p{font-size:12px;margin:4px 0 0;color:#c9c0b7}
+.detail-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.detail-info-grid>div{padding:11px;border:1px solid #ffffff17;border-radius:11px;background:#0e141b;min-width:0}
+.detail-info-grid small,.detail-info-grid b{display:block}.detail-info-grid small{color:#e6aa72;font-size:11px}.detail-info-grid b{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:480px){.detail-info-grid{grid-template-columns:1fr 1fr}.detail-info-grid>div{padding:9px}.detail-info-grid b{font-size:12px}}
 </style>
 </head>
 <body>
@@ -670,7 +678,23 @@ function showDetails(id){
  const p=products.find(x=>x.id===id);if(!p)return;
  document.getElementById("modalTitle").textContent=p.name;
  const features=p.features||["المواصفات الدقيقة والموديل واللون يراجعها المحل قبل تأكيد الطلب."];
- document.getElementById("modalBody").innerHTML=productPhoto(p,"modal-photo-frame")+'<p>'+escapeHtml(p.description)+'</p><h3>تفاصيل ومواصفات المنتج</h3><ul>'+features.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul><div class="notice">الصورة مرجعية للموديل وليست تأكيدًا أن القطعة المعروضة هي نفس قطعة البائع. في المنتجات المستعملة، اطلب صورًا حديثة للقطعة الفعلية وحالتها قبل الشراء.</div>'+(p.imageSource?'<p><a href="'+escapeHtml(p.imageSource)+'" target="_blank" rel="noopener">مرجع الموديل ↗</a></p>':"")+'<p><a href="./references.html">راجع مصادر وإرشادات Tech Market</a></p>';
+ const infoRows=[
+  ["القسم",categoryLabel(p.category)],
+  ["حالة المنتج",p.condition==="used"?"مستعمل":p.condition==="refurbished"?"مجدد":p.condition==="new"?"جديد":"يؤكدها البائع"],
+  ["السعر","يؤكده البائع قبل الشراء"],
+  ["التوافر","يتم تأكيد المخزون قبل الطلب"],
+  ["الموديل والتوافق",p.model||"يُراجع حسب موديل جهازك"],
+  ["الضمان",p.warranty||"تُوضح مدته وشروطه قبل تأكيد الطلب"],
+  ["التوصيل","تُحدد التكلفة والمدة حسب المنطقة"]
+ ];
+ document.getElementById("modalBody").innerHTML=productPhoto(p,"modal-photo-frame")+
+  '<div class="detail-buy-panel"><div class="detail-price-label">السعر النهائي</div><strong>يُؤكد قبل الشراء</strong><p>لن يتم تحصيل أي مبلغ من خلال هذه الصفحة. اطلب تأكيد السعر والتوافر أولًا.</p></div>'+
+  '<h3>وصف المنتج</h3><p>'+escapeHtml(p.description)+'</p>'+
+  '<h3>المواصفات والتفاصيل</h3><ul>'+features.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul>'+
+  '<div class="detail-info-grid">'+infoRows.map(([k,v])=>'<div><small>'+escapeHtml(k)+'</small><b>'+escapeHtml(v)+'</b></div>').join("")+'</div>'+
+  '<div class="notice">قبل إتمام الشراء: طابق موديل جهازك، واطلب صورًا حديثة للقطعة الفعلية، وتأكد من حالة المنتج والضمان وسياسة الاستبدال مع البائع.</div>'+
+  (p.imageSource?'<p><a href="'+escapeHtml(p.imageSource)+'" target="_blank" rel="noopener">مرجع الموديل ↗</a></p>':"")+
+  '<p><a href="./guides.html">دليل الشراء وفحص المنتجات</a></p>';
  document.getElementById("modalAdd").onclick=()=>{addToCart(id);closeDetails()};
  document.getElementById("productModal").hidden=false;
 }
