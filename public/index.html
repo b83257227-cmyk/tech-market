@@ -503,6 +503,7 @@ footer{background:#040710;border-color:#ffffff1a}
  <div class="drawer-label">القائمة الرئيسية</div>
  <div class="drawer-links">
   <a href="#products"><span class="drawer-icon">▦</span>كل المنتجات</a>
+  <a id="siteMirrorLink" href="https://tech-markets.pages.dev/" rel="noopener"><span class="drawer-icon">⇄</span>فتح النسخة الأخرى من Tech Market</a>
 
   <a href="#categories"><span class="drawer-icon">▤</span>أقسام المتجر</a>
   <a href="#cart"><span class="drawer-icon">🛒</span>سلة الاستفسارات</a>
@@ -897,6 +898,7 @@ document.querySelectorAll(".side-drawer a").forEach(a=>a.addEventListener("click
 document.getElementById("themeToggle").addEventListener("click",()=>{document.body.classList.toggle("light-mode");});
 document.getElementById("installFromMenu").addEventListener("click",()=>{closeMenu();siteActionsMenu.hidden=false;installButton.setAttribute("aria-expanded","true");installButton.scrollIntoView({behavior:"smooth",block:"nearest"});});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
+const mirrorLink=document.getElementById("siteMirrorLink");if(mirrorLink){const host=location.hostname;const alternate=host==="tech-markets.pages.dev"?"tech-market-c2f.pages.dev":"tech-markets.pages.dev";mirrorLink.href="https://"+alternate+"/";mirrorLink.title="الانتقال إلى النسخة الأخرى من Tech Market";}
 
 window.addEventListener("appinstalled",()=>{installPrompt=null;installSiteAction.textContent="تم تثبيت الموقع على الهاتف";});
 
