@@ -744,7 +744,7 @@ partnerForm?.addEventListener("submit",e=>{
  const notes=document.getElementById("partnerNotes").value.trim();
  if(!shop||!contact||!phone||!area||!category){alert("راجع البيانات المطلوبة قبل الإرسال.");return;}
  if(phone.replace(/[^0-9+]/g,"").length<8){alert("اكتب رقم تواصل صحيحًا.");return;}
- const message="طلب انضمام شريك جديد إلى Tech Market\\nاسم المحل: "+shop+"\\nالشخص المسؤول: "+contact+"\\nرقم التواصل: "+phone+"\\nالمنطقة: "+area+"\\nنوع المنتجات: "+category+"\\nتفاصيل إضافية: "+(notes||"لا يوجد") + "\\n\\nيرجى التواصل لمناقشة طريقة التعاون والعمولة وشروط عرض المنتجات كتابةً.";
+ const message="طلب انضمام شريك جديد إلى Tech Market\nاسم المحل: "+shop+"\nالشخص المسؤول: "+contact+"\nرقم التواصل: "+phone+"\nالمنطقة: "+area+"\nنوع المنتجات: "+category+"\nتفاصيل إضافية: "+(notes||"لا يوجد") + "\n\nيرجى التواصل لمناقشة طريقة التعاون والعمولة وشروط عرض المنتجات كتابةً.";
  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
 });
 </script>
