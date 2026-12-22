@@ -534,6 +534,7 @@ body{background:radial-gradient(ellipse at 8% 12%,#142a3d 0,transparent 34%),rad
 <button class="cat" data-category="other"><b>✨</b>إكسسوارات أخرى</button>
 </div></section>
 <section id="products"><div class="section-head"><h2>كتالوج المنتجات والإكسسوارات</h2><span class="muted" id="productCount">10 منتجات</span></div>
+<div class="notice" id="liveCatalogNotice" role="status">الكتالوج الحالي استرشادي لعرض الفئات والمواصفات. لا توجد منتجات فعلية منشورة ومخزونها مؤكد في قاعدة بيانات المتجر حتى الآن؛ السعر والتوافر يُؤكدان مع البائع قبل أي شراء.</div>
 <div class="toolbar"><input id="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"><select id="sort" aria-label="ترتيب المنتجات"><option value="default">الترتيب الافتراضي</option><option value="name-asc">الاسم: أ إلى ي</option><option value="name-desc">الاسم: ي إلى أ</option><option value="category">حسب القسم</option></select></div>
 <div class="grid" id="productGrid"></div>
 </section>
@@ -700,7 +701,7 @@ async function loadLiveCatalog(){
  try {
   const {data,error}=await supabaseClient.from("products").select("id,name_ar,description,brand,model,condition,price_egp,stock_quantity,image_urls,warranty_text,categories(slug)").eq("is_active",true).eq("is_demo",false).order("created_at",{ascending:false});
   if(error) throw error;
-  if(!Array.isArray(data)||!data.length) return;
+  if(!Array.isArray(data)||!data.length){const notice=document.getElementById("liveCatalogNotice");if(notice)notice.hidden=false;renderProducts();return;}
   products=data.map(p=>({
    id:p.id,name:p.name_ar,category:(p.categories&&p.categories.slug)||"other",icon:"📦",
    image:Array.isArray(p.image_urls)?(p.image_urls[0]||""):"",
@@ -708,8 +709,9 @@ async function loadLiveCatalog(){
    features:[p.brand?"العلامة التجارية: "+p.brand:"",p.model?"الموديل: "+p.model:"",p.condition==="used"?"الحالة: مستعمل":p.condition==="refurbished"?"الحالة: مجدد":"الحالة: جديد",p.warranty_text?"الضمان: "+p.warranty_text:""].filter(Boolean),
    condition:p.condition,model:p.model,warranty:p.warranty_text,price:p.price_egp,stock:p.stock_quantity,isLive:true
   }));
+  const notice=document.getElementById("liveCatalogNotice");if(notice)notice.hidden=false;
   renderProducts();
- } catch(error) { console.warn("تعذر تحميل المنتجات المنشورة:",error); }
+ } catch(error) { const notice=document.getElementById("liveCatalogNotice");if(notice){notice.hidden=false;notice.textContent="تعذر تحديث كتالوج المنتجات الفعلية الآن. المعروض أدناه استرشادي فقط، ولا يؤكد السعر أو المخزون.";}console.warn("تعذر تحميل المنتجات المنشورة:",error); }
 }
 
 function categoryLabel(category){return ({"airpods-new":"AirPods جديدة","airpods-used":"AirPods مستعملة","cables":"كابلات","cases-iphone":"جرابات iPhone","cases-samsung":"جرابات Samsung","cases-xiaomi":"جرابات Xiaomi","cases-other":"جرابات ماركات أخرى","powerbank":"باور بانك","other":"إكسسوارات متنوعة"})[category]||"إكسسوارات"}
@@ -731,11 +733,13 @@ function renderProducts(){
  grid.innerHTML=list.map(p=>{
   const photo=productPhoto(p);
   const specs=(p.features||[]).slice(0,2).map(x=>'<span>'+escapeHtml(x)+'</span>').join("");
+  const unavailable=p.isLive&&Number(p.stock||0)<=0;
+  const availability=p.isLive?(unavailable?"غير متوفر حاليًا":"متاح بالمخزون المسجل"):"استرشادي — تحقق من التوافر";
   return '<article class="card">'+photo+
-   '<div class="product-meta"><span class="product-tag">'+escapeHtml(categoryLabel(p.category))+'</span><span class="source">تحقق من التوافر</span></div>'+
+   '<div class="product-meta"><span class="product-tag">'+escapeHtml(categoryLabel(p.category))+'</span><span class="source">'+availability+'</span></div>'+
    '<h3>'+escapeHtml(p.name)+'</h3><div class="price">'+(p.price!==null&&p.price!==undefined?money(Number(p.price)):"اسأل عن السعر")+'</div>'+
    '<p>'+escapeHtml(p.description)+'</p><div class="product-specs">'+specs+'</div>'+
-   '<div class="actions"><button onclick="addToCart(\''+p.id+'\')">أضف للاستفسار</button><button class="outline" onclick="showDetails(\''+p.id+'\')">التفاصيل</button></div></article>';
+   '<div class="actions"><button '+(unavailable?'disabled title="المخزون المسجل صفر"':'onclick="addToCart(\''+p.id+'\')"')+'>'+(unavailable?"غير متاح حاليًا":"أضف للاستفسار")+'</button><button class="outline" onclick="showDetails(\''+p.id+'\')">التفاصيل</button></div></article>';
  }).join("");
 }
 function showDetails(id){
