@@ -59,6 +59,8 @@ small{color:var(--muted)}.empty{grid-column:1/-1;padding:22px;text-align:center;
 body{background:radial-gradient(ellipse at 85% -8%,#49230f 0,transparent 34%),radial-gradient(ellipse at 0 45%,#171d26 0,transparent 38%),var(--bg);letter-spacing:0}
 header{background:rgba(9,11,15,.92);border-bottom:1px solid #ffffff14}
 .nav{min-height:72px}.logo{letter-spacing:.7px;font-size:23px}.logo span{color:#ff8126}
+.site-actions-wrap{position:relative}.site-actions-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:30;width:230px;padding:9px;border:1px solid #5b4937;border-radius:15px;background:#111820;box-shadow:0 18px 45px #0009;display:grid;gap:8px}.site-actions-menu[hidden]{display:none}.site-actions-menu button{width:100%;min-height:44px;white-space:normal;line-height:1.5}.nav-actions{display:flex;align-items:center;gap:8px}.nav-actions #installApp{max-width:180px;white-space:normal;line-height:1.45}
+@media(max-width:760px){.nav-actions{gap:6px;flex-wrap:wrap;justify-content:flex-start}.nav-actions #installApp{max-width:136px;font-size:12px;padding:9px 10px}.site-actions-menu{right:auto;left:0}}
 nav a{transition:color .2s}nav a:hover{color:#ff9b4b}
 button,.btn{background:linear-gradient(120deg,#ff8a32,#ffb45c);color:#1b1008;border-radius:12px;box-shadow:0 7px 22px #ff812622;transition:transform .18s,filter .18s}
 button:hover,.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
@@ -461,7 +463,7 @@ body{background:radial-gradient(ellipse at 8% 12%,#142a3d 0,transparent 34%),rad
 <header><div class="wrap nav">
 <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
 <a class="logo" href="#">TECH <span>MARKET</span></a>
-<div class="nav-actions"><button id="installApp" class="secondary" type="button" hidden>تنزيل التطبيق</button><a class="btn secondary" href="./account.html">حسابي</a><a class="btn secondary" href="#cart">السلة <span id="cartCount">0</span></a></div>
+<div class="nav-actions"><div class="site-actions-wrap"><button id="installApp" class="secondary" type="button" aria-expanded="false" aria-controls="siteActionsMenu">تثبيت الموقع أو مشاركته</button><div id="siteActionsMenu" class="site-actions-menu" hidden><button id="installSiteAction" type="button">⬇ تثبيت الموقع على الهاتف</button><button id="shareSiteAction" class="secondary" type="button">↗ مشاركة رابط الموقع</button></div></div><a class="btn secondary" href="./account.html">حسابي</a><a class="btn secondary" href="#cart">السلة <span id="cartCount">0</span></a></div>
 </div></header>
 <div class="announcement-bar"><div class="wrap"><span>TECH MARKET</span><b>اختيارات تقنية وإكسسوارات في مكان واحد</b><a href="#products">ابدأ التسوق ←</a></div></div>
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -842,8 +844,13 @@ document.getElementById("year").textContent=new Date().getFullYear();renderShipp
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }
 let installPrompt=null;
 const installButton=document.getElementById("installApp");
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;installButton.hidden=false;});
-installButton.addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true;});
+const siteActionsMenu=document.getElementById("siteActionsMenu");
+const installSiteAction=document.getElementById("installSiteAction");
+const shareSiteAction=document.getElementById("shareSiteAction");
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;installSiteAction.textContent="⬇ تثبيت الموقع على الهاتف";});
+installButton.addEventListener("click",()=>{siteActionsMenu.hidden=!siteActionsMenu.hidden;installButton.setAttribute("aria-expanded",String(!siteActionsMenu.hidden));});
+installSiteAction.addEventListener("click",async()=>{siteActionsMenu.hidden=true;installButton.setAttribute("aria-expanded","false");if(installPrompt){installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice?.outcome==="accepted")installButton.textContent="تم تثبيت الموقع";installPrompt=null;return;}alert("لتثبيت Tech Market: افتح قائمة المتصفح ⋮ ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق» إذا كان الخيار متاحًا.");});
+shareSiteAction.addEventListener("click",async()=>{const shareData={title:"Tech Market",text:"تصفح متجر Tech Market للإلكترونيات والإكسسوارات",url:location.origin+location.pathname};try{if(navigator.share){await navigator.share(shareData);}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareData.url);alert("تم نسخ رابط الموقع. يمكنك إرساله لأي شخص.");}else{window.prompt("انسخ رابط Tech Market:",shareData.url);}}catch(error){if(error.name!=="AbortError")alert("تعذر فتح المشاركة. يمكنك نسخ رابط الموقع من شريط العنوان.");}siteActionsMenu.hidden=true;installButton.setAttribute("aria-expanded","false");});
 function closeMenu(){document.getElementById("sideDrawer").classList.remove("open");document.getElementById("drawerBackdrop").classList.remove("open");document.getElementById("sideDrawer").setAttribute("aria-hidden","true");document.getElementById("menuToggle").setAttribute("aria-expanded","false");document.body.style.overflow="";}
 function openMenu(){document.getElementById("sideDrawer").classList.add("open");document.getElementById("drawerBackdrop").classList.add("open");document.getElementById("sideDrawer").setAttribute("aria-hidden","false");document.getElementById("menuToggle").setAttribute("aria-expanded","true");document.body.style.overflow="hidden";}
 document.getElementById("menuToggle").addEventListener("click",openMenu);
@@ -851,10 +858,10 @@ document.getElementById("drawerClose").addEventListener("click",closeMenu);
 document.getElementById("drawerBackdrop").addEventListener("click",closeMenu);
 document.querySelectorAll(".side-drawer a").forEach(a=>a.addEventListener("click",closeMenu));
 document.getElementById("themeToggle").addEventListener("click",()=>{document.body.classList.toggle("light-mode");});
-document.getElementById("installFromMenu").addEventListener("click",()=>{if(installPrompt){installButton.click();}else{alert("إذا لم يظهر خيار التثبيت، افتح قائمة المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».");}});
+document.getElementById("installFromMenu").addEventListener("click",()=>{closeMenu();siteActionsMenu.hidden=false;installButton.setAttribute("aria-expanded","true");installButton.scrollIntoView({behavior:"smooth",block:"nearest"});});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
 
-window.addEventListener("appinstalled",()=>{installButton.hidden=true;});
+window.addEventListener("appinstalled",()=>{installPrompt=null;installSiteAction.textContent="تم تثبيت الموقع على الهاتف";});
 
 
 const partnerForm=document.getElementById("partnerForm");
