@@ -717,14 +717,14 @@ function showDetails(id){
  const infoRows=[
   ["القسم",categoryLabel(p.category)],
   ["حالة المنتج",p.condition==="used"?"مستعمل":p.condition==="refurbished"?"مجدد":p.condition==="new"?"جديد":"يؤكدها البائع"],
-  ["السعر","يؤكده البائع قبل الشراء"],
-  ["التوافر","يتم تأكيد المخزون قبل الطلب"],
+  ["السعر",p.price!==null&&p.price!==undefined?money(Number(p.price)):"يؤكده البائع قبل الشراء"],
+  ["التوافر",p.isLive?(Number(p.stock)>0?Number(p.stock)+" قطعة متاحة":"غير متوفر حاليًا"):"يتم تأكيد المخزون قبل الطلب"],
   ["الموديل والتوافق",p.model||"يُراجع حسب موديل جهازك"],
   ["الضمان",p.warranty||"تُوضح مدته وشروطه قبل تأكيد الطلب"],
   ["التوصيل","تُحدد التكلفة والمدة حسب المنطقة"]
  ];
  document.getElementById("modalBody").innerHTML=productPhoto(p,"modal-photo-frame")+
-  '<div class="detail-buy-panel"><div class="detail-price-label">السعر النهائي</div><strong>يُؤكد قبل الشراء</strong><p>لن يتم تحصيل أي مبلغ من خلال هذه الصفحة. اطلب تأكيد السعر والتوافر أولًا.</p></div>'+
+  '<div class="detail-buy-panel"><div class="detail-price-label">السعر النهائي</div><strong>'+(p.price!==null&&p.price!==undefined?money(Number(p.price)):"يُؤكد قبل الشراء")+'</strong><p>لن يتم تحصيل أي مبلغ من خلال هذه الصفحة. اطلب تأكيد السعر والتوافر أولًا.</p></div>'+
   '<h3>وصف المنتج</h3><p>'+escapeHtml(p.description)+'</p>'+
   '<h3>المواصفات والتفاصيل</h3><ul>'+features.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul>'+
   '<div class="detail-info-grid">'+infoRows.map(([k,v])=>'<div><small>'+escapeHtml(k)+'</small><b>'+escapeHtml(v)+'</b></div>').join("")+'</div>'+
