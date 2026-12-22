@@ -581,9 +581,11 @@ header{top:0}.nav{min-height:76px}.menu-toggle{width:44px;height:44px;border:1px
  </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const supabaseClient=window.supabase.createClient("https://gfvskfxenniquzawvpjs.supabase.co","sb_publishable_tIsq3DtUjRLjJfxcdRFfdQ_Px0IE7mG");
 const WHATSAPP_NUMBER="201092752793";
-const products=[
+let products=[
 {id:"ap-new-pro2",name:"AirPods Pro 2 – جديدة",category:"airpods-new",icon:"🎧",image:"https://images.hometheaterreview.com/htr-stateless/2024/12/757d7f3f-9cea-42f7-950b-4e4b54cb0f9f.7b5c0548ce9e62b090439cdf30898046.jpeg",imageSource:"https://www.apple.com/au/newsroom/2024/09/get-ready-to-upgrade-to-the-new-iphone-16-apple-watch-and-airpods-lineups/",description:"سماعة جديدة. يتم التحقق من الموديل والأصالة والضمان ومحتويات العلبة مع البائع قبل الطلب.",features:["حالة المنتج: جديد","تأكيد رقم الموديل والأصالة","توضيح الضمان وسياسة الاستبدال"]},
 {id:"ap-new-4",name:"AirPods 4 – جديدة",category:"airpods-new",icon:"🎧",image:"https://www.ultratechlb.store/cdn/shop/files/AirPods-4-2_bf1fe9c9-1238-4dc5-a224-75f0568234ae.jpg?v=1729935898",imageSource:"https://www.apple.com/eg/airpods-4/",description:"سماعة AirPods 4 جديدة. تأكد من الإصدار والمواصفات والضمان مع البائع قبل الطلب.",features:["حالة المنتج: جديد","تحديد الإصدار والموديل","التحقق من الأصالة والضمان"]},
 {id:"ap-used-pro",name:"AirPods Pro – مستعملة",category:"airpods-used",icon:"♻️",image:"https://images.hometheaterreview.com/htr-stateless/2024/12/757d7f3f-9cea-42f7-950b-4e4b54cb0f9f.7b5c0548ce9e62b090439cdf30898046.jpeg",imageSource:"https://www.apple.com/au/newsroom/2024/09/get-ready-to-upgrade-to-the-new-iphone-16-apple-watch-and-airpods-lineups/",description:"سماعة مستعملة بحالة يحددها البائع. اطلب صورًا حديثة واختبارًا للبطارية والميكروفون والشحن قبل الشراء.",features:["فحص السماعتين والعلبة","اختبار الصوت والميكروفون والشحن","توضيح أي خدوش أو عيوب"]},
@@ -665,6 +667,23 @@ document.getElementById("deliveryMode").addEventListener("change",e=>{
  if(pickup&&!document.getElementById("shippingCenter").value)selectShippingCenter("post-nazla");
 });
 
+
+async function loadLiveCatalog(){
+ try {
+  const {data,error}=await supabaseClient.from("products").select("id,name_ar,description,brand,model,condition,price_egp,stock_quantity,image_urls,warranty_text,categories(slug)").eq("is_active",true).eq("is_demo",false).order("created_at",{ascending:false});
+  if(error) throw error;
+  if(!Array.isArray(data)||!data.length) return;
+  products=data.map(p=>({
+   id:p.id,name:p.name_ar,category:(p.categories&&p.categories.slug)||"other",icon:"📦",
+   image:Array.isArray(p.image_urls)?(p.image_urls[0]||""):"",
+   description:p.description||"راجع تفاصيل المنتج مع البائع قبل الشراء.",
+   features:[p.brand?"العلامة التجارية: "+p.brand:"",p.model?"الموديل: "+p.model:"",p.condition==="used"?"الحالة: مستعمل":p.condition==="refurbished"?"الحالة: مجدد":"الحالة: جديد",p.warranty_text?"الضمان: "+p.warranty_text:""].filter(Boolean),
+   condition:p.condition,model:p.model,warranty:p.warranty_text,price:p.price_egp,stock:p.stock_quantity,isLive:true
+  }));
+  renderProducts();
+ } catch(error) { console.warn("تعذر تحميل المنتجات المنشورة:",error); }
+}
+
 function categoryLabel(category){return ({"airpods-new":"AirPods جديدة","airpods-used":"AirPods مستعملة","cables":"كابلات","cases-iphone":"جرابات iPhone","cases-samsung":"جرابات Samsung","cases-xiaomi":"جرابات Xiaomi","cases-other":"جرابات ماركات أخرى","powerbank":"باور بانك","other":"إكسسوارات متنوعة"})[category]||"إكسسوارات"}
 function categoryLabel(category){return ({"airpods-new":"AirPods جديدة","airpods-used":"AirPods مستعملة","cables":"كابلات","cases-iphone":"جرابات iPhone","cases-samsung":"جرابات Samsung","cases-xiaomi":"جرابات Xiaomi","cases-other":"جرابات ماركات أخرى","powerbank":"باور بانك","other":"إكسسوارات متنوعة"})[category]||"إكسسوارات"}
 function productPhoto(p, extraClass=""){
@@ -686,7 +705,7 @@ function renderProducts(){
   const specs=(p.features||[]).slice(0,2).map(x=>'<span>'+escapeHtml(x)+'</span>').join("");
   return '<article class="card">'+photo+
    '<div class="product-meta"><span class="product-tag">'+escapeHtml(categoryLabel(p.category))+'</span><span class="source">تحقق من التوافر</span></div>'+
-   '<h3>'+escapeHtml(p.name)+'</h3><div class="price">اسأل عن السعر</div>'+
+   '<h3>'+escapeHtml(p.name)+'</h3><div class="price">'+(p.price!==null&&p.price!==undefined?money(Number(p.price)):"اسأل عن السعر")+'</div>'+
    '<p>'+escapeHtml(p.description)+'</p><div class="product-specs">'+specs+'</div>'+
    '<div class="actions"><button onclick="addToCart(\''+p.id+'\')">أضف للاستفسار</button><button class="outline" onclick="showDetails(\''+p.id+'\')">التفاصيل</button></div></article>';
  }).join("");
@@ -749,7 +768,7 @@ document.getElementById("orderForm").addEventListener("submit",e=>{
  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
 });
 
-document.getElementById("year").textContent=new Date().getFullYear();renderShippingCenters();renderProducts();renderCart();
+document.getElementById("year").textContent=new Date().getFullYear();renderShippingCenters();renderProducts();renderCart();loadLiveCatalog();
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }
 let installPrompt=null;
 const installButton=document.getElementById("installApp");
