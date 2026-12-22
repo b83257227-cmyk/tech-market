@@ -367,32 +367,46 @@ body.light-mode .card,body.light-mode .panel,body.light-mode .editorial-card{bac
 body.light-mode .card p,body.light-mode .muted{color:#666}
 
 
-/* Tech Market AI shopping assistant */
-.ai-assistant{margin:30px 0 18px;padding:22px;border:1px solid #1c6680;border-radius:24px;background:radial-gradient(circle at 90% 0%,#164d69 0,transparent 42%),linear-gradient(145deg,#0d2034,#091522);box-shadow:0 18px 55px #0004}
-.ai-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}.ai-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(140deg,#20d5ee,#287cff);color:#061421;font-size:24px;font-weight:900}.ai-head h2{margin:0;font-size:22px}.ai-assistant p{color:#b8cddd;margin:6px 0 14px}.ai-prompts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.ai-prompt{border:1px solid #28607a;background:#102d43;color:#d8f5ff;border-radius:999px;padding:8px 12px;font-size:12px}.ai-input-row{display:flex;gap:9px}.ai-input-row input{flex:1;min-width:0;background:#071522;border-color:#28516b}.ai-answer{white-space:pre-wrap;background:#071522;border:1px solid #23465e;border-radius:14px;padding:15px;margin-top:13px;min-height:60px;color:#effaff}.ai-answer:empty{display:none}.ai-meta{font-size:12px;color:#91afc3!important;margin-top:10px!important}.ai-supplier-note{border-top:1px solid #24465c;margin-top:15px;padding-top:12px;font-size:13px;color:#b9cddd}.ai-assistant button:disabled{opacity:.6;cursor:wait}
-@media(max-width:600px){.ai-assistant{padding:16px}.ai-input-row{flex-direction:column}.ai-input-row button{width:100%}}
 
-/* Partner onboarding experience */
-.partner-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
-.partner-intro{position:relative;overflow:hidden;background:radial-gradient(circle at 100% 0,#4a2b19 0,transparent 42%),linear-gradient(145deg,#1a2028,#10141a)}
-.partner-eyebrow{display:inline-block;color:#f0b982;font-size:11px;letter-spacing:1.5px;font-weight:800;margin-bottom:10px}
-.partner-intro h3{font-size:clamp(23px,3vw,32px);line-height:1.5;margin:5px 0 12px}
-.partner-intro>p,.partner-form-panel>p{color:var(--muted);font-size:14px;line-height:2}
-.partner-benefits{display:grid;gap:11px;margin:22px 0}
-.partner-benefits>div{padding:12px 14px;border:1px solid #ffffff16;border-radius:13px;background:#ffffff05}
-.partner-benefits b,.partner-benefits span{display:block}
-.partner-benefits b{color:#f0b982;font-size:14px}
-.partner-benefits span{color:var(--muted);font-size:12px;margin-top:3px}
-.partner-process{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:#d8c6b4;font-size:11px;border-top:1px solid #ffffff18;padding-top:15px}
-.partner-process i{width:18px;height:1px;background:#a56c43}
-.partner-form-panel form{display:grid;gap:5px}
-.partner-form-panel label{margin:8px 0 1px}
-.partner-form-panel input,.partner-form-panel select,.partner-form-panel textarea{width:100%}
-.partner-form-panel textarea{min-height:85px}
-.partner-submit{width:100%;margin-top:13px;min-height:49px}
-.partner-privacy{display:block;line-height:1.8;margin-top:12px;color:var(--muted)}
-@media(max-width:760px){.partner-layout{grid-template-columns:1fr}.partner-intro,.partner-form-panel{padding:17px}}
-@media(prefers-reduced-motion:reduce){.partner-layout *{scroll-behavior:auto;transition:none!important}}
+
+/* 2026 storefront structure refresh */
+.announcement-bar{background:#e9a86d;color:#21140b;border-bottom:1px solid #f5c18e}
+.announcement-bar .wrap{min-height:38px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:12px}
+.announcement-bar span{font-weight:900;letter-spacing:1.2px}.announcement-bar a{font-weight:900;text-decoration:underline;text-underline-offset:3px}
+header{top:0}.nav{min-height:76px}.menu-toggle{width:44px;height:44px;border:1px solid #ffffff24;background:#171d25;color:#f8f4ee;box-shadow:none;font-size:19px}
+.nav-actions{display:flex;align-items:center;gap:9px}.nav-actions .btn{white-space:nowrap}
+.luxury-hero{min-height:500px;padding-top:38px;padding-bottom:34px}
+.hero-visual{min-height:390px;height:390px}
+.hero-proof{gap:10px 18px}.hero-proof span{padding:7px 10px;border:1px solid #ffffff18;border-radius:9px;background:#ffffff08}
+.value-strip{margin:0 0 12px}.brand-strip{margin-top:24px}
+#categories{padding-top:22px}
+#products{padding-top:20px;scroll-margin-top:90px}
+#products .section-head{align-items:center}
+#products .toolbar{padding:12px;border:1px solid #303640;background:#10151b;border-radius:15px}
+#products .toolbar input{flex:2}
+#productGrid .card{position:relative}
+#productGrid .product-meta{min-height:26px}
+#productGrid .source{color:#c5b7a8}
+#partners{scroll-margin-top:90px;padding-top:50px}
+#cart,#order{scroll-margin-top:90px}
+.editorial-grid{margin:18px 0 8px}.editorial-card{min-height:205px}
+.mobile-dock{display:none}
+@media(max-width:760px){
+ .announcement-bar .wrap{min-height:34px;justify-content:space-between;gap:6px;font-size:10px}
+ .announcement-bar b{font-size:10px;font-weight:700}
+ .luxury-hero{min-height:0;padding:28px 0 22px;gap:16px}
+ .hero-visual{height:255px;min-height:255px;border-radius:22px}
+ .hero-copy .eyebrow{margin-top:13px}.hero-proof{margin-top:17px}
+ .value-strip{grid-template-columns:1fr;gap:8px}.value-item{padding:11px 13px}
+ #products .toolbar{display:grid;grid-template-columns:1fr;gap:8px;padding:10px}
+ #products .toolbar input,#products .toolbar select{width:100%;min-width:0}
+ .mobile-dock{position:fixed;z-index:30;bottom:0;right:0;left:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:#0c1016f5;border-top:1px solid #ffffff20;backdrop-filter:blur(16px);box-shadow:0 -10px 30px #0006}
+ .mobile-dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#e9b27e;font-size:19px;line-height:1.3}
+ .mobile-dock a span{font-size:10px;color:#d6d0c7}
+ body{padding-bottom:70px}footer{padding-bottom:90px}
+}
+@media(max-width:480px){.announcement-bar a{font-size:10px}.announcement-bar span{display:none}.nav-actions .btn{padding:9px 12px;font-size:12px}.menu-toggle{width:40px;height:40px}}
+
 </style>
 </head>
 <body>
@@ -401,6 +415,7 @@ body.light-mode .card p,body.light-mode .muted{color:#666}
 <a class="logo" href="#">TECH <span>MARKET</span></a>
 <div class="nav-actions"><button id="installApp" class="secondary" type="button" hidden>تنزيل التطبيق</button><a class="btn secondary" href="#cart">السلة <span id="cartCount">0</span></a></div>
 </div></header>
+<div class="announcement-bar"><div class="wrap"><span>TECH MARKET</span><b>اختيارات تقنية وإكسسوارات في مكان واحد</b><a href="#products">ابدأ التسوق ←</a></div></div>
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
  <div class="drawer-head"><strong>TECH <span>MARKET</span></strong><button class="drawer-close" id="drawerClose" type="button">إغلاق ×</button></div>
@@ -462,20 +477,14 @@ body.light-mode .card p,body.light-mode .muted{color:#666}
 <button class="cat" data-category="powerbank"><b>🔋</b>باور بانك</button>
 <button class="cat" data-category="other"><b>✨</b>إكسسوارات أخرى</button>
 </div></section>
-<section class="editorial-grid"><a class="editorial-card" href="./authenticity.html"><span>BUY SMART / 01</span><h3>إزاي تفحص AirPods؟</h3><p>رقم الموديل، الرقم التسلسلي، الاقتران، وتجربة الصوت.</p><b>اقرأ الدليل ←</b></a><a class="editorial-card" href="./guides.html#cables"><span>BUY SMART / 02</span><h3>اختيار الكابل والشاحن</h3><p>القدرة، البروتوكولات، ونوع المنفذ المناسب لجهازك.</p><b>اقرأ الدليل ←</b></a><a class="editorial-card" href="./guides.html#powerbanks"><span>BUY SMART / 03</span><h3>قبل شراء باور بانك</h3><p>السعة، القدرة، المنافذ، وسلامة البطارية.</p><b>اقرأ الدليل ←</b></a></section>
-<section id="how"><div class="section-head"><h2>تجربة شراء واضحة</h2><span class="muted">3 خطوات بسيطة</span></div><div class="how-grid"><div class="how-step"><strong>01 — اختار المنتج</strong><span class="muted">راجع التفاصيل وحدد الموديل المناسب.</span></div><div class="how-step"><strong>02 — ابعت استفسارك</strong><span class="muted">أضف المنتجات لقائمة الاستفسار وأرسلها عبر واتساب.</span></div><div class="how-step"><strong>03 — أكّد قبل الدفع</strong><span class="muted">المحل يؤكد السعر والتوافر والضمان والتوصيل قبل موافقتك.</span></div></div></section><section class="ai-assistant" id="ai-assistant" aria-labelledby="aiTitle">
- <div class="ai-head"><div class="ai-mark">AI</div><div><div class="kicker">SMART SHOPPING · TECH MARKET</div><h2 id="aiTitle">مساعد Tech Market الذكي</h2></div></div>
- <p>احكيله أنت محتاج إيه، نوع موبايلك وميزانيتك، وهو يساعدك تختار من الكتالوج ويقارن المواصفات ويسألك لو محتاج تفاصيل إضافية.</p>
- <div class="ai-prompts"><button type="button" class="ai-prompt" data-ai-prompt="رشح لي سماعة مناسبة وقارن المتاح">رشح لي سماعة</button><button type="button" class="ai-prompt" data-ai-prompt="عايز كابل شحن مناسب، إزاي أختار؟">محتاج كابل شحن</button><button type="button" class="ai-prompt" data-ai-prompt="قارن لي بين المنتجات المتاحة في الكتالوج">قارن المنتجات</button><button type="button" class="ai-prompt" data-ai-prompt="عايز جراب مناسب لموبايلي، اسألني عن الموديل">جراب لموبايلي</button></div>
- <form id="aiForm" class="ai-input-row"><input id="aiQuestion" maxlength="900" placeholder="مثال: عايز سماعة للمكالمات والميزانية محدودة..." autocomplete="off" aria-label="اكتب طلبك للمساعد الذكي" required><button id="aiSend" type="submit">اسأل المساعد ←</button></form>
- <div id="aiAnswer" class="ai-answer" role="status" aria-live="polite"></div>
- <div class="ai-supplier-note"><strong>الموردون:</strong> المساعد لن يعرض إلا موردين مسجلين وموثّقين. حاليًا لا توجد بيانات موردين موثقة مضافة إلى قاعدة المتجر؛ يمكنك طلب البحث عن مورد عبر <a href="https://wa.me/201092752793?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%86%20%D9%85%D9%88%D8%B1%D8%AF%20%D9%84%D9%85%D9%86%D8%AA%D8%AC" target="_blank" rel="noopener" style="color:#20d5ee;text-decoration:underline">واتساب المتجر</a>.</div>
- <p class="ai-meta">قد تكون إجابات الذكاء الاصطناعي غير دقيقة؛ راجع المواصفات والسعر والتوافر مع البائع قبل الشراء.</p>
-</section>
 <section id="products"><div class="section-head"><h2>كتالوج المنتجات والإكسسوارات</h2><span class="muted" id="productCount">10 منتجات</span></div>
 <div class="toolbar"><input id="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"><select id="sort" aria-label="ترتيب المنتجات"><option value="default">الترتيب الافتراضي</option><option value="name-asc">الاسم: أ إلى ي</option><option value="name-desc">الاسم: ي إلى أ</option><option value="category">حسب القسم</option></select></div>
 <div class="grid" id="productGrid"></div>
 </section>
+
+<section class="editorial-grid"><a class="editorial-card" href="./authenticity.html"><span>BUY SMART / 01</span><h3>إزاي تفحص AirPods؟</h3><p>رقم الموديل، الرقم التسلسلي، الاقتران، وتجربة الصوت.</p><b>اقرأ الدليل ←</b></a><a class="editorial-card" href="./guides.html#cables"><span>BUY SMART / 02</span><h3>اختيار الكابل والشاحن</h3><p>القدرة، البروتوكولات، ونوع المنفذ المناسب لجهازك.</p><b>اقرأ الدليل ←</b></a><a class="editorial-card" href="./guides.html#powerbanks"><span>BUY SMART / 03</span><h3>قبل شراء باور بانك</h3><p>السعة، القدرة، المنافذ، وسلامة البطارية.</p><b>اقرأ الدليل ←</b></a></section>
+<section id="how"><div class="section-head"><h2>تجربة شراء واضحة</h2><span class="muted">3 خطوات بسيطة</span></div><div class="how-grid"><div class="how-step"><strong>01 — اختار المنتج</strong><span class="muted">راجع التفاصيل وحدد الموديل المناسب.</span></div><div class="how-step"><strong>02 — ابعت استفسارك</strong><span class="muted">أضف المنتجات لقائمة الاستفسار وأرسلها عبر واتساب.</span></div><div class="how-step"><strong>03 — أكّد قبل الدفع</strong><span class="muted">المحل يؤكد السعر والتوافر والضمان والتوصيل قبل موافقتك.</span></div></div></section>
+
 <section id="partners">
  <div class="section-head"><h2>للمحلات وأصحاب الأنشطة</h2><span class="muted">انضم إلى شبكة شركاء Tech Market</span></div>
  <div class="partner-layout">
@@ -532,6 +541,7 @@ body.light-mode .card p,body.light-mode .muted{color:#666}
 <button type="submit" style="width:100%;margin-top:14px">إرسال الطلب عبر واتساب</button></form></div>
 <div class="panel" id="about"><h3>عن Tech Market</h3><p class="muted">منصة تربط العملاء بالمحلات المحلية. نعرض المنتجات ونسهّل الطلب، بينما يحتفظ المحل بالمخزون ويجهز المنتج.</p><h3>كيف يعمل المتجر؟</h3><ul class="muted"><li>البائع يؤكد السعر والتوافر وحالة المنتج.</li><li>نستقبل استفسارك ونراجع تفاصيل المنتج مع البائع.</li><li>نؤكد السعر والتوصيل قبل موافقتك.</li><li>لا نطلب شراء مخزون مقدمًا.</li></ul><h3>سياسة الطلب</h3><ul class="muted"><li>نتأكد من الموديل والمواصفات قبل التأكيد.</li><li>نراجع السعر النهائي والتوافر.</li><li>نوضح تكلفة التوصيل وموعده.</li><li>نوضح سياسة الاستبدال والضمان كتابةً.</li><li>لا يُعتبر الاستفسار طلب شراء مؤكدًا إلا بعد موافقتك على السعر النهائي.</li></ul><p class="muted">طرق الدفع المتاحة للاختيار: الدفع عند الاستلام، فودافون كاش، وإنستا باي. التحويل الإلكتروني لا يتم إلا بعد تأكيد السعر النهائي وبيانات الدفع الرسمية مع المتجر. لا تحوّل أي مبلغ قبل استلام تأكيد الطلب.</p></div></div></section>
 </main>
+<nav class="mobile-dock" aria-label="اختصارات المتجر"><a href="#">⌂<span>الرئيسية</span></a><a href="#categories">▦<span>الأقسام</span></a><a href="#products">⌕<span>المنتجات</span></a><a href="#cart">🛒<span>السلة</span></a><a href="#partners">♧<span>الشركاء</span></a></nav>
 <footer><div class="wrap"><div>© <span id="year"></span> Tech Market — تقنيّاتك اليومية، ببساطة</div><div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px"><a href="./about.html">من نحن</a><a href="./guides.html">أدلة الشراء</a><a href="./authenticity.html">فحص الأصالة</a><a href="./shipping.html">الشحن والاستلام</a><a href="./returns.html">الاستبدال والضمان</a><a href="./references.html">المصادر والمراجع</a><a href="./faq.html">الأسئلة الشائعة</a><a href="./privacy.html">الخصوصية</a><a href="./terms.html">الشروط</a><a href="./contact.html">اتصل بنا</a></div><p>الأسعار والتوافر يؤكدهما البائع قبل إتمام أي طلب. الصور المرجعية لا تعني توافر المنتج أو أصالته. تحقق من البائع قبل الشراء.</p></div></footer>
 <a class="whatsapp-float" href="https://wa.me/201092752793" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">◉<span>واتساب</span></a>
 
@@ -695,25 +705,6 @@ document.getElementById("orderForm").addEventListener("submit",e=>{
  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
 });
 
-// AI shopping assistant: requests run through the private Cloudflare Worker binding.
-const aiForm=document.getElementById("aiForm");
-const aiQuestion=document.getElementById("aiQuestion");
-const aiAnswer=document.getElementById("aiAnswer");
-const aiSend=document.getElementById("aiSend");
-async function askTechMarketAI(question){
- const q=String(question||"").trim();if(!q)return;
- aiQuestion.value=q;aiAnswer.textContent="جاري فهم طلبك ومراجعة المنتجات المتاحة...";aiSend.disabled=true;aiSend.textContent="لحظة...";
- try{
-  const catalog=products.map(p=>({id:p.id,name:p.name,category:p.category,description:p.description,features:p.features||[]}));
-  const response=await fetch("/api/assistant",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({question:q,products:catalog})});
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error||"المساعد غير متاح حاليًا.");
-  aiAnswer.textContent=data.answer||"لم يصل رد واضح. حاول صياغة طلبك بطريقة أخرى.";
- }catch(error){aiAnswer.textContent=error.message||"تعذر الاتصال بالمساعد. حاول مرة أخرى."}
- finally{aiSend.disabled=false;aiSend.textContent="اسأل المساعد ←";}
-}
-aiForm.addEventListener("submit",e=>{e.preventDefault();askTechMarketAI(aiQuestion.value)});
-document.querySelectorAll("[data-ai-prompt]").forEach(button=>button.addEventListener("click",()=>askTechMarketAI(button.dataset.aiPrompt)));
 document.getElementById("year").textContent=new Date().getFullYear();renderShippingCenters();renderProducts();renderCart();
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }
 let installPrompt=null;
