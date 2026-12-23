@@ -3,6 +3,10 @@
   window.__tmAssistantLoaded = true;
   const css = `
   #tm-assist-launch{position:fixed;z-index:9998;left:18px;bottom:20px;width:58px;height:58px;border:1px solid #d4b56e;border-radius:50%;background:linear-gradient(145deg,#f0d18c,#b68b42);color:#111;font:900 25px Tahoma;box-shadow:0 8px 28px #0008;cursor:pointer}
+  #tm-back-button{position:fixed;z-index:9997;right:18px;bottom:20px;min-height:54px;padding:0 19px;border:1px solid #2b8796;border-radius:999px;background:linear-gradient(120deg,#22c6d8,#69e0e6);color:#06151b;font:800 15px Tahoma,Arial,sans-serif;box-shadow:0 8px 26px #0008;cursor:pointer;display:flex;align-items:center;gap:9px}
+  #tm-back-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  @media(max-width:480px){#tm-back-button{right:13px;bottom:85px;min-height:52px;padding:0 16px;font-size:14px}}
+
   #tm-assist-panel{position:fixed;z-index:9999;left:18px;bottom:90px;width:min(360px,calc(100vw - 36px));max-height:min(520px,70vh);display:none;flex-direction:column;overflow:hidden;border:1px solid #b99655;border-radius:18px;background:#091321;color:#f5f2eb;box-shadow:0 18px 55px #000b;font:14px/1.7 Tahoma,Arial}
   #tm-assist-panel.open{display:flex}#tm-assist-head{padding:13px 15px;background:#14243a;display:flex;justify-content:space-between;align-items:center}#tm-assist-head strong{color:#e4c27d;font-size:16px}
   #tm-assist-close{background:transparent;color:#fff;border:0;font-size:22px;cursor:pointer}#tm-assist-body{padding:14px;overflow:auto}#tm-assist-body p{margin:0 0 12px;color:#c4cedb}
@@ -14,7 +18,15 @@
   const panel=document.createElement('section');panel.id='tm-assist-panel';panel.setAttribute('aria-label','مساعد Tech Market');
   panel.innerHTML='<div id="tm-assist-head"><strong>مساعد Tech Market</strong><button id="tm-assist-close" aria-label="إغلاق">×</button></div><div id="tm-assist-body"><p>أهلًا بك. أستطيع إرشادك إلى الأقسام والخدمات ومعلومات الطلبات.</p><div class="tm-assist-actions"><a href="./index.html">الصفحة الرئيسية</a><a href="./track.html">تتبع طلباتي</a><a href="./support.html">الدعم الفني</a><a href="./delivery.html">بوابة مندوب التوصيل</a><a href="./faq.html">الأسئلة الشائعة</a></div></div><form id="tm-assist-inputrow"><input id="tm-assist-input" maxlength="180" placeholder="اكتب سؤالك..." autocomplete="off"><button id="tm-assist-send" type="submit">إرسال</button></form>';
   const launch=document.createElement('button');launch.id='tm-assist-launch';launch.type='button';launch.title='افتح مساعد Tech Market';launch.setAttribute('aria-label','افتح مساعد Tech Market');launch.textContent='✦';
-  document.body.append(panel,launch);
+  const back=document.createElement('button');
+  back.id='tm-back-button';back.type='button';back.setAttribute('aria-label','العودة إلى الصفحة السابقة');
+  back.innerHTML='<span aria-hidden="true">←</span><span>رجوع</span>';
+  back.addEventListener('click',()=>{
+    const ref=document.referrer;
+    if(ref){try{if(new URL(ref).origin===location.origin){history.back();return;}}catch(_){}}
+    location.href='./index.html';
+  });
+  document.body.append(panel,launch,back);
   const body=panel.querySelector('#tm-assist-body');
   const close=()=>{panel.classList.remove('open');launch.setAttribute('aria-expanded','false')};
   launch.onclick=()=>{panel.classList.toggle('open');launch.setAttribute('aria-expanded',String(panel.classList.contains('open')))};
