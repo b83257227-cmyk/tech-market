@@ -28,7 +28,7 @@
 </div>
 <section class="panel"><div class="section-title"><h2>فريق العمل</h2><button id="refresh" class="secondary">تحديث البيانات</button></div><div id="employees" class="grid"></div><p class="muted">الحالة «قيد الإعداد» تعني أن تعريف الموظف محفوظ، لكن محرك الذكاء الاصطناعي وأدواته لم تُربط بعد.</p></section>
 <section class="panel"><h2>إسناد مهمة</h2><form id="taskForm"><label for="taskTitle">عنوان المهمة</label><input id="taskTitle" maxlength="160" required style="width:100%" placeholder="مثال: راجع تجربة تسجيل الدخول"><label for="taskDescription">تفاصيل المهمة</label><textarea id="taskDescription" maxlength="4000" placeholder="اكتب المطلوب والنتيجة المتوقعة"></textarea><div class="row"><div><label for="assignee">الموظف المسؤول</label><select id="assignee" required></select></div><div><label for="priority">الأولوية</label><select id="priority"><option value="normal">عادية</option><option value="high">مرتفعة</option><option value="urgent">عاجلة</option><option value="low">منخفضة</option></select></div><button type="submit">إضافة المهمة</button></div></form></section>
-<section class="panel"><h2>المهام</h2><div style="overflow:auto"><table><thead><tr><th>المهمة</th><th>الموظف</th><th>الحالة</th><th>الأولوية</th><th>التاريخ</th></tr></thead><tbody id="tasks"></tbody></table></div></section>
+<section class="panel"><h2>المهام</h2><div style="overflow:auto"><table><thead><tr><th>المهمة</th><th>الموظف</th><th>الحالة</th><th>الأولوية</th><th>التاريخ</th><th>الإجراء / النتيجة</th></tr></thead><tbody id="tasks"></tbody></table></div></section>
 <section class="panel"><h2>ذاكرة الشركة</h2><form id="memoryForm"><label for="memoryTitle">العنوان</label><input id="memoryTitle" required maxlength="160" style="width:100%"><label for="memoryContent">المعلومة المعتمدة</label><textarea id="memoryContent" required maxlength="6000"></textarea><div class="row"><select id="memoryCategory"><option value="general">عام</option><option value="products">المنتجات</option><option value="policies">السياسات</option><option value="operations">التشغيل</option><option value="brand">الهوية والعلامة</option></select><button type="submit">حفظ في الذاكرة</button></div></form><div id="memoryList"></div></section>
 <section class="panel"><h2>آخر نشاط</h2><div id="activity" class="muted">لا توجد أنشطة مسجلة بعد.</div></section>
 </section>
@@ -65,7 +65,7 @@
  async function loadTasks(){
   const {data,error}=await client.from('tm_tasks').select('id,title,status,priority,created_at,employee_id,tm_ai_employees(name_ar)').order('created_at',{ascending:false}).limit(60);
   if(error)throw error;const rows=data||[];$('queuedCount').textContent=rows.filter(t=>t.status==='queued'||t.status==='in_progress').length;$('completedCount').textContent=rows.filter(t=>t.status==='completed').length;$('approvalCount').textContent=rows.filter(t=>t.status==='needs_approval').length;
-  $('tasks').innerHTML=rows.length?rows.map(t=>'<tr><td>'+esc(t.title)+'</td><td>'+esc(t.tm_ai_employees?.name_ar||'غير معين')+'</td><td>'+esc(t.status)+'</td><td>'+esc(t.priority)+'</td><td>'+new Date(t.created_at).toLocaleString('ar-EG')+'</td></tr>').join(''):'<tr><td colspan="5">لا توجد مهام بعد.</td></tr>';
+  $('tasks').innerHTML=rows.length?rows.map(t=>'<tr><td>'+esc(t.title)+'</td><td>'+esc(t.tm_ai_employees?.name_ar||'غير معين')+'</td><td>'+esc(t.status)+'</td><td>'+esc(t.priority)+'</td><td>'+new Date(t.created_at).toLocaleString('ar-EG')+'</td><td>'+(t.status==='queued'?'<button class="run-task" data-task="'+esc(t.id)+'">تنفيذ الآن</button>':t.status==='completed'?'<button class="secondary show-result" data-task="'+esc(t.id)+'">عرض النتيجة</button>':esc(t.error_message||''))+'</td></tr>').join(''):'<tr><td colspan="6">لا توجد مهام بعد.</td></tr>';
  }
  async function loadMemory(){
   const {data,error}=await client.from('tm_company_memory').select('id,title,content,category,created_at').eq('is_active',true).order('created_at',{ascending:false}).limit(30);
@@ -79,6 +79,26 @@
  $('verifyForm').addEventListener('submit',async e=>{e.preventDefault();try{const {error}=await client.auth.verifyOtp({email:$('email').value.trim().toLowerCase(),token:$('otp').value.trim(),type:'email'});if(error)throw error;await ownerSession();}catch(err){fail(err);}});
  $('taskForm').addEventListener('submit',async e=>{e.preventDefault();try{const {data:{user}}=await client.auth.getUser();const {error}=await client.from('tm_tasks').insert({title:$('taskTitle').value.trim(),description:$('taskDescription').value.trim(),employee_id:$('assignee').value,priority:$('priority').value,requested_by:user.id,status:'queued'});if(error)throw error;$('taskForm').reset();await loadTasks();notice('تم حفظ المهمة في قائمة الانتظار. لم يبدأ تنفيذها آليًا بعد.');}catch(err){fail(err);}});
  $('memoryForm').addEventListener('submit',async e=>{e.preventDefault();try{const {data:{user}}=await client.auth.getUser();const {error}=await client.from('tm_company_memory').insert({title:$('memoryTitle').value.trim(),content:$('memoryContent').value.trim(),category:$('memoryCategory').value,created_by:user.id});if(error)throw error;$('memoryForm').reset();await loadMemory();notice('تم حفظ المعلومة في ذاكرة الشركة.');}catch(err){fail(err);}});
+ $('tasks').addEventListener('click',async e=>{
+   const run=e.target.closest('[data-task].run-task');
+   const show=e.target.closest('[data-task].show-result');
+   if(run){
+    const id=run.dataset.task;run.disabled=true;run.textContent='جارٍ التنفيذ...';
+    try{
+     const {data,error}=await client.functions.invoke('run-ai-task',{body:{task_id:id}});
+     if(error)throw error;
+     if(data?.error)throw new Error(data.message||data.error);
+     await loadAll();notice('اكتمل تنفيذ المهمة. افتح «عرض النتيجة» لمراجعة المخرجات.');
+    }catch(err){run.disabled=false;run.textContent='إعادة المحاولة';fail(err);}
+   }else if(show){
+    try{
+     const {data,error}=await client.from('tm_tasks').select('title,output').eq('id',show.dataset.task).single();
+     if(error)throw error;
+     const answer=data?.output?.answer||JSON.stringify(data?.output||{},null,2);
+     window.alert(data.title+'\\n\\n'+answer);
+    }catch(err){fail(err);}
+   }
+  });
  $('refresh').addEventListener('click',()=>loadAll().then(()=>notice('تم تحديث البيانات.')).catch(fail));
  $('logout').addEventListener('click',async()=>{await client.auth.signOut();showLogin();});
  client.auth.onAuthStateChange((_event)=>{setTimeout(()=>ownerSession().catch(fail),0);});
