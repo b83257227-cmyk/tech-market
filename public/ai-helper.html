@@ -8,4 +8,5 @@ function answer(q){const s=q.toLowerCase();if(/طلب|اشتري|شراء|order/
 function search(q){const s=q.trim().toLowerCase();if(!s){$("matches").textContent="اكتب اسم المنتج لعرض النتائج.";return;}const hits=catalog.filter(p=>[p.name_ar,p.brand,p.model,p.description].filter(Boolean).join(" ").toLowerCase().includes(s)).slice(0,12);$("matches").innerHTML=hits.length?hits.map(p=>'<article class="product"><b>'+esc(p.name_ar)+'</b><p>'+esc([p.brand,p.model].filter(Boolean).join(" · "))+'</p><p>السعر: '+(p.price_egp==null?"يُراجع مع البائع":Number(p.price_egp).toLocaleString("ar-EG")+" ج.م")+' — المخزون: '+Number(p.stock_quantity||0)+' — '+(p.condition==="used"?"مستعمل":p.condition==="refurbished"?"مجدد":"جديد")+'</p><small>الضمان: '+esc(p.warranty_text||"راجع البائع")+'</small></article>').join(""):"لا توجد نتائج مطابقة في المنتجات المنشورة حاليًا.";}
 function run(){const q=$("question").value.trim();if(!q)return;$("answer").textContent=answer(q);search(q);}
 $("ask").onclick=run;$("question").addEventListener("keydown",e=>{if(e.key==="Enter")run();});document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{$("question").value=b.dataset.q;run();});load();
-</script></body></html>
+</script><script src="./assistant-widget.js"></script>
+</body></html>
