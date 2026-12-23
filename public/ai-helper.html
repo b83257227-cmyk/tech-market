@@ -9,4 +9,5 @@ function search(q){const s=q.trim().toLowerCase();if(!s){$("matches").textConten
 function run(){const q=$("question").value.trim();if(!q)return;$("answer").textContent=answer(q);search(q);}
 $("ask").onclick=run;$("question").addEventListener("keydown",e=>{if(e.key==="Enter")run();});document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{$("question").value=b.dataset.q;run();});load();
 </script><script src="./assistant-widget.js"></script>
+<script src="./analytics.js"></script>
 </body></html>
