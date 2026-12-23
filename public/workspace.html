@@ -7,4 +7,5 @@ async function init(){const {data:{user}}=await sb.auth.getUser();if(!user){loca
 const cards={admin:[["لوحة الإدارة","إدارة المنتجات والطلبات والشركاء والتوصيل والدعم ومراقبة الأداء.","./admin.html"],["المساعد الذكي المجاني","مساعد المتجر المحلي للبحث والإجابات الأساسية دون API مدفوع.","./ai-helper.html"],["تتبع الطلبات","متابعة طلبات العملاء.","./track.html"]],partner:[["إدارة منتجات المحل","إضافة المنتجات وإدارة بيانات العرض بعد تفعيل صلاحية الشريك.","./seller.html"],["طلبات المتجر","راجع الطلبات المرتبطة بخدمات المتجر من لوحة الشريك.","./seller.html"]],supplier:[["كتالوج المورد","إدارة المنتجات والأسعار والمخزون بعد اعتماد المورد.","./seller.html"],["طلبات التوريد","التواصل مع إدارة Tech Market بخصوص المنتجات والتوريد.","./contact.html"]],delivery:[["لوحة المندوب","عرض الطلبات المسندة إليك وتحديث حالة التسليم.","./delivery.html"]],customer:[["تتبع الطلبات","عرض حالة طلباتك وتحديثاتها.","./track.html"],["التسوق","تصفح المنتجات وإتمام الطلبات.","./index.html"]]};
 $("services").innerHTML=(p.role==="admin"?cards.admin:(cards[p.account_type]||cards.customer)).map(x=>'<article class="tile"><h3>'+x[0]+'</h3><p class="muted">'+x[1]+'</p><a class="button" href="'+x[2]+'">فتح الخدمة</a></article>').join("");}
 init();
-</script></body></html>
+</script><script src="./assistant-widget.js"></script>
+</body></html>
