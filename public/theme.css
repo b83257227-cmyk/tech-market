@@ -1,0 +1,15 @@
+/* Tech Market unified visual system */
+:root{color-scheme:dark;--tm-bg:#07111b;--tm-surface:#0e1b29;--tm-card:#122438;--tm-line:#29445b;--tm-text:#edf5fb;--tm-muted:#9fb3c6;--tm-accent:#27c6d9;--tm-accent-2:#6ce0e8;--tm-glow:#123b50}
+html{background:var(--tm-bg)}body{background:radial-gradient(ellipse at 86% -10%,#12405a 0,transparent 38%),radial-gradient(ellipse at 0 55%,#10273a 0,transparent 30%),var(--tm-bg)!important;color:var(--tm-text)!important}
+header{background:#07111bea!important;border-bottom-color:#2a5268!important}
+a:hover{color:var(--tm-accent-2)}
+button,.btn,.link{background:linear-gradient(115deg,var(--tm-accent),var(--tm-accent-2))!important;color:#04141b!important;border:0}
+.secondary,.btn.alt{background:#102235!important;color:var(--tm-text)!important;border:1px solid var(--tm-line)!important}
+.panel,.cat,.feature,.shop,.partner,.visual{background:linear-gradient(145deg,#13283b,#0b1825)!important;border-color:var(--tm-line)!important;box-shadow:0 16px 42px #0003}
+.brand,.brand span,.eyebrow,.section-head a,th{color:var(--tm-accent)!important}
+input,select,textarea{background:#081522!important;color:var(--tm-text)!important;border-color:#31516a!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #27c6d977;outline-offset:1px}
+.status{background:#091827!important;border-color:#29445b!important;color:var(--tm-muted)}
+.cat:hover{border-color:var(--tm-accent)!important;background:#142c40!important}
+.cat-icon{background:#27c6d91a!important}
+footer{border-color:#2a5268!important}
