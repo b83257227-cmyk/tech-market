@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>إدارة Tech Market | الموظفون الذكيون</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0d1b2d;--line:#1d3a56;--text:#f4f8fc;--muted:#a9bbcd;--cyan:#20d5ee;--blue:#287cff;--green:#39d98a;--amber:#f2bd55}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#12304b 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}.wrap{width:min(1100px,94%);margin:auto}header{border-bottom:1px solid var(--line);background:#07111fee;padding:15px 0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.logo{font-size:20px;font-weight:900}.logo span{color:var(--cyan)}a{color:var(--cyan);text-decoration:none}button,input,textarea,select{font:inherit;border-radius:10px;padding:11px;border:1px solid var(--line);background:#071522;color:var(--text)}button{cursor:pointer;background:linear-gradient(110deg,var(--cyan),var(--blue));color:#04111c;font-weight:800;border:0}button.secondary{background:var(--panel);border:1px solid var(--line);color:var(--text)}button:disabled{opacity:.55;cursor:not-allowed}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;margin:18px 0}.muted{color:var(--muted)}.hidden{display:none!important}.auth{max-width:460px;margin:55px auto}.auth input{width:100%;margin:8px 0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}.employee{background:#10243a;border:1px solid var(--line);border-radius:14px;padding:14px}.employee h3{margin:0 0 4px}.tag{font-size:12px;color:var(--amber)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat{background:#10243a;padding:13px;border-radius:12px}.stat b{display:block;font-size:23px;color:var(--cyan)}label{display:block;color:var(--muted);margin:8px 0 4px}textarea{width:100%;min-height:75px}select{min-width:160px}table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:10px;border-bottom:1px solid var(--line);font-size:13px}#message{padding:10px;border-radius:10px;margin:10px 0}#message.error{background:#40202a;color:#ffb8c3}#message.ok{background:#123526;color:#9df0bd}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}@media(max-width:560px){table{display:block;overflow:auto;white-space:nowrap}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header><div class="wrap top"><div class="logo">TECH <span>MARKET</span> · الإدارة</div><div class="row"><a href="./">العودة للمتجر</a><button id="logout" class="secondary hidden">تسجيل الخروج</button></div></div></header>
+<main class="wrap">
+<div id="message" class="hidden" role="status"></div>
+<section id="login" class="panel auth">
+<h2>دخول مالك Tech Market</h2><p class="muted">أدخل البريد المسجل في Supabase وسنرسل رمز تحقق إلى بريدك. الوصول للوحة الإدارة محمي بصلاحية Owner.</p>
+<form id="otpForm"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" required value="b83257227@gmail.com"><button type="submit">إرسال رمز الدخول</button></form>
+<form id="verifyForm" class="hidden"><label for="otp">رمز التحقق المرسل إلى بريدك</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" required><button type="submit">تأكيد الدخول</button></form>
+</section>
+<section id="dashboard" class="hidden">
+<div class="section-title"><div><h1>الموظفون الذكيون</h1><p class="muted">مركز إدارة المهام والذاكرة وسجل نشاط الفريق.</p></div><span id="ownerEmail" class="muted"></span></div>
+<div class="stats">
+<div class="stat"><span class="muted">الموظفون</span><b id="employeeCount">0</b></div>
+<div class="stat"><span class="muted">مهام قيد الانتظار</span><b id="queuedCount">0</b></div>
+<div class="stat"><span class="muted">مهام مكتملة</span><b id="completedCount">0</b></div>
+<div class="stat"><span class="muted">تحتاج موافقة</span><b id="approvalCount">0</b></div>
+</div>
+<section class="panel"><div class="section-title"><h2>فريق العمل</h2><button id="refresh" class="secondary">تحديث البيانات</button></div><div id="employees" class="grid"></div><p class="muted">الحالة «قيد الإعداد» تعني أن تعريف الموظف محفوظ، لكن محرك الذكاء الاصطناعي وأدواته لم تُربط بعد.</p></section>
+<section class="panel"><h2>إسناد مهمة</h2><form id="taskForm"><label for="taskTitle">عنوان المهمة</label><input id="taskTitle" maxlength="160" required style="width:100%" placeholder="مثال: راجع تجربة تسجيل الدخول"><label for="taskDescription">تفاصيل المهمة</label><textarea id="taskDescription" maxlength="4000" placeholder="اكتب المطلوب والنتيجة المتوقعة"></textarea><div class="row"><div><label for="assignee">الموظف المسؤول</label><select id="assignee" required></select></div><div><label for="priority">الأولوية</label><select id="priority"><option value="normal">عادية</option><option value="high">مرتفعة</option><option value="urgent">عاجلة</option><option value="low">منخفضة</option></select></div><button type="submit">إضافة المهمة</button></div></form></section>
+<section class="panel"><h2>المهام</h2><div style="overflow:auto"><table><thead><tr><th>المهمة</th><th>الموظف</th><th>الحالة</th><th>الأولوية</th><th>التاريخ</th></tr></thead><tbody id="tasks"></tbody></table></div></section>
+<section class="panel"><h2>ذاكرة الشركة</h2><form id="memoryForm"><label for="memoryTitle">العنوان</label><input id="memoryTitle" required maxlength="160" style="width:100%"><label for="memoryContent">المعلومة المعتمدة</label><textarea id="memoryContent" required maxlength="6000"></textarea><div class="row"><select id="memoryCategory"><option value="general">عام</option><option value="products">المنتجات</option><option value="policies">السياسات</option><option value="operations">التشغيل</option><option value="brand">الهوية والعلامة</option></select><button type="submit">حفظ في الذاكرة</button></div></form><div id="memoryList"></div></section>
+<section class="panel"><h2>آخر نشاط</h2><div id="activity" class="muted">لا توجد أنشطة مسجلة بعد.</div></section>
+</section>
+</main>
+<script>
+(() => {
+ const SUPABASE_URL = "https://usewihjruvzpbwhvsndm.supabase.co";
+ const SUPABASE_KEY = "sb_publishable_sWOKipOwrkjY-bIUtNYD-w_wux-exyE";
+ const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+ const $ = id => document.getElementById(id);
+ let employees = [];
+ function notice(message,error=false){$('message').textContent=message;$('message').className=error?'error':'ok';$('message').classList.remove('hidden');}
+ function fail(error){notice(error?.message||'حدث خطأ غير متوقع.',true);}
+ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ async function ownerSession(){
+   const {data:{session}}=await client.auth.getSession();
+   if(!session){showLogin();return;}
+   const {data:userData}=await client.auth.getUser();
+   const user=userData?.user;
+   if(!user || user.email?.toLowerCase()!=='b83257227@gmail.com' || user.app_metadata?.role!=='owner'){
+     await client.auth.signOut();showLogin();notice('هذا الحساب لا يملك صلاحية مالك Tech Market.',true);return;
+   }
+   $('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');$('ownerEmail').textContent=user.email;
+   await loadAll();
+ }
+ function showLogin(){$('login').classList.remove('hidden');$('dashboard').classList.add('hidden');$('logout').classList.add('hidden');}
+ async function loadAll(){await Promise.all([loadEmployees(),loadTasks(),loadMemory(),loadActivity()]);}
+ async function loadEmployees(){
+  const {data,error}=await client.from('tm_ai_employees').select('*').order('created_at');
+  if(error)throw error;employees=data||[];$('employeeCount').textContent=employees.length;
+  $('employees').innerHTML=employees.map(e=>'<article class="employee"><h3>'+esc(e.name_ar)+'</h3><div class="muted">'+esc(e.department)+' · '+esc(e.source_tool||'')+'</div><p>'+esc(e.description)+'</p><span class="tag">'+(e.status==='active'?'نشط':e.status==='paused'?'متوقف':e.status==='error'?'خطأ':'قيد الإعداد')+'</span></article>').join('');
+  $('assignee').innerHTML=employees.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.name_ar)+'</option>').join('');
+ }
+ async function loadTasks(){
+  const {data,error}=await client.from('tm_tasks').select('id,title,status,priority,created_at,employee_id,tm_ai_employees(name_ar)').order('created_at',{ascending:false}).limit(60);
+  if(error)throw error;const rows=data||[];$('queuedCount').textContent=rows.filter(t=>t.status==='queued'||t.status==='in_progress').length;$('completedCount').textContent=rows.filter(t=>t.status==='completed').length;$('approvalCount').textContent=rows.filter(t=>t.status==='needs_approval').length;
+  $('tasks').innerHTML=rows.length?rows.map(t=>'<tr><td>'+esc(t.title)+'</td><td>'+esc(t.tm_ai_employees?.name_ar||'غير معين')+'</td><td>'+esc(t.status)+'</td><td>'+esc(t.priority)+'</td><td>'+new Date(t.created_at).toLocaleString('ar-EG')+'</td></tr>').join(''):'<tr><td colspan="5">لا توجد مهام بعد.</td></tr>';
+ }
+ async function loadMemory(){
+  const {data,error}=await client.from('tm_company_memory').select('id,title,content,category,created_at').eq('is_active',true).order('created_at',{ascending:false}).limit(30);
+  if(error)throw error;$('memoryList').innerHTML=(data||[]).map(m=>'<article class="employee"><b>'+esc(m.title)+'</b><p>'+esc(m.content)+'</p><small>'+esc(m.category)+'</small></article>').join('')||'<p class="muted">لا توجد معلومات محفوظة.</p>';
+ }
+ async function loadActivity(){
+  const {data,error}=await client.from('tm_activity_logs').select('summary,event_type,created_at').order('created_at',{ascending:false}).limit(15);
+  if(error)throw error;$('activity').innerHTML=(data||[]).map(a=>'<p>'+esc(a.summary)+' · <small>'+new Date(a.created_at).toLocaleString('ar-EG')+'</small></p>').join('')||'لا توجد أنشطة مسجلة بعد.';
+ }
+ $('otpForm').addEventListener('submit',async e=>{e.preventDefault();try{const email=$('email').value.trim().toLowerCase();if(email!=='b83257227@gmail.com')throw new Error('استخدم بريد مالك Tech Market المعتمد.');const {error}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});if(error)throw error;$('verifyForm').classList.remove('hidden');notice('تم إرسال رمز الدخول. افحص بريدك الإلكتروني.');}catch(err){fail(err);}});
+ $('verifyForm').addEventListener('submit',async e=>{e.preventDefault();try{const {error}=await client.auth.verifyOtp({email:$('email').value.trim().toLowerCase(),token:$('otp').value.trim(),type:'email'});if(error)throw error;await ownerSession();}catch(err){fail(err);}});
+ $('taskForm').addEventListener('submit',async e=>{e.preventDefault();try{const {data:{user}}=await client.auth.getUser();const {error}=await client.from('tm_tasks').insert({title:$('taskTitle').value.trim(),description:$('taskDescription').value.trim(),employee_id:$('assignee').value,priority:$('priority').value,requested_by:user.id,status:'queued'});if(error)throw error;$('taskForm').reset();await loadTasks();notice('تم حفظ المهمة في قائمة الانتظار. لم يبدأ تنفيذها آليًا بعد.');}catch(err){fail(err);}});
+ $('memoryForm').addEventListener('submit',async e=>{e.preventDefault();try{const {data:{user}}=await client.auth.getUser();const {error}=await client.from('tm_company_memory').insert({title:$('memoryTitle').value.trim(),content:$('memoryContent').value.trim(),category:$('memoryCategory').value,created_by:user.id});if(error)throw error;$('memoryForm').reset();await loadMemory();notice('تم حفظ المعلومة في ذاكرة الشركة.');}catch(err){fail(err);}});
+ $('refresh').addEventListener('click',()=>loadAll().then(()=>notice('تم تحديث البيانات.')).catch(fail));
+ $('logout').addEventListener('click',async()=>{await client.auth.signOut();showLogin();});
+ client.auth.onAuthStateChange((_event)=>{setTimeout(()=>ownerSession().catch(fail),0);});
+ ownerSession().catch(fail);
+})();
+</script>
+</body></html>
