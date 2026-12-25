@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>مركز ربط التطبيقات | Tech Market</title>
+<style>
+:root{--bg:#07111f;--panel:#0d1b2d;--line:#1d3a56;--text:#f4f8fc;--muted:#a9bbcd;--cyan:#20d5ee;--green:#39d98a;--amber:#f2bd55}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#12304b 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}.wrap{width:min(1100px,94%);margin:auto}header{border-bottom:1px solid var(--line);background:#07111fee;padding:14px 0}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.logo{font-size:20px;font-weight:900}.logo span{color:var(--cyan)}a{color:var(--cyan);text-decoration:none}.hero{padding:38px 0 22px}.muted{color:var(--muted)}.notice{border:1px solid #826326;background:#2b2413;color:#f6dfaa;padding:14px 16px;border-radius:13px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px;margin:20px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;display:flex;flex-direction:column;gap:8px}.card h3{margin:0}.status{font-size:12px;padding:4px 9px;border-radius:30px;background:#392d16;color:var(--amber);width:max-content}.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:10px;background:linear-gradient(110deg,var(--cyan),#287cff);color:#04111c;font-weight:bold;margin-top:auto}.btn.alt{background:#10243a;border:1px solid var(--line);color:var(--text)}.card p{font-size:14px;color:var(--muted);margin:0}.section{margin:28px 0}.steps{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px}.steps li{margin:8px 0;color:var(--muted)}code{background:#071522;padding:3px 6px;border-radius:6px;color:var(--cyan)}footer{border-top:1px solid var(--line);margin-top:35px;padding:20px 0;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="../index.html">TECH <span>MARKET</span></a><div><a href="../index.html">الرئيسية</a>　<a href="./store.html">المتجر</a>　<a href="./admin.html">لوحة الإدارة</a></div></div></header>
+<main class="wrap">
+<section class="hero"><div class="muted">INTEGRATION CENTER · TECH MARKET</div><h1>مركز ربط التطبيقات والخدمات</h1><p class="muted">مكان موحد لتجهيز ربط المتجر بالموردين، المتاجر الإلكترونية، الشحن، الدفع، والتحليلات.</p></section>
+<div class="notice"><b>حالة الربط الحالية:</b> هذه الصفحة تجهّز روابط الخدمات وخطة التكامل فقط. لم يتم إنشاء اتصال API فعلي مع أي خدمة هنا. لا تضع مفاتيح API أو كلمات المرور في هذه الصفحة أو في ملفات GitHub. تُضاف الأسرار لاحقًا في إعدادات الخادم الآمن (Cloudflare Worker أو Supabase Edge Functions).</div>
+<section class="section"><h2>التجارة والموردون</h2><div class="grid">
+<article class="card"><h3>Shopify</h3><span class="status">بانتظار الربط</span><p>مزامنة المنتجات والأسعار والمخزون والطلبات بين Tech Market ومتجر Shopify.</p><a class="btn" href="https://admin.shopify.com/" target="_blank" rel="noopener">فتح Shopify</a></article>
+<article class="card"><h3>Printify</h3><span class="status">بانتظار الربط</span><p>منتجات الطباعة عند الطلب، خيارات الطباعة، الطلبات وحالات التنفيذ.</p><a class="btn" href="https://printify.com/app/" target="_blank" rel="noopener">فتح Printify</a></article>
+<article class="card"><h3>CJdropshipping</h3><span class="status">بانتظار الربط</span><p>استيراد كتالوج الموردين، مزامنة التوفر، إنشاء طلبات التوريد وتتبع الشحن.</p><a class="btn" href="https://cjdropshipping.com/" target="_blank" rel="noopener">فتح CJ</a></article>
+<article class="card"><h3>Amazon</h3><span class="status">بانتظار الربط</span><p>تجهيز تكامل كتالوج وأسعار أو حساب بائع عند توفر صلاحية API المناسبة.</p><a class="btn" href="https://sellercentral.amazon.com/" target="_blank" rel="noopener">فتح Seller Central</a></article>
+<article class="card"><h3>Alibaba</h3><span class="status">بانتظار الربط</span><p>مصادر الموردين وبيانات المنتجات وطلبات الشراء وفق واجهات API المتاحة.</p><a class="btn" href="https://www.alibaba.com/" target="_blank" rel="noopener">فتح Alibaba</a></article>
+<article class="card"><h3>Temu</h3><span class="status">بانتظار الربط</span><p>يحتاج إلى برنامج شراكة أو واجهة API رسمية متاحة للحساب والمنطقة. لا يوجد اتصال مفعل الآن.</p><a class="btn" href="https://www.temu.com/" target="_blank" rel="noopener">فتح Temu</a></article>
+</div></section>
+<section class="section"><h2>التشغيل والبنية الخلفية</h2><div class="grid">
+<article class="card"><h3>Supabase</h3><span class="status">مشروع معروف — التحقق مطلوب</span><p>قاعدة البيانات، حسابات العملاء والموظفين، الصلاحيات، الطلبات، المخزون، والذاكرة التشغيلية.</p><a class="btn" href="https://supabase.com/dashboard/" target="_blank" rel="noopener">فتح Supabase</a></article>
+<article class="card"><h3>Cloudflare</h3><span class="status">ملفات Worker موجودة — النشر والتحقق مطلوبان</span><p>واجهات API، تخزين الأسرار، Webhooks، حماية الطلبات، وتوزيع الملفات.</p><a class="btn" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">فتح Cloudflare</a></article>
+<article class="card"><h3>GitHub</h3><span class="status">المستودع متصل بهذه النسخة</span><p>حفظ ملفات الموقع ومراجعة التعديلات والنشر التلقائي عند تفعيل GitHub Pages أو Actions.</p><a class="btn" href="https://github.com/b83257227-cmyk/tech-market" target="_blank" rel="noopener">فتح مستودع Tech Market</a></article>
+<article class="card"><h3>WhatsApp Business</h3><span class="status">رابط تواصل فقط</span><p>استفسارات العملاء حاليًا عبر رابط واتساب. استقبال الرسائل آليًا يحتاج WhatsApp Business Platform وWebhook.</p><a class="btn" href="https://business.facebook.com/" target="_blank" rel="noopener">فتح Meta Business</a></article>
+</div></section>
+<section class="section"><h2>الدفع والشحن والتحليلات</h2><div class="grid">
+<article class="card"><h3>بوابة الدفع</h3><span class="status">غير مفعلة</span><p>تحتاج مزود دفع يدعم مصر، حسابًا تجاريًا مؤهلًا، مفاتيح API واختبار الدفع والاسترداد قبل التشغيل.</p><a class="btn alt" href="https://paymob.com/" target="_blank" rel="noopener">معلومات Paymob</a></article>
+<article class="card"><h3>شركات الشحن</h3><span class="status">قيد الإعداد</span><p>ربط أسعار الشحن، إنشاء بوليصة، اختيار نقطة الاستلام، وتحديث حالة الشحنة عبر Webhooks.</p><a class="btn alt" href="./delivery.html">صفحة الشحن الحالية</a></article>
+<article class="card"><h3>التحليلات</h3><span class="status">صفحة التحليلات موجودة</span><p>متابعة الزيارات والمنتجات الأكثر مشاهدة ومصادر الطلبات بعد تفعيل جمع البيانات.</p><a class="btn alt" href="./analytics.html">فتح التحليلات</a></article>
+</div></section>
+<section class="section steps"><h2>كيف يتم تفعيل أي ربط؟</h2><ol>
+<li>تحديد الخدمة والوظائف المطلوبة منها (استيراد منتجات، تحديث مخزون، طلبات، تتبع، أو دفع).</li>
+<li>الحصول على صلاحية API رسمية من حساب الخدمة. قد لا تتيح بعض المنصات API عامة لهذا الاستخدام.</li>
+<li>حفظ مفاتيح الربط كأسرار في الخادم فقط، وليس في المتصفح أو GitHub.</li>
+<li>إنشاء مسارات API آمنة والتحقق من Webhooks وتوقيعاتها وصلاحيات المستخدمين.</li>
+<li>اختبار المزامنة في وضع تجريبي، ثم تشغيلها بعد مراجعة النتائج.</li>
+</ol><p class="muted">لا يوجد زر «اتصال» يفعّل تكاملًا حقيقيًا دون موافقة الحساب ومفاتيح الخدمة وإعداد الخادم. هذه الصفحة لا تحفظ أي كلمات مرور أو مفاتيح.</p></section>
+</main><footer><div class="wrap">© Tech Market — مركز التكاملات</div></footer>
+</body></html>
