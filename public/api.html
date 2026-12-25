@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>توثيق API | Tech Market</title>
+<style>
+:root{--bg:#07111f;--panel:#0d1b2d;--line:#1d3a56;--text:#f4f8fc;--muted:#a9bbcd;--cyan:#20d5ee;--blue:#287cff;--amber:#f2bd55}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#12304b 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}.wrap{width:min(1000px,94%);margin:auto}header{border-bottom:1px solid var(--line);padding:14px 0;background:#07111fee}.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{font-weight:900;color:var(--cyan);text-decoration:none}a{color:var(--cyan);text-decoration:none}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}.muted{color:var(--muted)}code,pre{background:#071522;border:1px solid var(--line);border-radius:9px;color:var(--cyan)}code{padding:3px 7px}pre{padding:14px;overflow:auto;direction:ltr;text-align:left;white-space:pre-wrap}table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.method{color:#9df0bd;font-weight:bold}.warning{border-color:#826326;background:#2b2413;color:#f6dfaa}
+</style></head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="../index.html">TECH MARKET</a><div><a href="../index.html">الرئيسية</a>　<a href="./integrations.html">مركز التكاملات</a>　<a href="./admin.html">لوحة الإدارة</a></div></div></header>
+<main class="wrap">
+<h1>توثيق عناوين API</h1>
+<p class="muted">هذه الصفحة تسجل المسارات الموجودة فعليًا في كود Tech Market، وتفصلها عن التكاملات المخطط لها.</p>
+<section class="panel">
+<h2>العنوان الأساسي</h2>
+<p>تُستخدم واجهات المتجر على نفس نطاق الموقع المنشور. لا يوجد نطاق API منفصل مؤكد حتى الآن.</p>
+<pre>API Base: نفس نطاق الموقع
+المسار الحالي: /api/assistant</pre>
+</section>
+<section class="panel">
+<h2>واجهات API النشطة في الكود</h2>
+<table><thead><tr><th>المسار</th><th>الطريقة</th><th>الغرض</th><th>الحالة</th></tr></thead><tbody>
+<tr><td><code>/api/assistant</code></td><td class="method">POST</td><td>مساعد التسوق الذكي. يستقبل السؤال وقائمة منتجات اختيارية، ويعيد إجابة نصية.</td><td>موجود في <code>worker.js</code>؛ يحتاج تفعيل Cloudflare Workers AI في بيئة النشر.</td></tr>
+</tbody></table>
+<h3>مثال الطلب</h3>
+<pre>{
+  "question": "ما الفرق بين المنتجات المتاحة؟",
+  "products": [
+    {
+      "id": "item-1",
+      "name": "اسم المنتج",
+      "category": "إكسسوارات",
+      "description": "وصف مختصر",
+      "features": ["ميزة أولى", "ميزة ثانية"]
+    }
+  ]
+}</pre>
+<h3>مثال الاستجابة</h3>
+<pre>{
+  "answer": "نص رد مساعد التسوق",
+  "supplierCount": 0
+}</pre>
+<p class="muted">حد حجم جسم الطلب 16 كيلوبايت، والسؤال من 2 إلى 900 حرف. المسار لا يحتاج مفتاح API من المتصفح؛ لا ترسل أسرارًا أو بيانات دفع أو بيانات شخصية إليه.</p>
+</section>
+<section class="panel">
+<h2>مسارات غير مفعلة بعد</h2>
+<p>المنتجات والمخزون والطلبات والشحن والدفع والموردون وWebhooks ليست واجهات REST مستقلة جاهزة في Worker الحالي. لا تستخدم عناوين افتراضية لها على أنها تعمل؛ تُضاف بعد بناء كل خدمة واختبار صلاحياتها.</p>
+<table><thead><tr><th>المجال</th><th>الحالة</th><th>شرط التفعيل</th></tr></thead><tbody>
+<tr><td>المنتجات والمخزون</td><td>غير منشور كـ API عام</td><td>تحديد جداول قاعدة البيانات وسياسات الوصول.</td></tr>
+<tr><td>الطلبات</td><td>غير منشور كـ API عام</td><td>ربط قاعدة البيانات والتحقق من صلاحية العميل.</td></tr>
+<tr><td>الموردون والشركاء</td><td>غير منشور كـ API عام</td><td>صلاحيات الموردين وتدقيق البيانات.</td></tr>
+<tr><td>الدفع والشحن</td><td>غير مفعّل</td><td>مزود رسمي، أسرار خادمية، Webhooks واختبارات آمنة.</td></tr>
+</tbody></table>
+</section>
+<section class="panel warning">
+<h2>الأمان</h2>
+<ul>
+<li>مفاتيح Service Role وCloudflare API Tokens ومفاتيح مزودي الدفع تحفظ في Secrets على الخادم فقط.</li>
+<li>المفتاح العام لـ Supabase ليس بديلًا عن سياسات RLS؛ يجب أن تمنع قاعدة البيانات أي وصول غير مصرح به.</li>
+<li>لوحة الإدارة تعتمد على تسجيل دخول مالك المتجر، ويجب أن تفرض سياسات قاعدة البيانات صلاحيات المالك من جهة الخادم أيضًا.</li>
+<li>لا تضع كلمات المرور أو الرموز السرية في GitHub أو ملفات JavaScript العامة.</li>
+</ul>
+</section>
+</main></body></html>
