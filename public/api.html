@@ -14,14 +14,14 @@
 <p class="muted">هذه الصفحة تسجل المسارات الموجودة فعليًا في كود Tech Market، وتفصلها عن التكاملات المخطط لها.</p>
 <section class="panel">
 <h2>العنوان الأساسي</h2>
-<p>تُستخدم واجهات المتجر على نفس نطاق الموقع المنشور. لا يوجد نطاق API منفصل مؤكد حتى الآن.</p>
+<p>واجهة المساعد الذكي مستضافة على Cloudflare Worker مستقل عن واجهة الموقع:</p>
 <pre>API Base: نفس نطاق الموقع
 المسار الحالي: /api/assistant</pre>
 </section>
 <section class="panel">
 <h2>واجهات API النشطة في الكود</h2>
 <table><thead><tr><th>المسار</th><th>الطريقة</th><th>الغرض</th><th>الحالة</th></tr></thead><tbody>
-<tr><td><code>/api/assistant</code></td><td class="method">POST</td><td>مساعد التسوق الذكي. يستقبل السؤال وقائمة منتجات اختيارية، ويعيد إجابة نصية.</td><td>موجود في <code>worker.js</code>؛ يحتاج تفعيل Cloudflare Workers AI في بيئة النشر.</td></tr>
+<tr><td><code>https://tech-market.b83257227-9f1.workers.dev/api/assistant</code></td><td class="method">POST</td><td>مساعد التسوق الذكي. يستقبل السؤال وقائمة منتجات اختيارية، ويعيد إجابة نصية.</td><td>موجود في <code>worker.js</code>؛ يحتاج تفعيل Cloudflare Workers AI في بيئة النشر.</td></tr>
 </tbody></table>
 <h3>مثال الطلب</h3>
 <pre>{
@@ -41,7 +41,7 @@
   "answer": "نص رد مساعد التسوق",
   "supplierCount": 0
 }</pre>
-<p class="muted">حد حجم جسم الطلب 16 كيلوبايت، والسؤال من 2 إلى 900 حرف. المسار لا يحتاج مفتاح API من المتصفح؛ لا ترسل أسرارًا أو بيانات دفع أو بيانات شخصية إليه.</p>
+<p class="muted">حد حجم جسم الطلب 16 كيلوبايت، والسؤال من 2 إلى 900 حرف. يقبل الطلبات من نطاق الموقع الأساسي https://tech-markets.pages.dev مع CORS. لا يحتاج مفتاح API من المتصفح؛ لا ترسل أسرارًا أو بيانات دفع أو بيانات شخصية إليه.</p>
 </section>
 <section class="panel">
 <h2>مسارات غير مفعلة بعد</h2>
