@@ -8,4 +8,5 @@
 const sb=window.supabase.createClient("https://gfvskfxenniquzawvpjs.supabase.co","sb_publishable_tIsq3DtUjRLjJfxcdRFfdQ_Px0IE7mG");const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function load(){const {data,error}=await sb.from("partner_directory").select("id,shop_name,shop_image_url").order("shop_name");const box=document.getElementById("shops"),status=document.getElementById("status");if(error){status.textContent="تعذر تحميل المحلات الشريكة حاليًا.";return;}if(!data?.length){status.textContent="لا توجد محلات معتمدة أكملت بيانات العرض حتى الآن. ستظهر المحلات هنا بعد اعتمادها وإضافة الاسم والصورة.";return;}box.innerHTML=data.map(x=>'<article class="shop">'+(x.shop_image_url?'<img class="photo" src="'+esc(x.shop_image_url)+'" alt="صورة '+esc(x.shop_name)+'" loading="lazy">':'<div class="photo" aria-label="لا توجد صورة للمحل"></div>')+'<div class="shop-body"><h2>'+esc(x.shop_name)+'</h2><span class="pill">شريك معتمد</span></div></article>').join("");status.textContent="عدد المحلات المعروضة: "+data.length;}
 load();
-</script><script src="./analytics.js"></script></body></html>
+</script><script src="./analytics.js"></script><script src="./app-shell.js?v=20261225"></script>
+</body></html>
