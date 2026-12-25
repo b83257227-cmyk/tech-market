@@ -1,6 +1,25 @@
-const json = (data, status = 200) => new Response(JSON.stringify(data), {
+const allowedOrigins = new Set([
+  "https://tech-markets.pages.dev"
+]);
+
+const corsHeaders = (origin) => {
+  const headers = {
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    "Vary": "Origin"
+  };
+  if (allowedOrigins.has(origin)) headers["Access-Control-Allow-Origin"] = origin;
+  return headers;
+};
+
+const json = (data, status = 200, origin = "") => new Response(JSON.stringify(data), {
   status,
-  headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
+  headers: {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store",
+    ...corsHeaders(origin)
+  }
 });
 
 const clean = (value, max = 500) => String(value ?? "").replace(/[<>]/g, "").slice(0, max);
@@ -8,22 +27,29 @@ const clean = (value, max = 500) => String(value ?? "").replace(/[<>]/g, "").sli
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const origin = request.headers.get("Origin") || "";
 
     if (url.pathname === "/api/assistant") {
-      if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
-      if (!env.AI) return json({ error: "مساعد الذكاء الاصطناعي غير مفعّل على حساب الاستضافة حتى الآن." }, 503);
+      if (request.method === "OPTIONS") {
+        if (origin && !allowedOrigins.has(origin)) return new Response(null, { status: 403 });
+        return new Response(null, { status: 204, headers: corsHeaders(origin) });
+      }
+
+      if (request.method !== "POST") return json({ error: "Method not allowed" }, 405, origin);
+      if (origin && !allowedOrigins.has(origin)) return json({ error: "Origin not allowed" }, 403, origin);
+      if (!env.AI) return json({ error: "مساعد الذكاء الاصطناعي غير مفعّل على حساب الاستضافة حتى الآن." }, 503, origin);
 
       let body;
       try {
         const raw = await request.text();
-        if (raw.length > 16000) return json({ error: "الرسالة كبيرة جدًا. اختصر طلبك وحاول مرة أخرى." }, 413);
+        if (raw.length > 16000) return json({ error: "الرسالة كبيرة جدًا. اختصر طلبك وحاول مرة أخرى." }, 413, origin);
         body = JSON.parse(raw);
       } catch {
-        return json({ error: "تعذر قراءة الرسالة." }, 400);
+        return json({ error: "تعذر قراءة الرسالة." }, 400, origin);
       }
 
       const question = clean(body?.question, 900).trim();
-      if (question.length < 2) return json({ error: "اكتب ما الذي تبحث عنه." }, 400);
+      if (question.length < 2) return json({ error: "اكتب ما الذي تبحث عنه." }, 400, origin);
 
       const products = Array.isArray(body?.products) ? body.products.slice(0, 40).map(p => ({
         id: clean(p?.id, 50),
@@ -33,7 +59,7 @@ export default {
         features: Array.isArray(p?.features) ? p.features.slice(0, 6).map(x => clean(x, 120)) : []
       })) : [];
 
-      const suppliers = []; // لا توجد بيانات موردين موثقة مسجلة في قاعدة بيانات المتجر حتى الآن.
+      const suppliers = [];
       const system = [
         "أنت مساعد التسوق الذكي الرسمي لمتجر Tech Market في مصر. أجب بالعربية المصرية الواضحة وباختصار مفيد.",
         "ساعد العميل على فهم احتياجه، واقترح فقط المنتجات الموجودة في كتالوج JSON المرسل لك. لا تخترع منتجات أو موديلات أو مواصفات غير موجودة في بيانات الكتالوج.",
@@ -55,10 +81,10 @@ export default {
           temperature: 0.25
         });
         const answer = result?.response || result?.result?.response || result?.generated_text || "";
-        if (!answer) return json({ error: "لم يصل رد من المساعد. حاول مرة أخرى." }, 502);
-        return json({ answer: String(answer).slice(0, 3500), supplierCount: suppliers.length });
-      } catch (error) {
-        return json({ error: "تعذر تشغيل المساعد الآن. جرّب مرة أخرى بعد قليل." }, 503);
+        if (!answer) return json({ error: "لم يصل رد من المساعد. حاول مرة أخرى." }, 502, origin);
+        return json({ answer: String(answer).slice(0, 3500), supplierCount: suppliers.length }, 200, origin);
+      } catch {
+        return json({ error: "تعذر تشغيل المساعد الآن. جرّب مرة أخرى بعد قليل." }, 503, origin);
       }
     }
 
