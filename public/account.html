@@ -20,8 +20,13 @@ async function signInWithGoogle(){
 }
 $("googleLoginBtn").onclick=signInWithGoogle;
 $("backButton").onclick=()=>{if(window.history.length>1)window.history.back();else location.href="./index.html";};
-const authError=new URLSearchParams(location.search).get("error_description")||new URLSearchParams(location.search).get("error");
-if(authError){say("authStatus","تعذر تسجيل الدخول عبر Google. مزوّد Google غير مفعّل في إعدادات Supabase بعد. ارجع للمتجر أو أعد المحاولة بعد تفعيل الخدمة.");}
+const queryErrors=new URLSearchParams(location.search),hashErrors=new URLSearchParams(location.hash.replace(/^#/,""));
+const authError=queryErrors.get("error_description")||queryErrors.get("error")||hashErrors.get("error_description")||hashErrors.get("error");
+if(authError){
+ const normalized=authError.toLowerCase();
+ const providerDisabled=normalized.includes("unsupported provider")||normalized.includes("provider is not enabled");
+ say("authStatus",providerDisabled?"تسجيل Google غير مفعّل بعد في إعدادات Supabase. يلزم تفعيل مزوّد Google وإضافة بيانات OAuth ثم المحاولة مجددًا.":"تعذر تسجيل الدخول باستخدام Google: "+authError);
+}
 async function loadAccount(){const {data:{user}}=await sb.auth.getUser();if(!user)return;const next=new URLSearchParams(location.search).get("next");if(next==="partner"){location.replace("./index.html#partners");return;}if(next==="checkout"){location.replace("./index.html#order");return;}const {data:profile,error}=await sb.from("profiles").select("display_name,phone,role,account_status,account_type").eq("id",user.id).single();if(error){say("authStatus","تم تسجيل الدخول، لكن تعذر تحميل ملف الحساب: "+error.message);return;} $("authPanel").classList.add("hidden");$("recoveryPanel").classList.add("hidden");$("accountPanel").classList.remove("hidden");say("displayName",profile.display_name||"");$("editDisplayName").value=profile.display_name||"";$("editPhone").value=profile.phone||"";say("accountEmail",user.email||"");say("accountRole",({customer:"عميل",partner:"محل شريك",supplier:"مورد",delivery:"مندوب توصيل"})[profile.account_type]||({admin:"مدير المتجر",partner:"محل شريك",seller:"بائع"})[profile.role]||"عميل");say("profileStatus",({active:"نشط",pending:"بانتظار مراجعة الإدارة",suspended:"موقوف"})[profile.account_status]||profile.account_status);say("accountStatus",profile.account_status==="pending"?"استلمنا طلب انضمامك. ستظهر خدمات نوع الحساب بعد مراجعة الإدارة واعتماده.":"حسابك جاهز للاستخدام.");if(profile.account_status==="active"&&profile.account_type!=="customer")$("workspaceLink").classList.remove("hidden");await loadCustomerOrders(user.id);if(profile.role==="admin"&&profile.account_status==="active"){$("adminLink").classList.remove("hidden");$("ownerLink").classList.remove("hidden");}if((profile.role==="partner"||profile.role==="seller")&&profile.account_status==="active")$("sellerLink").classList.remove("hidden");}
 async function loadCustomerOrders(userId){
  const status=$("ordersStatus"),list=$("customerOrders");
