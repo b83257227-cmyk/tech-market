@@ -12,4 +12,5 @@
 const sb=window.supabase.createClient("https://gfvskfxenniquzawvpjs.supabase.co","sb_publishable_tIsq3DtUjRLjJfxcdRFfdQ_Px0IE7m");const $=id=>document.getElementById(id);
 async function init(){const {data:{user}}=await sb.auth.getUser();if(!user){location.replace("./account.html?next=owner");return;}const {data:p,error}=await sb.from("profiles").select("display_name,role,account_status").eq("id",user.id).single();if(error||!p||p.role!=="admin"||p.account_status!=="active"){$("status").textContent="هذا القسم مخصص لحسابات إدارة Tech Market المعتمدة فقط.";return;}$("identity").textContent="مرحبًا "+(p.display_name||user.email)+" — تم التحقق من صلاحية المالك/الإدارة.";$("status").textContent="تم التحقق من الصلاحية. اختر القسم المطلوب.";$("dashboard").classList.remove("hidden");}
 $("logout").onclick=async()=>{await sb.auth.signOut();location.replace("./account.html");};init();
-</script><script src="./assistant-widget.js"></script><script src="./analytics.js"></script></body></html>
+</script><script src="./assistant-widget.js"></script><script src="./analytics.js"></script><script src="./app-shell.js?v=20261225"></script>
+</body></html>
