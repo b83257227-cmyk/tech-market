@@ -520,6 +520,29 @@ input:focus,textarea:focus,select:focus{outline:2px solid #d7a36c55;border-color
 @media(max-width:760px){.nav{align-items:center;flex-wrap:wrap}.nav nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;padding:4px 0 8px;scrollbar-width:none}.nav nav::-webkit-scrollbar{display:none}.hero{grid-template-columns:1fr;padding:36px 0 26px;text-align:right}.hero-art{min-height:190px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}.product-photo-wrap{height:155px}.card .actions{grid-template-columns:1fr}.value-strip,.how-grid{grid-template-columns:1fr}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}.product-photo-wrap{height:205px}}
 
+
+/* Final Floot parity override: applied after every legacy storefront theme */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark!important;--bg:#090f19!important;--panel:#111c2b!important;--panel2:#142236!important;--line:#2b4058!important;--text:#f4f1eb!important;--muted:#a8b5c4!important;--cyan:#d7a36c!important;--blue:#e5b77f!important;--green:#70b48b!important}
+html,body{background:#090f19!important;color:#f4f1eb!important;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif!important}
+body{background:radial-gradient(ellipse at 50% -10%,#1b2c40 0,transparent 42%),#090f19!important}
+header,.site-header{background:rgba(9,15,25,.96)!important;border-color:#2b4058!important}
+.logo,.logo span,.brand,.brand span{color:#d7a36c!important}
+nav,nav a,.nav a{color:#a8b5c4!important}
+nav a:hover,.nav a:hover{color:#e5b77f!important}
+.kicker,.eyebrow,.hero-proof span:before,.section-head a,.price,.total,.hero h1 span,.hero-copy h1 span,.hero h1 .accent,.highlight{color:#e5b77f!important}
+.hero h1,.hero-copy h1,h1,h2,h3{color:#f4f1eb}
+.hero p,.hero-copy p,.muted,.hero-proof{color:#a8b5c4!important}
+button:not(.secondary):not(.outline),.btn:not(.secondary):not(.outline),.hero-actions .btn:not(.secondary){background:linear-gradient(120deg,#d7a36c,#e5b77f)!important;color:#1b120a!important;border:1px solid #d7a36c!important;box-shadow:0 7px 22px #d7a36c22!important}
+.btn.secondary,button.secondary,.outline{background:#20334a!important;color:#e8edf3!important;border:1px solid #2b4058!important;box-shadow:none!important}
+.hero-visual,.hero-art,.visual,.motion-stage{background:radial-gradient(ellipse at 50% 45%,#294158 0,#111c2b 70%)!important;border-color:#d7a36c55!important;box-shadow:0 20px 70px #0005!important}
+.card,.panel,.cat,.value-item,.how-step,.shop,.partner,.floating-note,.tm-command{background:linear-gradient(155deg,#142236,#0e1826)!important;color:#f4f1eb!important;border-color:#2b4058!important}
+.product-tag,.kicker{background-color:#17283a!important;border-color:#d7a36c55!important}
+input,textarea,select,.toolbar input,.toolbar select{background:#09131f!important;color:#f4f1eb!important;border-color:#2b4058!important}
+footer,.mobile-dock{background:#080d15!important;color:#a8b5c4!important;border-color:#2b4058!important}
+a{color:inherit}
+@media(max-width:760px){.hero h1,.hero-copy h1{color:#f4f1eb!important}.hero h1 span,.hero-copy h1 span{color:#e5b77f!important}}
+
 </style>
 <script defer src="../canonical-redirect.js"></script>
 </head>
