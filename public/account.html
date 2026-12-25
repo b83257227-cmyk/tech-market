@@ -30,7 +30,7 @@ async function signInWithProvider(provider,buttonId){
 $("facebookLoginBtn").onclick=()=>signInWithProvider("facebook","facebookLoginBtn");
 $("githubLoginBtn").onclick=()=>signInWithProvider("github","githubLoginBtn");
 function normalizePhone(value){
- let p=value.replace(/[\\s()-]/g,"");
+ let p=value.replace(/[\s()-]/g,"");
  if(/^01[0125][0-9]{8}$/.test(p))p="+20"+p.slice(1);
  else if(/^201[0125][0-9]{8}$/.test(p))p="+"+p;
  else if(/^1[0125][0-9]{8}$/.test(p))p="+20"+p;
