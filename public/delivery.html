@@ -9,4 +9,5 @@ async function load(){const {data,error}=await sb.from("orders").select("id,orde
 $("rows").addEventListener("change",async e=>{if(!e.target.dataset.id)return;const {error}=await sb.rpc("set_delivery_order_status",{p_order_id:e.target.dataset.id,p_status:e.target.value});$("message").textContent=error?"تعذر تحديث الطلب: "+error.message:"تم تحديث حالة الطلب.";await load();});init();
 </script><script src="./assistant-widget.js"></script>
 <script src="./analytics.js"></script>
+<script src="./app-shell.js?v=20261225"></script>
 </body></html>
