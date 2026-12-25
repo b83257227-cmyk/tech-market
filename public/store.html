@@ -899,7 +899,7 @@ document.querySelectorAll(".side-drawer a").forEach(a=>a.addEventListener("click
 document.getElementById("themeToggle").addEventListener("click",()=>{document.body.classList.toggle("light-mode");});
 document.getElementById("installFromMenu").addEventListener("click",()=>{closeMenu();siteActionsMenu.hidden=false;installButton.setAttribute("aria-expanded","true");installButton.scrollIntoView({behavior:"smooth",block:"nearest"});});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
-const mirrorLink=document.getElementById("siteMirrorLink");if(mirrorLink){const host=location.hostname;const alternate=host==="tech-markets.pages.dev"?"tech-market-c2f.pages.dev":"tech-markets.pages.dev";mirrorLink.href="https://"+alternate+"/";mirrorLink.title="الانتقال إلى النسخة الأخرى من Tech Market";}
+const mirrorLink=document.getElementById("siteMirrorLink");if(mirrorLink){mirrorLink.href="https://b83257227-cmyk.github.io/tech-market/";mirrorLink.title="العنوان الأساسي الموحد لموقع Tech Market";mirrorLink.textContent="العنوان الأساسي للموقع";}
 
 window.addEventListener("appinstalled",()=>{installPrompt=null;installSiteAction.textContent="تم تثبيت الموقع على الهاتف";});
 
