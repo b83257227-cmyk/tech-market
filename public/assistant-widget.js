@@ -78,5 +78,5 @@
       response.innerHTML=localAnswer;
     }
     body.scrollTop=body.scrollHeight;
-  });;
+  });
 })();
