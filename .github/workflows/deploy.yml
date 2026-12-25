@@ -1,7 +1,13 @@
-name: Manual deploy Tech Market Worker
+name: Deploy Tech Market Worker
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'worker.js'
+      - 'wrangler.toml'
+      - '.github/workflows/deploy.yml'
 
 jobs:
   deploy:
