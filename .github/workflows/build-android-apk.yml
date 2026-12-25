@@ -37,11 +37,21 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Bundle the current storefront
+      - name: Bundle the complete storefront
         run: |
-          mkdir -p android/app/src/main/assets/www
-          cp -R public/. android/app/src/main/assets/www/
-          test -s android/app/src/main/assets/www/index.html
+          WWW="android/app/src/main/assets/www"
+          mkdir -p "$WWW" "$WWW/public"
+
+          # The Android WebView starts at /www/index.html, so use the real
+          # repository homepage (not public/index.html, which is a web redirect stub).
+          cp index.html about.html admin.html contact.html icon.svg manifest.webmanifest privacy.html terms.html canonical-redirect.js "$WWW/"
+          cp -R public/. "$WWW/public/"
+
+          # Fail the build if the app entry point is missing or is the redirect-only stub.
+          test -s "$WWW/index.html"
+          grep -q '<main' "$WWW/index.html"
+          test -s "$WWW/public/store.html"
+          test -s "$WWW/public/account.html"
 
       - name: Build installable debug APK
         working-directory: android
