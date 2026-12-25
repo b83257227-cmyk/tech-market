@@ -42,9 +42,41 @@
     if(/مساعدة|دعم|مشكلة/.test(s))return 'يمكنك فتح تذكرة دعم من صفحة مركز الدعم. <a href="./support.html">مركز الدعم</a>';
     return 'لم أجد إجابة مؤكدة لهذا السؤال. أرسل استفسارك لفريق المتجر عبر <a href="https://wa.me/201092752793" target="_blank" rel="noopener">واتساب الدعم</a> أو افتح <a href="./faq.html">الأسئلة الشائعة</a>.';
   };
-  panel.querySelector('#tm-assist-inputrow').addEventListener('submit',e=>{
-    e.preventDefault();const input=panel.querySelector('#tm-assist-input');const q=input.value.trim();if(!q)return;
-    const safe=q.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    const item=document.createElement('p');item.innerHTML='<strong>أنت:</strong> '+safe+'<br><strong>المساعد:</strong> '+reply(q);body.appendChild(item);input.value='';body.scrollTop=body.scrollHeight;
-  });
+  panel.querySelector('#tm-assist-inputrow').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const input=panel.querySelector('#tm-assist-input');
+    const q=input.value.trim();
+    if(!q)return;
+    input.value='';
+    const item=document.createElement('p');
+    const userLabel=document.createElement('strong');userLabel.textContent='أنت: ';
+    const assistantLabel=document.createElement('strong');assistantLabel.textContent='المساعد: ';
+    const response=document.createElement('span');
+    item.append(userLabel,document.createTextNode(q),document.createElement('br'),assistantLabel,response);
+    body.appendChild(item);
+    body.scrollTop=body.scrollHeight;
+
+    const localAnswer=reply(q);
+    const needsAI=localAnswer.startsWith('لم أجد إجابة مؤكدة');
+    if(!needsAI){
+      response.innerHTML=localAnswer;
+      return;
+    }
+
+    response.textContent='جارٍ إعداد إجابة...';
+    try{
+      const result=await fetch('https://tech-market.b83257227-9f1.workers.dev/api/assistant',{
+        method:'POST',
+        mode:'cors',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({question:q,products:[]})
+      });
+      const data=await result.json();
+      if(!result.ok||!data.answer)throw new Error(data.error||'تعذر الحصول على رد.');
+      response.textContent=String(data.answer).slice(0,3500);
+    }catch(error){
+      response.innerHTML=localAnswer;
+    }
+    body.scrollTop=body.scrollHeight;
+  });;
 })();
