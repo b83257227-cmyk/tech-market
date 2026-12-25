@@ -488,6 +488,38 @@ input:focus,textarea:focus,select:focus{outline:2px solid #C9A45C55;border-color
 footer{background:#040710;border-color:#ffffff1a}
 :focus-visible{outline-color:#E0C27A}
 
+
+/* Floot Tech Market visual system parity */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--bg:#090f19;--panel:#111c2b;--panel2:#142236;--line:#2b4058;--text:#f4f1eb;--muted:#a8b5c4;--cyan:#d7a36c;--blue:#e5b77f;--green:#70b48b;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:radial-gradient(ellipse at 50% -10%,#1b2c40 0,transparent 42%),var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;line-height:1.85}
+header{background:rgba(9,15,25,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.logo span,.kicker,.price,.total{color:#d7a36c}
+nav{color:var(--muted);gap:12px}nav a:hover{color:#e5b77f}
+button,.btn{background:linear-gradient(120deg,#d7a36c,#e5b77f);color:#1b120a;border-radius:12px;box-shadow:0 7px 22px #d7a36c22;font-family:inherit;font-weight:700}
+button:hover,.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn.secondary,button.secondary{background:#20334a;color:#e8edf3;border:1px solid var(--line);box-shadow:none}
+.hero-art{border-color:#d7a36c55;background:radial-gradient(ellipse,#294158,#111c2b 70%);box-shadow:0 20px 70px #0005}
+.hero-art .device{filter:drop-shadow(0 10px 20px #d7a36c55)}
+.notice{border-color:#92601f;background:#2b2413;color:#fff5df}
+.cat,.card,.panel,.value-item,.how-step{background:linear-gradient(155deg,#142236,#0e1826);border-color:var(--line);color:var(--text)}
+.cat.active,.cat:hover,.shipping-choice.active{border-color:#d7a36c;background:#20334a}
+input,textarea,select,.toolbar input,.toolbar select{background:#09131f;border-color:var(--line);color:var(--text);font-family:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid #d7a36c55;border-color:#d7a36c}
+.product-art{background:#1b2b3e;color:#d7a36c}
+.price{background:#d7a36c1a;border-color:#d7a36c55}
+.product-tag{border-color:#d7a36c55;background:#17283a;color:#e5b77f}
+.product-specs span{background:#ffffff08;border-color:#ffffff12;color:#c6d0dc}
+.card{box-shadow:0 12px 32px #0003}.card:hover{border-color:#d7a36c88;box-shadow:0 18px 42px #0006}
+.outline{background:transparent!important;color:#f4f1eb!important;border:1px solid #56677c!important;box-shadow:none!important}
+.panel{box-shadow:0 12px 35px #0002}.pickup-panel,.shipping-choice{background:#0d1725;border-color:var(--line)}
+.total{color:#d7a36c}footer{background:#080d15;border-color:#ffffff1a;color:var(--muted)}
+.modal-card{background:#142236;border-color:var(--line)}
+:focus-visible{outline:2px solid #e5b77f;outline-offset:3px}
+@media(max-width:760px){.nav{align-items:center;flex-wrap:wrap}.nav nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;padding:4px 0 8px;scrollbar-width:none}.nav nav::-webkit-scrollbar{display:none}.hero{grid-template-columns:1fr;padding:36px 0 26px;text-align:right}.hero-art{min-height:190px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}.product-photo-wrap{height:155px}.card .actions{grid-template-columns:1fr}.value-strip,.how-grid{grid-template-columns:1fr}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.product-photo-wrap{height:205px}}
+
 </style>
 <script defer src="../canonical-redirect.js"></script>
 </head>
