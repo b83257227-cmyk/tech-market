@@ -2,14 +2,14 @@
   "id": "./",
   "name": "Tech Market Egypt",
   "short_name": "Tech Market",
-  "description": "متجر Tech Market للإيربودز والإكسسوارات الإلكترونية",
+  "description": "متجر Tech Market للهواتف والسماعات والإكسسوارات التقنية",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#07111f",
-  "theme_color": "#07111f",
+  "background_color": "#100d1c",
+  "theme_color": "#6c3ce9",
   "icons": [
     {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
   ]
