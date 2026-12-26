@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090f19"><meta name="description" content="نسخة الويب من تطبيق Tech Market">
+<title>Tech Market | التطبيق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090f19;--panel:#111c2b;--panel2:#142236;--line:#2b4058;--gold:#d7a36c;--text:#f4f1eb;--muted:#a8b5c4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1b2c40,transparent 42%),var(--bg);color:var(--text);font:14px/1.8 'IBM Plex Sans Arabic',Tahoma,sans-serif;padding-bottom:90px}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 28px));margin:auto}.bar{position:sticky;top:0;z-index:20;background:#090f19ed;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}.barin{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;direction:ltr;letter-spacing:1px}.brand b{color:var(--gold)}.brand small{display:block;direction:rtl;color:var(--muted);font-weight:400;letter-spacing:0;font-size:10px}.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;padding:9px 13px;font:inherit;cursor:pointer}.gold{background:linear-gradient(115deg,var(--gold),#e7bd8f);color:#1b120a;border:0;font-weight:800}
+.navtop{display:flex;gap:8px;overflow:auto;padding:10px 0;scrollbar-width:none}.navtop a{white-space:nowrap;border:1px solid var(--line);border-radius:25px;padding:6px 13px;background:var(--panel);color:var(--muted);font-size:12px}.navtop a.active{background:var(--gold);color:#17120d;border-color:var(--gold)}
+.hero{padding:34px 0 22px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:1.5px}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.4;margin:8px 0}.hero p{color:var(--muted);max-width:680px;margin:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.tile{display:flex;flex-direction:column;gap:7px;min-height:132px;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,var(--panel2),var(--panel));transition:.18s}.tile:hover{transform:translateY(-2px);border-color:var(--gold)}.ico{font-size:23px;color:var(--gold)}.tile b{font-size:14px}.tile small{color:var(--muted);font-size:11px;line-height:1.6}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:30px 0 12px}.sectionhead h2{margin:0;font-size:20px}.sectionhead span{color:var(--muted);font-size:11px}.status{padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--muted)}
+.bottom{position:fixed;z-index:30;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#090f19f5;border-top:1px solid var(--line);backdrop-filter:blur(15px)}.bottom a{display:grid;justify-items:center;color:var(--muted);font-size:10px}.bottom i{font-style:normal;font-size:20px;color:var(--gold)}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.tile{min-height:120px;padding:13px}.hero{padding-top:25px}.actions .btn:first-child{display:none}}
+@media(min-width:761px){.bottom{left:50%;right:auto;transform:translateX(-50%);width:min(680px,100%);border:1px solid var(--line);border-bottom:0;border-radius:15px 15px 0 0}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap barin"><a class="brand" href="./app.html">TECH <b>MARKET</b><small>تطبيق المتجر الإلكتروني</small></a><div class="actions"><a class="btn" href="./account.html">حسابي ♙</a><a class="btn gold" href="./store.html">تسوق الآن</a></div></div>
+<div class="wrap"><nav class="navtop"><a class="active" href="./app.html">الرئيسية</a><a href="./store.html">المتجر والأقسام</a><a href="./ai-helper.html">المساعد الذكي</a><a href="./track.html">تتبع الطلبات</a><a href="./delivery.html">مراكز التوصيل</a><a href="./partners.html">الشركاء</a><a href="./integrations.html">التكاملات</a><a href="./support.html">الدعم</a><a href="./account.html">حسابي</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><span class="eyebrow">TECH MARKET · WEB APP</span><h1>كل خدمات Tech Market<br><span style="color:var(--gold)">في واجهة واحدة.</span></h1><p>نسخة الويب الموحّدة: التسوق والطلبات والمساعد الذكي والشركاء والتوصيل والحساب. افتح أي قسم من الأقسام التالية.</p></section>
+<div class="sectionhead"><h2>خدمات التطبيق</h2><span>القائمة الرئيسية</span></div>
+<section class="grid">
+<a class="tile" href="./store.html"><span class="ico">▦</span><b>المتجر والمنتجات</b><small>تصفح الأقسام والبحث عن المنتجات وإضافتها للسلة.</small></a>
+<a class="tile" href="./ai-helper.html"><span class="ico">✦</span><b>المساعد الذكي</b><small>مساعدة في اختيار المنتجات والتوافق والمقارنة.</small></a>
+<a class="tile" href="./track.html"><span class="ico">⌖</span><b>طلباتي والتتبع</b><small>عرض الطلبات وحالتها ورقم التتبع.</small></a>
+<a class="tile" href="./account.html"><span class="ico">♙</span><b>حساب العميل</b><small>تسجيل الدخول وبيانات الحساب وسجل الطلبات.</small></a>
+<a class="tile" href="./partners.html"><span class="ico">♧</span><b>المحلات الشريكة</b><small>دليل المحلات المعتمدة ضمن شبكة المتجر.</small></a>
+<a class="tile" href="./partner-dashboard.html"><span class="ico">▤</span><b>لوحة الشريك</b><small>إدارة منتجات المحل وطلبات الشراكة والعمولات.</small></a>
+<a class="tile" href="./supplier.html"><span class="ico">📦</span><b>بوابة المورد</b><small>متابعة الطلبات والتجهيز وتحديثات المورد.</small></a>
+<a class="tile" href="./courier.html"><span class="ico">🚚</span><b>شاشة المندوب</b><small>الطلبات المسندة وتحديث حالة التوصيل.</small></a>
+<a class="tile" href="./owner.html"><span class="ico">⚙</span><b>مركز تحكم المالك</b><small>إدارة المتجر والطلبات والمنتجات والشركاء.</small></a>
+<a class="tile" href="./delivery.html"><span class="ico">⌖</span><b>مراكز التوصيل</b><small>معلومات مراكز الشحن وطرق الوصول.</small></a>
+<a class="tile" href="./integrations.html"><span class="ico">⛓</span><b>مركز التكاملات</b><small>إعدادات الربط والخدمات الخارجية.</small></a>
+<a class="tile" href="./support.html"><span class="ico">؟</span><b>الدعم وخدمة العملاء</b><small>إرسال استفسار ومتابعة طلب المساعدة.</small></a>
+<a class="tile" href="./apps-library.html"><span class="ico">▣</span><b>مكتبة التطبيقات</b><small>دليل التطبيقات والألعاب والمواقع.</small></a>
+<a class="tile" href="./device-center.html"><span class="ico">◉</span><b>مركز الأجهزة</b><small>أدوات وتقارير الأجهزة.</small></a>
+<a class="tile" href="./learn.html"><span class="ico">⌑</span><b>التعلم والمحتوى</b><small>محتوى تعليمي ومصادر تقنية.</small></a>
+<a class="tile" href="./legal.html"><span class="ico">♧</span><b>السياسات والشروط</b><small>سياسات الاستخدام والخصوصية.</small></a>
+</section>
+<div class="sectionhead"><h2>حالة الربط</h2><span>البيانات الفعلية</span></div>
+<div class="status" id="connection">هذه الواجهة تجمع روابط أقسام الموقع الحالية. ربط الحسابات والطلبات وقاعدة بيانات Floot المشتركة يحتاج نشر التطبيق وتفعيل جسر API آمن؛ لن نعرض بيانات تجريبية على أنها حقيقية.</div>
+</main>
+<nav class="bottom"><a href="./app.html"><i>⌂</i>الرئيسية</a><a href="./store.html"><i>▦</i>المتجر</a><a href="./track.html"><i>⌖</i>التتبع</a><a href="./partners.html"><i>♧</i>الشركاء</a><a href="./account.html"><i>♙</i>حسابي</a></nav>
+</body></html>
