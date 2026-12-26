@@ -22,7 +22,64 @@ $("backButton").onclick=()=>{if(window.history.length>1)window.history.back();el
 const queryErrors=new URLSearchParams(location.search),hashErrors=new URLSearchParams(location.hash.replace(/^#/,""));
 const authError=queryErrors.get("error_description")||queryErrors.get("error")||hashErrors.get("error_description")||hashErrors.get("error");
 if(authError){say("authStatus","تعذر تسجيل الدخول باستخدام Google: "+authError);}
-async function loadAccount(){try{const {data:{user},error:userError}=await sb.auth.getUser();if(userError)throw userError;if(!user){say("authStatus","لم يتم العثور على جلسة دخول. اضغط على Google وسجّل الدخول مرة أخرى.");return;}const next=new URLSearchParams(location.search).get("next");if(next==="partner"){location.replace("./index.html#partners");return;}if(next==="checkout"){location.replace("./index.html#order");return;}const {data:profile,error}=await sb.from("profiles").select("display_name,phone,role,account_status,account_type").eq("id",user.id).single();if(error){say("authStatus","تم تسجيل الدخول، لكن تعذر تحميل ملف الحساب: "+error.message);return;} $("authPanel").classList.add("hidden");$("accountPanel").classList.remove("hidden");say("displayName",profile.display_name||"");$("editDisplayName").value=profile.display_name||"";$("editPhone").value=profile.phone||"";say("accountEmail",user.email||user.phone||"حساب مسجل برقم الهاتف");say("accountRole",({customer:"عميل",partner:"محل شريك",supplier:"مورد",delivery:"مندوب توصيل"})[profile.account_type]||({admin:"مدير المتجر",partner:"محل شريك",seller:"بائع"})[profile.role]||"عميل");say("profileStatus",({active:"نشط",pending:"بانتظار مراجعة الإدارة",suspended:"موقوف"})[profile.account_status]||profile.account_status);say("accountStatus",profile.account_status==="pending"?"استلمنا طلب انضمامك. ستظهر خدمات نوع الحساب بعد مراجعة الإدارة واعتماده.":"حسابك جاهز للاستخدام.");if(profile.account_status==="active"&&profile.account_type!=="customer")$("workspaceLink").classList.remove("hidden");await loadCustomerOrders(user.id);if(profile.role==="admin"&&profile.account_status==="active"){$("adminLink").classList.remove("hidden");$("ownerLink").classList.remove("hidden");}if((profile.role==="partner"||profile.role==="seller")&&profile.account_status==="active")$("sellerLink").classList.remove("hidden");}catch(error){say("authStatus","تمت محاولة الدخول لكن تعذر عرض بيانات الحساب: "+(error?.message||"خطأ غير معروف"));}}
+let accountLoadPromise=null;
+async function loadAccount(){
+ if(accountLoadPromise)return accountLoadPromise;
+ accountLoadPromise=(async()=>{
+  try{
+   const {data:{session},error:sessionError}=await sb.auth.getSession();
+   if(sessionError)throw sessionError;
+   const user=session?.user;
+   if(!user){
+    $("accountPanel").classList.add("hidden");
+    $("authPanel").classList.remove("hidden");
+    say("authStatus","لم يتم العثور على جلسة دخول محفوظة. اضغط على Google لإكمال تسجيل الدخول.");
+    return;
+   }
+   $("authPanel").classList.add("hidden");
+   $("accountPanel").classList.remove("hidden");
+   const metadata=user.user_metadata||{};
+   const fallbackName=metadata.full_name||metadata.name||metadata.display_name||user.email?.split("@")[0]||"مستخدم Tech Market";
+   say("displayName",fallbackName);
+   say("accountEmail",user.email||"حساب Google مسجل");
+   $("editDisplayName").value=metadata.full_name||metadata.name||metadata.display_name||"";
+   $("editPhone").value=metadata.phone||"";
+   say("accountRole","عميل");
+   say("profileStatus","نشط");
+   say("accountStatus","تم تسجيل الدخول باستخدام Google. جارٍ تحميل بيانات الملف الشخصي...");
+   const next=new URLSearchParams(location.search).get("next");
+   if(next==="partner"){location.replace("./index.html#partners");return;}
+   if(next==="checkout"){location.replace("./index.html#order");return;}
+   const {data:profile,error:profileError}=await sb.from("profiles").select("display_name,phone,role,account_status,account_type").eq("id",user.id).maybeSingle();
+   if(profileError){
+    say("accountStatus","تم تسجيل الدخول بنجاح، لكن تعذر تحميل الملف الشخصي من قاعدة البيانات: "+profileError.message+" — يمكنك تحديث الاسم وحفظه لاحقًا.");
+    await loadCustomerOrders(user.id);
+    return;
+   }
+   if(!profile){
+    say("accountStatus","تم تسجيل الدخول بنجاح. لم يُنشأ ملف المستخدم تلقائيًا بعد؛ بيانات Google ظاهرة ويمكن استكمال الملف.");
+    await loadCustomerOrders(user.id);
+    return;
+   }
+   const name=profile.display_name||fallbackName;
+   say("displayName",name);
+   $("editDisplayName").value=profile.display_name||"";
+   $("editPhone").value=profile.phone||"";
+   say("accountRole",({customer:"عميل",partner:"محل شريك",supplier:"مورد",delivery:"مندوب توصيل"})[profile.account_type]||({admin:"مدير المتجر",partner:"محل شريك",seller:"بائع"})[profile.role]||"عميل");
+   say("profileStatus",({active:"نشط",pending:"بانتظار مراجعة الإدارة",suspended:"موقوف"})[profile.account_status]||profile.account_status||"غير محدد");
+   say("accountStatus",profile.account_status==="pending"?"استلمنا طلب انضمامك. ستظهر خدمات نوع الحساب بعد مراجعة الإدارة واعتماده.":"حسابك جاهز للاستخدام.");
+   if(profile.account_status==="active"&&profile.account_type!=="customer")$("workspaceLink").classList.remove("hidden");
+   if(profile.role==="admin"&&profile.account_status==="active"){$("adminLink").classList.remove("hidden");$("ownerLink").classList.remove("hidden");}
+   if((profile.role==="partner"||profile.role==="seller")&&profile.account_status==="active")$("sellerLink").classList.remove("hidden");
+   await loadCustomerOrders(user.id);
+  }catch(error){
+   $("accountPanel").classList.remove("hidden");
+   $("authPanel").classList.add("hidden");
+   say("accountStatus","حدث خطأ أثناء تحميل الحساب: "+(error?.message||"خطأ غير معروف"));
+  }finally{accountLoadPromise=null;}
+ })();
+ return accountLoadPromise;
+}
 async function loadCustomerOrders(userId){
  const status=$("ordersStatus"),list=$("customerOrders");
  const {data,error}=await sb.from("orders").select("order_number,status,subtotal_egp,created_at").eq("user_id",userId).order("created_at",{ascending:false}).limit(20);
@@ -41,8 +98,7 @@ async function loadCustomerOrders(userId){
 }
 $("saveProfileBtn").onclick=async()=>{const button=$("saveProfileBtn"),name=$("editDisplayName").value.trim(),phone=$("editPhone").value.trim();if(!name)return say("profileSaveStatus","اكتب الاسم أولًا.");button.disabled=true;say("profileSaveStatus","جارٍ حفظ بيانات الحساب...");try{const {data:{user},error:userError}=await sb.auth.getUser();if(userError)throw userError;if(!user){say("profileSaveStatus","انتهت جلسة الدخول. سجّل الدخول مرة أخرى.");return;}const {data,error}=await sb.from("profiles").update({display_name:name,phone:phone||null}).eq("id",user.id).select("id,display_name,phone").maybeSingle();if(error)throw error;if(!data){say("profileSaveStatus","لم يتم العثور على ملف الحساب لتحديثه. سجّل الخروج ثم الدخول، وإذا استمرت المشكلة تواصل مع الدعم.");return;}say("displayName",data.display_name||name);$("editDisplayName").value=data.display_name||name;$("editPhone").value=data.phone||"";say("profileSaveStatus","تم حفظ بيانات حسابك والتحقق من تسجيلها بنجاح.");}catch(error){say("profileSaveStatus","تعذر حفظ البيانات: "+(error?.message||"تحقق من اتصال الإنترنت ثم حاول مرة أخرى."));}finally{button.disabled=false;}};
 $("logoutBtn").onclick=async()=>{await sb.auth.signOut();location.reload();};
-let accountLoadInProgress=false;
-sb.auth.onAuthStateChange((event)=>{if(event==="SIGNED_IN"||event==="INITIAL_SESSION"){if(!accountLoadInProgress){accountLoadInProgress=true;setTimeout(async()=>{try{await loadAccount();}finally{accountLoadInProgress=false;}},0);}}});
+sb.auth.onAuthStateChange((event)=>{if(event==="SIGNED_IN"||event==="INITIAL_SESSION"||event==="TOKEN_REFRESHED"){setTimeout(()=>loadAccount(),0);}});
 loadAccount();
 </script><script src="./assistant-widget.js"></script>
 <script src="./analytics.js"></script>
