@@ -4,7 +4,12 @@ const style=document.createElement("style");
 style.textContent=`
 :root{color-scheme:dark;--bg:#090f19;--panel:#111c2b;--panel2:#142236;--line:#293b50;--text:#edf3f8;--muted:#a8b5c4;--gold:#d7a36c;--teal:#1d7183}
 html,body{background-color:#090f19!important;color:#edf3f8!important;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif!important}
-body{padding-bottom:82px!important}
+body{padding-bottom:88px!important}
+#tm-app-top-nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px max(14px,calc((100% - 1120px)/2));border-bottom:1px solid #293b50;background:#090f19;white-space:nowrap}
+#tm-app-top-nav::-webkit-scrollbar{display:none}
+#tm-app-top-nav a{flex:0 0 auto;padding:8px 14px;border:1px solid #293b50;border-radius:24px;background:#111c2b;color:#a8b5c4!important;text-decoration:none;font-size:12px}
+#tm-app-top-nav a.active,#tm-app-top-nav a:hover{background:#d7a36c;color:#17120d!important;border-color:#d7a36c}
+@media(min-width:900px){#tm-app-top-nav{justify-content:center}}
 header,.header,.site-header,.topbar,.navbar{background:#090f19f5!important;border-color:#293b50!important;color:#edf3f8!important}
 nav a,.nav a,.menu a{color:#c2ccd6!important}
 h1,h2,h3,h4{color:#edf3f8}
@@ -28,6 +33,13 @@ const links=[
 ["♧","الشركاء","./partners.html"],
 ["♙","حسابي","./account.html"]
 ];
+const topLinks=[
+["المتجر","./store.html"],["المقارنة","./compare.html"],["المساعد الذكي","./ai-helper.html"],["الشراكة","./partners.html"],["تتبع الطلب","./track.html"],["حسابي","./account.html"],["الأمان","./security.html"],["حزم البيانات","./data-packages.html"],["مركز المالك","./owner.html"]
+];
+const top=document.createElement("nav");top.id="tm-app-top-nav";top.setAttribute("aria-label","خدمات Tech Market");
+topLinks.forEach(([label,href])=>{const a=document.createElement("a");a.href=href;a.textContent=label;const target=href.split("/").pop().split("#")[0];if(current===target)a.className="active";top.appendChild(a);});
+const firstHeader=document.querySelector("header,.header,.site-header,.topbar,.navbar");
+if(firstHeader)firstHeader.insertAdjacentElement("afterend",top);else document.body.insertBefore(top,document.body.firstChild);
 const nav=document.createElement("nav");nav.id="tm-app-bottom-nav";nav.setAttribute("aria-label","التنقل الرئيسي");
 const current=location.pathname.split("/").pop()||"index.html";
 links.forEach(([icon,label,href])=>{const a=document.createElement("a");a.href=href;a.innerHTML="<span>"+icon+"</span>"+label;const target=href.split("/").pop().split("#")[0];if((current==="index.html"&&target==="index.html")||(current===target&&target!=="index.html"))a.className="active";nav.appendChild(a);});
