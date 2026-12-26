@@ -27,15 +27,15 @@ a{color:#d7a36c}
 document.head.appendChild(style);
 const links=[
 ["⌂","الرئيسية","../index.html"],
-["▦","الأقسام","./store.html#categories"],
-["⌕","المنتجات","./store.html#products"],
-["🛒","السلة","./store.html#cart"],
+["▦","المتجر","./store.html"],
+["⌖","التتبع","./track.html"],
 ["♧","الشركاء","./partners.html"],
+["✉","الدعم","./support.html"],
 ["♙","حسابي","./account.html"]
 ];
 const current=location.pathname.split("/").pop()||"index.html";
 const topLinks=[
-["المتجر","./store.html"],["المساعد الذكي","./ai-helper.html"],["الشراكة","./partners.html"],["تتبع الطلب","./track.html"],["حسابي","./account.html"],["الأمان","./authenticity.html"],["حزم البيانات","./workspace.html"],["مركز المالك","./owner.html"]
+["الرئيسية","../index.html"],["المتجر والأقسام","./store.html"],["المساعد الذكي","./ai-helper.html"],["تتبع الطلبات","./track.html"],["مراكز التوصيل","./delivery.html"],["الشركاء","./partners.html"],["مركز الربط","./integrations.html"],["الدعم","./support.html"],["حسابي","./account.html"],["لوحة الإدارة","./owner.html"]
 ];
 const top=document.createElement("nav");top.id="tm-app-top-nav";top.setAttribute("aria-label","خدمات Tech Market");
 topLinks.forEach(([label,href])=>{const a=document.createElement("a");a.href=href;a.textContent=label;const target=href.split("/").pop().split("#")[0];if(current===target)a.className="active";top.appendChild(a);});
