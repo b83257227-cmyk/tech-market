@@ -35,7 +35,7 @@ const links=[
 ];
 const current=location.pathname.split("/").pop()||"index.html";
 const topLinks=[
-["المتجر","./store.html"],["المقارنة","./compare.html"],["المساعد الذكي","./ai-helper.html"],["الشراكة","./partners.html"],["تتبع الطلب","./track.html"],["حسابي","./account.html"],["الأمان","./security.html"],["حزم البيانات","./data-packages.html"],["مركز المالك","./owner.html"]
+["المتجر","./store.html"],["المساعد الذكي","./ai-helper.html"],["الشراكة","./partners.html"],["تتبع الطلب","./track.html"],["حسابي","./account.html"],["الأمان","./authenticity.html"],["حزم البيانات","./workspace.html"],["مركز المالك","./owner.html"]
 ];
 const top=document.createElement("nav");top.id="tm-app-top-nav";top.setAttribute("aria-label","خدمات Tech Market");
 topLinks.forEach(([label,href])=>{const a=document.createElement("a");a.href=href;a.textContent=label;const target=href.split("/").pop().split("#")[0];if(current===target)a.className="active";top.appendChild(a);});
