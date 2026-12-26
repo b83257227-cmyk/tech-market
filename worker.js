@@ -24,6 +24,17 @@ const json = (data, status = 200, origin = "") => new Response(JSON.stringify(da
 
 const clean = (value, max = 500) => String(value ?? "").replace(/[<>]/g, "").slice(0, max);
 
+const extractAnswer = (result) => {
+  const message = result?.choices?.[0]?.message;
+  const content = message?.content;
+  if (typeof content === "string" && content.trim()) return content.trim();
+  if (Array.isArray(content)) {
+    const joined = content.map((part) => typeof part?.text === "string" ? part.text : "").join("\n").trim();
+    if (joined) return joined;
+  }
+  return String(result?.response ?? result?.result?.response ?? result?.generated_text ?? "").trim();
+};
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -85,15 +96,17 @@ export default {
           ...history,
           { role: "user", content: question }
         ];
-        const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+        const result = await env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
           messages,
-          max_tokens: 500,
-          temperature: 0.25
+          max_completion_tokens: 450,
+          temperature: 0.25,
+          chat_template_kwargs: { enable_thinking: false }
         });
-        const answer = result?.response || result?.result?.response || result?.generated_text || "";
+        const answer = extractAnswer(result);
         if (!answer) return json({ error: "لم يصل رد من المساعد. حاول مرة أخرى." }, 502, origin);
-        return json({ answer: String(answer).slice(0, 3500), supplierCount: 0 }, 200, origin);
-      } catch {
+        return json({ answer: answer.slice(0, 3500), supplierCount: 0 }, 200, origin);
+      } catch (error) {
+        console.error("Tech Market AI error", error);
         return json({ error: "تعذر تشغيل المساعد الآن. جرّب مرة أخرى بعد قليل." }, 503, origin);
       }
     }
