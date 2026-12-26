@@ -1,61 +1,91 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090f19">
-<meta name="description" content="بوابة خدمات Tech Market: المتجر والطلبات والشركاء والمساعد الذكي والدعم.">
-<title>Tech Market | بوابة التطبيق</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./theme.css?v=20261227">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tech Market | متجر التقنية</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#090f19;--panel:#111c2b;--panel2:#142236;--line:#2b4058;--gold:#d7a36c;--text:#f4f1eb;--muted:#a8b5c4}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#1b2c40,transparent 42%),var(--bg);color:var(--text);font:14px/1.85 'IBM Plex Sans Arabic',Tahoma,sans-serif;padding-bottom:92px}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 28px));margin:auto}.bar{position:sticky;top:0;z-index:20;background:#090f19ed;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}.barin{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;direction:ltr;letter-spacing:1px}.brand b{color:var(--gold)}.brand small{display:block;direction:rtl;color:var(--muted);font-weight:400;letter-spacing:0;font-size:10px}.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;padding:9px 13px;font:inherit;cursor:pointer}.gold{background:linear-gradient(115deg,var(--gold),#e7bd8f);color:#1b120a;border:0;font-weight:800}
-.navtop{display:flex;gap:8px;overflow:auto;padding:10px 0;scrollbar-width:none}.navtop a{white-space:nowrap;border:1px solid var(--line);border-radius:25px;padding:6px 13px;background:var(--panel);color:var(--muted);font-size:12px}.navtop a:hover{border-color:var(--gold);color:var(--gold)}
-.hero{padding:38px 0 25px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:1.5px}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.4;margin:8px 0}.hero p{color:var(--muted);max-width:760px;margin:0}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 12px}.sectionhead h2{margin:0;font-size:20px}.sectionhead span{color:var(--muted);font-size:11px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 26px}.tile{display:flex;flex-direction:column;gap:7px;min-height:142px;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,var(--panel2),var(--panel));transition:transform .18s,border-color .18s}.tile:hover{transform:translateY(-2px);border-color:var(--gold)}.ico{font-size:23px;color:var(--gold)}.tile b{font-size:14px}.tile small{color:var(--muted);font-size:11px;line-height:1.7}
-.notice{padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--muted)}.notice strong{color:var(--gold)}.notice p{margin:5px 0 0}
-.bottom{position:fixed;z-index:30;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#090f19f5;border-top:1px solid var(--line);backdrop-filter:blur(15px)}.bottom a{display:grid;justify-items:center;color:var(--muted);font-size:10px}.bottom i{font-style:normal;font-size:20px;color:var(--gold)}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:126px;padding:13px}.hero{padding-top:27px}.actions .btn:first-child{display:none}}
-@media(min-width:761px){.bottom{left:50%;right:auto;transform:translateX(-50%);width:min(680px,100%);border:1px solid var(--line);border-bottom:0;border-radius:15px 15px 0 0}}
+:root{--bg:#080d17;--card:#111b2c;--line:#1f2d44;--ink:#f3ede4;--mut:#93a0b5;--gold:#d6a26a}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 50% 320px,#14243c,var(--bg) 340px) var(--bg);color:var(--ink);font:400 15px/1.8 'IBM Plex Sans Arabic',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+main,header,nav,footer{max-width:640px;margin:auto;padding-inline:16px}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:10px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;line-height:1.3}
+.tm{border:1px solid var(--gold);border-radius:8px;color:var(--gold);font-weight:700;width:44px;height:44px;display:grid;place-items:center}
+.brand b{display:block;letter-spacing:1px}.brand b span,.gold{color:var(--gold)}.brand small{color:var(--mut)}
+.pill,.chip{border:1px solid var(--line);border-radius:99px;padding:6px 16px;background:#0e1728;color:inherit;font:inherit;white-space:nowrap}
+nav,.chips{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none}
+.on{background:var(--gold);color:#111b2c;border-color:var(--gold);font-weight:600}
+.hero{text-align:center;padding-top:28px}
+.eye{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:600}
+h1{font-size:36px;line-height:1.5;margin:8px 0}h1 span{display:block}
+p{color:var(--mut)}
+.btn{margin:20px 0;border:0;border-radius:10px;padding:8px 24px;background:var(--gold);color:#111b2c;font:600 15px inherit}
+.art{height:210px;border:1px solid var(--line);border-radius:18px;display:grid;place-content:center;justify-items:center;gap:14px;background:radial-gradient(circle,#1d3050 0 90px,#17263f 91px 135px,#111d31 136px);color:var(--gold);font-size:11px;letter-spacing:3px}
+h2{margin:32px 0 12px;font-size:25px}
+input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;color:inherit;font:inherit}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.card i{display:grid;place-items:center;height:100px;border-radius:12px;background:#1a283d;margin-bottom:12px;font-size:28px;font-style:normal}
+.card small{color:var(--gold)}.card h3{font-size:19px}
+.card em{display:block;border-top:1px solid var(--line);margin-top:14px;padding-top:10px;font-size:12px;font-style:normal;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding-block:24px 110px;border-top:1px solid var(--line)}
+footer a{margin:0 7px;text-decoration:underline}
+.fab{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.fab .pill{background:#14213a;box-shadow:0 6px 18px #0008;cursor:pointer}
+.fab div{display:none;flex-direction:column;gap:8px}.fab.open div{display:flex}
+[hidden]{display:none}
 </style>
 </head>
 <body>
-<header class="bar"><div class="wrap barin"><a class="brand" href="./app.html">TECH <b>MARKET</b><small>بوابة خدمات المتجر</small></a><div class="actions"><a class="btn" href="./account.html">حسابي ♙</a><a class="btn gold" href="./store.html">تسوق الآن</a></div></div>
-<div class="wrap"><nav class="navtop" aria-label="التنقل السريع"><a href="./index.html">الموقع</a><a href="./store.html">المتجر</a><a href="./ai-helper.html">المساعد الذكي</a><a href="./track.html">تتبع الطلبات</a><a href="./partners.html">الشركاء</a><a href="./about.html">عن Tech Market</a><a href="./contact.html">تواصل معنا</a></nav></div></header>
-<main class="wrap">
-<section class="hero"><span class="eyebrow">TECH MARKET · WEB SERVICES</span><h1>تقنيتك اليومية،<br><span style="color:var(--gold)">في مكان واحد.</span></h1><p>بوابة خدمات Tech Market للوصول إلى المتجر والطلبات والحسابات والشركاء وأدوات المساعدة. يتم عرض الأسعار والتوافر وفق البيانات المنشورة فقط، ويؤكد المحل الشريك تفاصيل المنتج قبل إتمام الطلب.</p><div class="hero-actions"><a class="btn gold" href="./store.html">ابدأ التسوق</a><a class="btn" href="./account.html">تسجيل الدخول</a><a class="btn" href="./about.html">تعرف على نموذج العمل</a></div></section>
-<div class="sectionhead"><h2>خدمات العملاء</h2><span>المتجر والخدمات اليومية</span></div>
-<section class="grid">
-<a class="tile" href="./store.html"><span class="ico">▦</span><b>المتجر والمنتجات</b><small>تصفح الأقسام والبحث عن المنتجات وإرسال الاستفسارات.</small></a>
-<a class="tile" href="./track.html"><span class="ico">⌖</span><b>طلباتي والتتبع</b><small>تابع حالة الطلب باستخدام بيانات الطلب المتاحة.</small></a>
-<a class="tile" href="./account.html"><span class="ico">♙</span><b>حساب العميل</b><small>تسجيل الدخول وإدارة بيانات حساب الموقع.</small></a>
-<a class="tile" href="./ai-helper.html"><span class="ico">✦</span><b>المساعد الذكي</b><small>استفسارات المنتجات والمقارنة والمساعدة في الاختيار.</small></a>
-<a class="tile" href="./partners.html"><span class="ico">♧</span><b>المحلات الشريكة</b><small>التعرف على نموذج الشراكة والمحلات المعروضة.</small></a>
-<a class="tile" href="./shipping.html"><span class="ico">🚚</span><b>الشحن والاستلام</b><small>تعرف على آلية تأكيد الشحن والاستلام.</small></a>
-<a class="tile" href="./guides.html"><span class="ico">▤</span><b>أدلة الشراء</b><small>معلومات تساعدك على اختيار الإكسسوارات المناسبة.</small></a>
-<a class="tile" href="./brands.html"><span class="ico">◈</span><b>الماركات</b><small>استكشف الماركات والأجهزة المدعومة في المحتوى.</small></a>
+<header>
+<a class="brand" data-p="app"><span class="tm">TM</span><span><b>TECH <span>MARKET</span></b><small>متجر التقنية</small></span></a>
+<a class="pill" data-p="store" aria-label="المتجر">🛍</a>
+</header>
+<nav>
+<a class="chip on" data-p="store">المتجر</a><a class="chip" data-p="ai-helper">✦ المساعد الذكي</a><a class="chip" data-p="partners">الشراكة</a><a class="chip" data-p="account">حسابي</a><a class="chip" data-p="track">تتبع الطلب</a><a class="chip" data-p="guides">تعلّم واكتشف</a><a class="chip" data-p="contact">المساعدة</a>
+</nav>
+<main>
+<section class="hero">
+<div class="eye">TECH MARKET · EGYPT</div>
+<h1>تقنيتك اليومية،<span class="gold">في مكان واحد.</span></h1>
+<p>سماعات، كابلات، جرابات، باور بانك وإكسسوارات. ابحث عن احتياجك وتأكد من السعر والتوفر قبل الشراء.</p>
+<button class="btn" onclick="cats.scrollIntoView({behavior:'smooth'})">استكشف الأقسام</button>
+<div class="art"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2 3 3 0 0 1-3-3zm18 0h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2 3 3 0 0 0 3-3z"/></svg>SMART CHOICE / TECH MARKET</div>
 </section>
-<div class="sectionhead"><h2>بوابة التشغيل والشركاء</h2><span>تتطلب بعض الصفحات صلاحية مناسبة</span></div>
-<section class="grid">
-<a class="tile" href="./seller.html"><span class="ico">▤</span><b>لوحة المحل الشريك</b><small>مساحة عمل المحل لإدارة بياناته وطلباته وفق الصلاحيات.</small></a>
-<a class="tile" href="./delivery.html"><span class="ico">🚚</span><b>لوحة التوصيل</b><small>متابعة مهام التوصيل وتحديثات الطلبات المصرح بها.</small></a>
-<a class="tile" href="./owner.html"><span class="ico">⚙</span><b>مركز المالك</b><small>إدارة المتجر والعمليات والصلاحيات.</small></a>
-<a class="tile" href="./admin.html"><span class="ico">▣</span><b>لوحة الإدارة</b><small>إدارة الكتالوج والطلبات حسب صلاحية الحساب.</small></a>
-<a class="tile" href="./integrations.html"><span class="ico">⛓</span><b>مركز التكاملات</b><small>مراجعة إعدادات الربط والخدمات الخارجية.</small></a>
-<a class="tile" href="./partner-messages.html"><span class="ico">✉</span><b>محادثات الشركاء</b><small>متابعة الرسائل المتعلقة بالتعاون والطلبات.</small></a>
-</section>
-<div class="sectionhead"><h2>معلومات وسياسات</h2><span>الشفافية وطرق التواصل</span></div>
-<section class="grid">
-<a class="tile" href="./about.html"><span class="ico">ⓘ</span><b>من نحن</b><small>تعرف على نشاط Tech Market ونموذج العمل.</small></a>
-<a class="tile" href="./contact.html"><span class="ico">☎</span><b>تواصل معنا</b><small>قنوات الاستفسار وخدمة العملاء.</small></a>
-<a class="tile" href="./privacy.html"><span class="ico">♧</span><b>سياسة الخصوصية</b><small>كيف نتعامل مع بيانات الاستفسارات والحسابات.</small></a>
-<a class="tile" href="./terms.html"><span class="ico">§</span><b>الشروط والأحكام</b><small>قواعد استخدام الموقع والخدمات.</small></a>
-</section>
-<div class="notice"><strong>حالة التكامل بين الموقع وتطبيق Floot</strong><p>هذه بوابة الويب وصفحات الموقع الحالية. تسجيل الدخول والطلبات لا تزال منفصلة عن جلسة Floot؛ لن نعرض الحسابات أو الطلبات على أنها موحّدة قبل تنفيذ جسر تكامل آمن واختباره. كما أن هذه البوابة لا تعني بعد اكتمال نقل جميع شاشات التطبيق الأصلية.</p></div>
+<h2 id="cats">اكتشف المنتجات</h2>
+<input id="q" type="search" placeholder="ابحث عن منتج أو قسم...">
+<div class="chips" id="chips"></div>
+<div id="list"></div>
+<p id="none" hidden>مفيش قسم بالاسم ده.</p>
 </main>
-<nav class="bottom" aria-label="التنقل الرئيسي"><a href="./app.html"><i>⌂</i>الرئيسية</a><a href="./store.html"><i>▦</i>المتجر</a><a href="./track.html"><i>⌖</i>التتبع</a><a href="./partners.html"><i>♧</i>الشركاء</a><a href="./account.html"><i>♙</i>حسابي</a></nav>
-<script src="./assistant-widget.js" defer></script>
-</body></html>
+<footer>
+<p>© Tech Market — متجر إلكترونيات وإكسسوارات · منظومة Tech Market</p>
+<a data-p="about">من نحن</a><a data-p="shipping">الشحن</a><a data-p="privacy">الخصوصية</a><a data-p="terms">الشروط</a>
+</footer>
+<div class="fab" id="fab">
+<div><a class="pill" data-p="contact">واتساب</a><a class="pill" data-p="ai-helper">المساعد الذكي</a><a class="pill on" data-p="account">حسابي</a></div>
+<button class="pill" onclick="fab.classList.toggle('open')">الخدمات ⋯</button>
+</div>
+<script>
+const items=[
+['سماعات','سماعات بلوتوث','سماعات لاسلكية بمقاسات وتصميمات مختلفة — الموديل والسعر بعد تأكيد المحل.','🎧'],
+['سماعات','سماعات سلكية','سماعات USB-C و3.5mm حسب توافق الهاتف.','🎧'],
+['شواحن','شواحن','شواحن بقدرات مختلفة حسب توافق الجهاز.','🔌'],
+['كابلات','كابلات','كابلات شحن ونقل بيانات بأنواع مختلفة.','🔗'],
+['حماية','جرابات وحماية','جرابات مطابقة لموديل الهاتف ونسخته بدقة.','📱'],
+['حماية','واقيات الشاشة','زجاج حماية وطبقات شاشة حسب موديل الجهاز.','📱'],
+['باور بانك','Power Banks','سعات وقدرات خرج مختلفة — المواصفات بعد تأكيد المحل.','🔋'],
+['سيارات','حوامل وشواحن سيارات','حوامل هاتف وشواحن للسيارة بمواصفات يحددها المحل.','🚗']];
+let cat='الكل';
+function show(){
+list.innerHTML=items.filter(x=>(cat=='الكل'||x[0]==cat)&&(x[0]+x[1]+x[2]).toLowerCase().includes(q.value.trim().toLowerCase())).map(x=>`<article class="card"><i>${x[3]}</i><small>${x[0]}</small><h3>${x[1]}</h3><p>${x[2]}</p><em>قسم تعريفي — لا يمثل منتجًا للبيع</em></article>`).join('');
+none.hidden=!!list.innerHTML;
+chips.innerHTML=['الكل',...new Set(items.map(x=>x[0]))].map(c=>`<button class="chip${c==cat?' on':''}">${c}</button>`).join('')}
+chips.onclick=e=>{if(e.target.tagName=='BUTTON'){cat=e.target.textContent;show()}};
+q.oninput=show;show();
+document.querySelectorAll('[data-p]').forEach(a=>a.href='https://tech-markets.pages.dev/public/'+a.dataset.p+'.html');
+</script>
+</body>
+</html>

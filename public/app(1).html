@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tech Market | متجر التقنية</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080d17;--card:#111b2c;--line:#1f2d44;--ink:#f3ede4;--mut:#93a0b5;--gold:#d6a26a}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 50% 320px,#14243c,var(--bg) 340px) var(--bg);color:var(--ink);font:400 15px/1.8 'IBM Plex Sans Arabic',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+main,header,nav,footer{max-width:640px;margin:auto;padding-inline:16px}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:10px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;line-height:1.3}
+.tm{border:1px solid var(--gold);border-radius:8px;color:var(--gold);font-weight:700;width:44px;height:44px;display:grid;place-items:center}
+.brand b{display:block;letter-spacing:1px}.brand b span,.gold{color:var(--gold)}.brand small{color:var(--mut)}
+.pill,.chip{border:1px solid var(--line);border-radius:99px;padding:6px 16px;background:#0e1728;color:inherit;font:inherit;white-space:nowrap}
+nav,.chips{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none}
+.on{background:var(--gold);color:#111b2c;border-color:var(--gold);font-weight:600}
+.hero{text-align:center;padding-top:28px}
+.eye{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:600}
+h1{font-size:36px;line-height:1.5;margin:8px 0}h1 span{display:block}
+p{color:var(--mut)}
+.btn{margin:20px 0;border:0;border-radius:10px;padding:8px 24px;background:var(--gold);color:#111b2c;font:600 15px inherit}
+.art{height:210px;border:1px solid var(--line);border-radius:18px;display:grid;place-content:center;justify-items:center;gap:14px;background:radial-gradient(circle,#1d3050 0 90px,#17263f 91px 135px,#111d31 136px);color:var(--gold);font-size:11px;letter-spacing:3px}
+h2{margin:32px 0 12px;font-size:25px}
+input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;color:inherit;font:inherit}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.card i{display:grid;place-items:center;height:100px;border-radius:12px;background:#1a283d;margin-bottom:12px;font-size:28px;font-style:normal}
+.card small{color:var(--gold)}.card h3{font-size:19px}
+.card em{display:block;border-top:1px solid var(--line);margin-top:14px;padding-top:10px;font-size:12px;font-style:normal;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding-block:24px 110px;border-top:1px solid var(--line)}
+footer a{margin:0 7px;text-decoration:underline}
+.fab{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.fab .pill{background:#14213a;box-shadow:0 6px 18px #0008;cursor:pointer}
+.fab div{display:none;flex-direction:column;gap:8px}.fab.open div{display:flex}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" data-p="app"><span class="tm">TM</span><span><b>TECH <span>MARKET</span></b><small>متجر التقنية</small></span></a>
+<a class="pill" data-p="store" aria-label="المتجر">🛍</a>
+</header>
+<nav>
+<a class="chip on" data-p="store">المتجر</a><a class="chip" data-p="ai-helper">✦ المساعد الذكي</a><a class="chip" data-p="partners">الشراكة</a><a class="chip" data-p="account">حسابي</a><a class="chip" data-p="track">تتبع الطلب</a><a class="chip" data-p="guides">تعلّم واكتشف</a><a class="chip" data-p="contact">المساعدة</a>
+</nav>
+<main>
+<section class="hero">
+<div class="eye">TECH MARKET · EGYPT</div>
+<h1>تقنيتك اليومية،<span class="gold">في مكان واحد.</span></h1>
+<p>سماعات، كابلات، جرابات، باور بانك وإكسسوارات. ابحث عن احتياجك وتأكد من السعر والتوفر قبل الشراء.</p>
+<button class="btn" onclick="cats.scrollIntoView({behavior:'smooth'})">استكشف الأقسام</button>
+<div class="art"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2 3 3 0 0 1-3-3zm18 0h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2 3 3 0 0 0 3-3z"/></svg>SMART CHOICE / TECH MARKET</div>
+</section>
+<h2 id="cats">اكتشف المنتجات</h2>
+<input id="q" type="search" placeholder="ابحث عن منتج أو قسم...">
+<div class="chips" id="chips"></div>
+<div id="list"></div>
+<p id="none" hidden>مفيش قسم بالاسم ده.</p>
+</main>
+<footer>
+<p>© Tech Market — متجر إلكترونيات وإكسسوارات · منظومة Tech Market</p>
+<a data-p="about">من نحن</a><a data-p="shipping">الشحن</a><a data-p="privacy">الخصوصية</a><a data-p="terms">الشروط</a>
+<p><a data-p="delivery">التوصيل</a><a data-p="seller">لوحة المحل</a><a data-p="owner">مركز المالك</a><a data-p="admin">الإدارة</a><a data-p="integrations">التكاملات</a><a data-p="partner-messages">محادثات الشركاء</a></p>
+</footer>
+<div class="fab" id="fab">
+<div><a class="pill" href="https://wa.me/201092752793">واتساب</a><a class="pill" data-p="ai-helper">المساعد الذكي</a><a class="pill on" data-p="account">حسابي</a></div>
+<button class="pill" onclick="fab.classList.toggle('open')">الخدمات ⋯</button>
+</div>
+<script>
+const items=[
+['سماعات','سماعات بلوتوث','سماعات لاسلكية بمقاسات وتصميمات مختلفة — الموديل والسعر بعد تأكيد المحل.','🎧'],
+['سماعات','سماعات سلكية','سماعات USB-C و3.5mm حسب توافق الهاتف.','🎧'],
+['شواحن','شواحن','شواحن بقدرات مختلفة حسب توافق الجهاز.','🔌'],
+['كابلات','كابلات','كابلات شحن ونقل بيانات بأنواع مختلفة.','🔗'],
+['حماية','جرابات وحماية','جرابات مطابقة لموديل الهاتف ونسخته بدقة.','📱'],
+['حماية','واقيات الشاشة','زجاج حماية وطبقات شاشة حسب موديل الجهاز.','📱'],
+['باور بانك','Power Banks','سعات وقدرات خرج مختلفة — المواصفات بعد تأكيد المحل.','🔋'],
+['سيارات','حوامل وشواحن سيارات','حوامل هاتف وشواحن للسيارة بمواصفات يحددها المحل.','🚗']];
+let cat='الكل';
+function show(){
+list.innerHTML=items.filter(x=>(cat=='الكل'||x[0]==cat)&&(x[0]+x[1]+x[2]).toLowerCase().includes(q.value.trim().toLowerCase())).map(x=>`<article class="card"><i>${x[3]}</i><small>${x[0]}</small><h3>${x[1]}</h3><p>${x[2]}</p><em>قسم تعريفي — لا يمثل منتجًا للبيع</em></article>`).join('');
+none.hidden=!!list.innerHTML;
+chips.innerHTML=['الكل',...new Set(items.map(x=>x[0]))].map(c=>`<button class="chip${c==cat?' on':''}">${c}</button>`).join('')}
+chips.onclick=e=>{if(e.target.tagName=='BUTTON'){cat=e.target.textContent;show()}};
+q.oninput=show;show();
+document.querySelectorAll('[data-p]').forEach(a=>a.href='./'+a.dataset.p+'.html');
+</script>
+</body>
+</html>
