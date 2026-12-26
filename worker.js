@@ -37,7 +37,7 @@ export default {
       let body;try{const raw=await request.text();if(raw.length>16000)return json({error:"الرسالة كبيرة جدًا."},413,origin);body=JSON.parse(raw);}catch{return json({error:"تعذر قراءة الرسالة."},400,origin);}
       const question=clean(body?.question,900).trim();if(question.length<2)return json({error:"اكتب ما الذي تبحث عنه."},400,origin);
       let products=Array.isArray(body?.products)?body.products.slice(0,40).map(p=>({id:clean(p?.id,50),name:clean(p?.name,120),category:clean(p?.category,50),description:clean(p?.description,240),brand:clean(p?.brand,80),model:clean(p?.model,80),condition:clean(p?.condition,30),price:p?.price==null||!Number.isFinite(Number(p.price))?null:Number(p.price),stock:p?.stock==null||!Number.isFinite(Number(p.stock))?null:Number(p.stock)})):[];
-      if(products.length===0){try{products=await loadPublicProducts();}catch(error){console.error("Public catalogue fetch failed",error);}}
+      try{const publicProducts=await loadPublicProducts();const seen=new Set(products.map(p=>String(p.id)));for(const p of publicProducts){if(!seen.has(String(p.id))&&products.length<60){products.push(p);seen.add(String(p.id));}}}catch(error){console.error("Public catalogue fetch failed",error);}
       const history=Array.isArray(body?.history)?body.history.slice(-8).map(m=>({role:m?.role==="assistant"?"assistant":"user",content:clean(m?.content,900)})).filter(m=>m.content):[];
       const customer=body?.customerContext&&typeof body.customerContext==="object"?{
         preferredBrand:clean(body.customerContext.preferredBrand,80),
