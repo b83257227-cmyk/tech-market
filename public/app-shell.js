@@ -32,4 +32,5 @@ const nav=document.createElement("nav");nav.id="tm-app-bottom-nav";nav.setAttrib
 const current=location.pathname.split("/").pop()||"index.html";
 links.forEach(([icon,label,href])=>{const a=document.createElement("a");a.href=href;a.innerHTML="<span>"+icon+"</span>"+label;const target=href.split("/").pop().split("#")[0];if((current==="index.html"&&target==="index.html")||(current===target&&target!=="index.html"))a.className="active";nav.appendChild(a);});
 document.body.appendChild(nav);
+if(!window.__tmAssistantLoaded){const assistant=document.createElement("script");assistant.src="./assistant-widget.js";assistant.async=true;document.body.appendChild(assistant);}
 })();
