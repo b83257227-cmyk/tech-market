@@ -1,15 +1,15 @@
 /* Tech Market — shared midnight-blue and warm-gold design system */
-:root{color-scheme:dark;--tm-bg:#090f19;--tm-surface:#111c2b;--tm-card:#142236;--tm-line:#2b4058;--tm-text:#f4f1eb;--tm-muted:#a8b5c4;--tm-accent:#d7a36c;--tm-accent-2:#e7bd8f;--tm-teal:#1d7183}
+:root{color-scheme:dark;--tm-bg:#090f19;--tm-surface:#111c2b;--tm-card:#142236;--tm-line:#2b4058;--tm-text:#f4f1eb;--tm-muted:#a8b5c4;--tm-accent:#d7a36c;--tm-accent-2:#e7bd8f;--tm-teal:#1d7183;--bg:var(--tm-bg);--surface:var(--tm-surface);--surface2:var(--tm-card);--surface3:#1b2a3c;--line:var(--tm-line);--gold:var(--tm-accent);--gold2:var(--tm-accent-2);--teal:var(--tm-teal);--text:var(--tm-text);--muted:var(--tm-muted)}
 html{background:var(--tm-bg)}body{background:radial-gradient(ellipse at 86% -10%,#26374b 0,transparent 38%),radial-gradient(ellipse at 0 55%,#17283a 0,transparent 32%),var(--tm-bg)!important;color:var(--tm-text)!important}
 header{background:#090f19ed!important;border-bottom-color:var(--tm-line)!important}
 a:hover{color:var(--tm-accent-2)}
 button,.btn,.link{background:linear-gradient(115deg,var(--tm-accent),var(--tm-accent-2))!important;color:#17120c!important;border:0}
 .secondary,.btn.alt{background:#142236!important;color:var(--tm-text)!important;border:1px solid var(--tm-line)!important}
-.panel,.cat,.feature,.shop,.partner,.visual{background:linear-gradient(145deg,#18283d,#0e1928)!important;border-color:var(--tm-line)!important;box-shadow:0 16px 42px #0005}
-.brand,.brand span,.eyebrow,.section-head a,th{color:var(--tm-accent)!important}
+.panel,.cat,.feature,.shop,.partner,.visual,.category-card,.feature-card{background:linear-gradient(145deg,#18283d,#0e1928)!important;border-color:var(--tm-line)!important;box-shadow:0 16px 42px #0005}
+.brand,.brand span,.eyebrow,.section-head a,th,.section-kicker{color:var(--tm-accent)!important}
 input,select,textarea{background:#0d1725!important;color:var(--tm-text)!important;border-color:var(--tm-line)!important}
 input:focus,select:focus,textarea:focus{outline:2px solid #d7a36c77;outline-offset:1px}
 .status{background:#111c2b!important;border-color:var(--tm-line)!important;color:var(--tm-muted)}
-.cat:hover{border-color:var(--tm-accent)!important;background:#1a2b41!important}
-.cat-icon{background:#d7a36c1a!important}
-footer{border-color:var(--tm-line)!important}
+.cat:hover,.category-card:hover{border-color:var(--tm-accent)!important;background:#1a2b41!important}
+.cat-icon,.category-icon{background:#d7a36c1a!important}
+footer,.footer{border-color:var(--tm-line)!important;background:#090f19!important}
