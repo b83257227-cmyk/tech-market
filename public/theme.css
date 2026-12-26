@@ -3,8 +3,8 @@
 html{background:var(--tm-bg)}body{background:radial-gradient(ellipse at 86% -10%,#26374b 0,transparent 38%),radial-gradient(ellipse at 0 55%,#17283a 0,transparent 32%),var(--tm-bg)!important;color:var(--tm-text)!important}
 header{background:#090f19ed!important;border-bottom-color:var(--tm-line)!important}
 a:hover{color:var(--tm-accent-2)}
-button,.btn,.link{background:linear-gradient(115deg,var(--tm-accent),var(--tm-accent-2))!important;color:#17120c!important;border:0}
-.secondary,.btn.alt{background:#142236!important;color:var(--tm-text)!important;border:1px solid var(--tm-line)!important}
+button:not(.secondary):not(.outline),.btn:not(.btn-ghost):not(.secondary):not(.outline),.link{background:linear-gradient(115deg,var(--tm-accent),var(--tm-accent-2))!important;color:#17120c!important;border:0}
+.secondary,.btn.alt,.btn-ghost,.outline{background:#142236!important;color:var(--tm-text)!important;border:1px solid var(--tm-line)!important}
 .panel,.cat,.feature,.shop,.partner,.visual,.category-card,.feature-card{background:linear-gradient(145deg,#18283d,#0e1928)!important;border-color:var(--tm-line)!important;box-shadow:0 16px 42px #0005}
 .brand,.brand span,.eyebrow,.section-head a,th,.section-kicker{color:var(--tm-accent)!important}
 input,select,textarea{background:#0d1725!important;color:var(--tm-text)!important;border-color:var(--tm-line)!important}
