@@ -11,14 +11,13 @@ const names={
 'rural-handmade':['منتج حرفي ريفي','product-rural-handmade.html','🧺'],
 'local-project':['مشروع إنتاج محلي','product-local-project.html','🏡']};
 document.querySelectorAll('[data-fav]').forEach(b=>b.addEventListener('click',()=>{
- const id=b.dataset.fav,items=read('tm-market-favorites-v1');
- const next=items.includes(id)?items.filter(x=>x!==id):[...items,id];
- write('tm-market-favorites-v1',next);b.textContent=next.includes(id)?'♥ محفوظ في المفضلة':'♡ أضف للمفضلة';
+ const id=b.dataset.fav,items=read('tm-market-favorites-v1'),next=items.includes(id)?items.filter(x=>x!==id):[...items,id];
+ write('tm-market-favorites-v1',next);b.textContent=next.includes(id)?'♥ محفوظ في المفضلة':'♡ أضف للمفضلة';b.setAttribute('aria-pressed',String(next.includes(id)));
 }));
 document.querySelectorAll('[data-cart]').forEach(b=>b.addEventListener('click',()=>{
  const id=b.dataset.cart,items=read('tm-market-cart-v1'),item=items.find(x=>x.id===id);
- if(item)item.quantity+=1;else items.push({id,quantity:1});
- write('tm-market-cart-v1',items);b.textContent='✓ أضيف إلى السلة';
+ if(item)item.quantity=Math.min(99,(Number(item.quantity)||1)+1);else items.push({id,quantity:1});
+ write('tm-market-cart-v1',items);b.textContent='✓ أضيف إلى السلة';b.setAttribute('aria-live','polite');
 }));
 document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',async()=>{
  const data={title:document.title,text:'اكتشف هذا النموذج على Tech Market',url:location.href};
@@ -27,11 +26,16 @@ document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',
 }));
 const list=document.querySelector('[data-saved-list]');
 if(list){
- const key=list.dataset.savedList,ids=read(key);
- list.innerHTML=ids.length?ids.map(raw=>{
-  const id=typeof raw==='string'?raw:raw.id,qty=typeof raw==='object'?Number(raw.quantity)||1:1,item=names[id];
-  if(!item)return '<p class="tm-muted">عنصر غير معروف</p>';
-  return '<article class="tm-card"><div class="tm-cardart">'+item[2]+'</div><h3>'+item[0]+'</h3><p class="tm-muted">'+(key.includes('cart')?'الكمية: '+qty:'محفوظ في المفضلة')+'</p><a class="tm-btn ghost" href="'+item[1]+'">فتح الصفحة</a></article>';
- }).join(''):'<p class="tm-muted">لا توجد عناصر محفوظة حتى الآن.</p>';
+ const key=list.dataset.savedList,items=read(key),isCart=key.includes('cart');
+ if(!items.length){list.innerHTML='<div class="tm-status">لا توجد عناصر '+(isCart?'في السلة':'محفوظة في المفضلة')+' حتى الآن. <a href="marketplace.html" style="color:var(--cyan);text-decoration:underline">استكشف السوق</a></div>';return;}
+ list.classList.add('tm-grid');
+ list.innerHTML=items.map(raw=>{
+  const id=typeof raw==='string'?raw:raw.id,qty=typeof raw==='object'?Math.max(1,Number(raw.quantity)||1):1,item=names[id];
+  if(!item)return '<article class="tm-card"><p class="tm-muted">عنصر غير معروف</p></article>';
+  return '<article class="tm-card"><div class="tm-cardart">'+item[2]+'</div><h3>'+item[0]+'</h3><p class="tm-muted">'+(isCart?'الكمية: '+qty:'محفوظ في المفضلة')+'</p><div class="tm-actionsrow"><a class="tm-btn ghost" href="'+item[1]+'">فتح الصفحة</a><button class="tm-btn" type="button" data-remove="'+id+'">إزالة</button></div></article>';
+ }).join('');
+ list.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{
+  const id=b.dataset.remove,next=read(key).filter(x=>(typeof x==='string'?x:x.id)!==id);write(key,next);location.reload();
+ }));
 }
 })();
