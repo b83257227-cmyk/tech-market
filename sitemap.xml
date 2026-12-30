@@ -30,4 +30,4 @@
 <url><loc>https://tech-markets.pages.dev/public/account.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://tech-markets.pages.dev/public/support.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://tech-markets.pages.dev/public/contact.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-</urlset>
+<url><loc>https://tech-markets.pages.dev/public/product.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>\n<url><loc>https://tech-markets.pages.dev/public/marketplace.html</loc><changefreq>daily</changefreq><priority>1.0</priority></url>\n</urlset>
