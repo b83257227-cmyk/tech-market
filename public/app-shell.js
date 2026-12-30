@@ -25,9 +25,9 @@ footer{background:#080d17!important;border-color:#1f2d44!important}
 #tm-fab div{display:none;flex-direction:column;gap:8px}#tm-fab.open div{display:flex}
 #tm-assist-launch{display:none!important}
 `));
-const chips=[['store','المتجر'],['ai-helper','✦ المساعد الذكي'],['partners','الشراكة'],['account','حسابي'],['track','تتبع الطلب'],['guides','تعلّم واكتشف'],['support','المساعدة'],['delivery','مراكز التوصيل'],['integrations','الربط والتكاملات'],['owner','لوحة الإدارة']];
+const chips=[['marketplace','السوق الشامل'],['store','المنتجات'],['suppliers','الموردون'],['dropshipping','الدروب شيبنج'],['affiliate','التسويق بالعمولة'],['advertising','الإعلانات'],['favorites','المفضلة'],['cart','السلة'],['ai-helper','✦ المساعد الذكي'],['partners','الشراكة'],['account','حسابي'],['track','تتبع الطلب'],['guides','تعلّم واكتشف'],['support','المساعدة'],['delivery','مراكز التوصيل'],['integrations','الربط والتكاملات'],['owner','لوحة الإدارة']];
 document.querySelectorAll('header,.header,.site-header,.topbar,.navbar').forEach(h=>{if(!h.querySelector('button,input,select,h1'))h.style.display='none'});
-const top=el('div',`<a class="tm-brand" href="${u('app')}"><i>TM</i><span><b>TECH <em>MARKET</em></b><small>متجر التقنية</small></span></a>`,'tm-top');
+const top=el('div',`<a class="tm-brand" href="${u('app')}"><i>TM</i><span><b>TECH <em>MARKET</em></b><small>السوق الشامل للمنتجات والخدمات</small></span></a>`,'tm-top');
 const bar=el('nav',chips.map(([p,l])=>`<a class="tm-pill${p===me?' on':''}" href="${u(p)}">${l}</a>`).join(''),'tm-chips');
 document.body.prepend(top,bar);
 const fab=el('nav',`<div><a class="tm-pill" href="https://wa.me/201092752793">واتساب</a><a class="tm-pill" id="tm-ai" href="${u('ai-helper')}">المساعد الذكي</a><a class="tm-pill on" href="${u('account')}">حسابي</a></div><button type="button" class="tm-pill">الخدمات ⋯</button>`,'tm-fab');

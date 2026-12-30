@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#07111f"/><path d="M105 150h302l-26 245H131z" fill="#10243a" stroke="#20d5ee" stroke-width="18" stroke-linejoin="round"/><path d="M190 150c0-46 29-78 66-78s66 32 66 78" fill="none" stroke="#20d5ee" stroke-width="22" stroke-linecap="round"/><path d="M185 260h142" stroke="#20d5ee" stroke-width="24" stroke-linecap="round"/><path d="M256 225v70" stroke="#20d5ee" stroke-width="24" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Tech Market</title><desc id="desc">Tech Market premium shopping and technology emblem</desc>
+<defs>
+ <linearGradient id="bg" x1="42" y1="24" x2="474" y2="492" gradientUnits="userSpaceOnUse"><stop stop-color="#12263A"/><stop offset=".52" stop-color="#0B1422"/><stop offset="1" stop-color="#07101B"/></linearGradient>
+ <linearGradient id="gold" x1="132" y1="115" x2="380" y2="395" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE0AC"/><stop offset=".48" stop-color="#D9A36E"/><stop offset="1" stop-color="#A9653C"/></linearGradient>
+ <linearGradient id="teal" x1="270" y1="150" x2="400" y2="365" gradientUnits="userSpaceOnUse"><stop stop-color="#78E8E5"/><stop offset="1" stop-color="#23859B"/></linearGradient>
+ <filter id="shadow" x="50" y="50" width="420" height="420" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="14"/></filter>
+ </defs>
+ <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+ <rect x="12" y="12" width="488" height="488" rx="106" fill="none" stroke="#D9A36E" stroke-opacity=".25" stroke-width="3"/>
+ <circle cx="256" cy="256" r="178" fill="#D9A36E" opacity=".08" filter="url(#shadow)"/>
+ <path d="M113 172c0-13 10-23 23-23h240c13 0 23 10 23 23v21H113z" fill="url(#gold)"/>
+ <path d="M133 193h246l-19 207c-2 20-18 35-38 35H190c-20 0-36-15-38-35z" fill="url(#gold)"/>
+ <path d="M181 193v-30c0-42 34-76 75-76s75 34 75 76v30h-29v-30c0-26-20-47-46-47s-46 21-46 47v30z" fill="#F4D6AE"/>
+ <path d="M214 242h84v28h-28v96h-28v-96h-28z" fill="#102338"/>
+ <path d="M311 242h52v28h-52z" fill="url(#teal)"/>
+ <path d="M311 270h28v96h-28z" fill="url(#teal)"/>
+ <circle cx="363" cy="365" r="35" fill="#0B1725" stroke="url(#teal)" stroke-width="9"/>
+ <path d="M350 365h26M363 352v26" stroke="#A9F4F0" stroke-width="7" stroke-linecap="round"/>
+ <path d="M88 121h36M388 405h36M94 390h28" stroke="#78E8E5" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="405" cy="113" r="7" fill="#D9A36E"/><circle cx="104" cy="340" r="5" fill="#78E8E5"/>
+</svg>
