@@ -1,4 +1,4 @@
-const allowedOrigins = new Set(["https://tech-markets.pages.dev"]);
+const allowedOrigins = new Set(["https://tech-markets.pages.dev","https://feature-full-marketplace-exp.tech-markets.pages.dev"]);
 const SUPABASE_URL = "https://gfvskfxenniquzawvpjs.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_tIsq3DtUjRLjJfxcdRFfdQ_Px0IE7mG";
 
