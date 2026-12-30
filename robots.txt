@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /public/admin.html
+Disallow: /public/analytics.html
+Sitemap: https://tech-markets.pages.dev/sitemap.xml
