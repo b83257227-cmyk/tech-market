@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10263A"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="description" content="صفحة تفاصيل المنتج من كتالوج Tech Market المنشور.">
+<link rel="stylesheet" href="marketplace.css?v=20261230">
+<title>تفاصيل المنتج | Tech Market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="tm-head"><div class="tm-wrap tm-headin">
+<a class="tm-logo" href="../index.html">TECH <b>MARKET</b></a>
+<nav class="tm-nav"><a href="marketplace.html">السوق الشامل</a><a href="store.html">المنتجات</a><a href="suppliers.html">الموردون</a><a href="account.html">حسابي</a></nav>
+<div class="tm-actions"><a class="tm-btn ghost" href="favorites.html">♡ المفضلة</a><a class="tm-btn" href="cart.html">🛒 السلة</a></div>
+</div></header>
+<main class="tm-wrap">
+<div class="tm-kicker" style="margin-top:26px">TECH MARKET · PRODUCT DETAILS</div>
+<div id="productStatus" class="tm-note" style="margin-top:14px">جارٍ تحميل تفاصيل المنتج من الكتالوج...</div>
+<section id="productContent" class="tm-producthero" hidden>
+<div id="productVisual" class="tm-productvisual">🛍️</div>
+<div>
+<h1 id="productName" class="tm-title"></h1>
+<p id="productCategory" class="tm-pill"></p>
+<p id="productDescription" class="tm-muted"></p>
+<p id="productPrice" class="tm-price"></p>
+<p id="productStock" class="tm-muted"></p>
+<ul id="productSpecs" class="tm-list"></ul>
+<div class="tm-actionsrow"><a id="productContact" class="tm-btn" href="#" target="_blank" rel="noopener">استفسر عن المنتج</a><button class="tm-btn ghost" id="shareProduct" type="button">مشاركة الرابط</button><a class="tm-btn ghost" href="store.html">كتالوج المتجر</a></div>
+</div>
+</section>
+</main>
+<footer class="tm-footer"><div class="tm-wrap"><a href="marketplace.html">العودة للسوق الشامل</a> · Tech Market</div></footer>
+<nav class="tm-bottom"><a href="../index.html"><b>⌂</b>الرئيسية</a><a href="marketplace.html"><b>▦</b>السوق</a><a href="favorites.html"><b>♡</b>المفضلة</a><a href="cart.html"><b>🛒</b>السلة</a><a href="account.html"><b>♙</b>حسابي</a></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+const SUPABASE_URL="https://gfvskfxenniquzawvpjs.supabase.co";
+const SUPABASE_KEY="sb_publishable_tIsq3DtUjRLjJfxcdRFfdQ_Px0IE7m";
+const $=id=>document.getElementById(id);
+const id=new URLSearchParams(location.search).get("id");
+const money=value=>value==null?"اسأل عن السعر":Number(value).toLocaleString("ar-EG")+" ج.م";
+const safeImage=value=>{try{const u=new URL(value);return u.protocol==="https:"?u.href:""}catch{return""}};
+async function load(){
+ if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id||"")){$("productStatus").textContent="رابط المنتج غير صحيح.";return;}
+ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ const {data,error}=await client.from("products").select("id,name_ar,description,brand,model,condition,price_egp,stock_quantity,image_urls,warranty_text,categories(name_ar)").eq("id",id).eq("is_active",true).eq("is_demo",false).maybeSingle();
+ if(error||!data){$("productStatus").textContent="المنتج غير متاح حاليًا أو لم يعد منشورًا في الكتالوج.";return;}
+ $("productStatus").remove();
+ $("productContent").hidden=false;
+ $("productName").textContent=data.name_ar||"منتج Tech Market";
+ $("productCategory").textContent=data.categories?.name_ar||"من الكتالوج";
+ $("productDescription").textContent=data.description||"لا يوجد وصف إضافي منشور لهذا المنتج.";
+ $("productPrice").textContent="السعر المسجل: "+money(data.price_egp);
+ $("productStock").textContent=Number(data.stock_quantity||0)>0?"المخزون المسجل: "+Number(data.stock_quantity).toLocaleString("ar-EG"):"لا يوجد مخزون مسجل حاليًا؛ تواصل للتأكد من التوفر.";
+ const specs=[data.brand&&"العلامة التجارية: "+data.brand,data.model&&"الموديل: "+data.model,data.condition&&"الحالة: "+(data.condition==="used"?"مستعمل":data.condition==="refurbished"?"مجدد":"جديد"),data.warranty_text&&"الضمان: "+data.warranty_text].filter(Boolean);
+ $("productSpecs").replaceChildren(...specs.map(t=>{const li=document.createElement("li");li.textContent=t;return li;}));
+ const image=safeImage(Array.isArray(data.image_urls)?data.image_urls[0]:"");
+ if(image){const img=document.createElement("img");img.src=image;img.alt=data.name_ar||"منتج";img.style.cssText="width:100%;height:100%;object-fit:contain;background:#fff;border-radius:18px";$("productVisual").replaceChildren(img);}
+ const msg=encodeURIComponent("استفسار عن المنتج: "+data.name_ar+" — أرجو تأكيد السعر والتوافر.");
+ $("productContact").href="https://wa.me/201092752793?text="+msg;
+ document.title=(data.name_ar||"تفاصيل المنتج")+" | Tech Market";
+}
+$("shareProduct").addEventListener("click",async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);$("shareProduct").textContent="تم نسخ الرابط";}}catch(e){if(e.name!=="AbortError")$("shareProduct").textContent="تعذر المشاركة";}});
+load().catch(()=>{$("productStatus").textContent="تعذر الاتصال بالكتالوج الآن. حاول مرة أخرى لاحقًا.";});
+})();
+</script>
+</body></html>
