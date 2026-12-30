@@ -1,14 +1,19 @@
 {
-  "id": "./",
-  "name": "Tech Market Egypt",
-  "short_name": "Tech Market",
-  "description": "متجر Tech Market للإيربودز والإكسسوارات الإلكترونية",
-  "lang": "ar",
-  "dir": "rtl",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#07111f",
-  "theme_color": "#07111f",
-  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "id":"./",
+  "name":"Tech Market | السوق الشامل",
+  "short_name":"Tech Market",
+  "description":"سوق Tech Market متعدد المجالات للمنتجات والخدمات والموردين والمشروعات في مصر.",
+  "lang":"ar",
+  "dir":"rtl",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "orientation":"portrait-primary",
+  "background_color":"#07101B",
+  "theme_color":"#10263A",
+  "categories":["shopping","business","productivity"],
+  "icons":[
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"},
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"maskable"}
+  ]
 }
